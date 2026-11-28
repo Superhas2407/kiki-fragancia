@@ -15085,7 +15085,7 @@ export const products = [
       "sándalo"
     ],
     "ml": 100,
-    "precioUSD": 35,
+    "precioUSD": 45,
     "categoria": "disenador"
   },
   {
