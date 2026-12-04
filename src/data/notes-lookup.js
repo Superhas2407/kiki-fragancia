@@ -442,7 +442,7 @@ export const notesLookup = {
   441: "Melón, Manzanilla, Caléndula, Albaricoque, Jacinto, Manzana, Cilantro, Mandarina, Grosella negra, Lichi, Ylang ylang, Melocotón, Lirio de los valles, Clavel, Rosa, Jazmín, Clavo, Almizcle, Sándalo, Ámbar, Vetiver, Cedro, Vainilla, Musgo de roble",
   442: "Frambuesa, Pera, Albaricoque, Bergamota, Rosa, Freesia, Jazmín, Almizcle, Sándalo, Ámbar",
   443: "cardamomo, limón, mandarina, sandía, bergamota, pimienta, canela, sandalo, haba tonka, almizcle, ambar, cedro",
-  444: "frangipani, peonia, vainilla, pachulí",
+  444: "pitahaya, pineapple, mandarin, frangipani, peonia, vainilla, pachulí",
   445: "lavanda, bergamota, romero, notas marinas, geranio, salvia, ámbar, vetiver, musgo, cedro",
   446: "azafrán, bergamota, resina de elemí, rosa búlgara, oud, lirio de los valles, haba tonka, ambar, almizcle blanco, musgo de roble",
   447: "melón, bergamota, menta, grosellas negras, agua de mar, manzana verde, capuchino, cardamomo, nuez moscada, notas amaderadas, ambar",
@@ -513,7 +513,7 @@ export const notesLookup = {
   513: "bergamota, notas marinas, jazmín, cedro, romero, almizcle blanco, pachulí",
   514: "almizcle, ciruela, fresia rosa, praliné, raíz de iris, vainilla, manteca de cacao",
   515: "bergamota, lavanda, hojas de piña, jazmín, cedro blanco, pomarose, musgo de roble, sándalo, haba tonka, ámbar seco",
-  516: "",
+  516: "vainilla, tabaco, olibano, cedro de Virginia",
   517: "pimienta rosa, pomelo, lavanda, vetiver, vainilla, ámbar, haba tonka",
   518: "hojas de violeta, cedro, bergamota italiana, ámbar gris, musgo de roble, cuero, olíbano",
   519: "piña, lavanda, bergamota, geranio, jazmín, violeta, frambuesa, vainilla, sándalo",
@@ -622,5 +622,5 @@ export const notesLookup = {
   622: "mandarina, toronja (pomelo), cardamomo, nuez moscada, limón, bergamota, flor de azahar del naranjo, cedro, jazmin, almizcle, haba tonka, cedro, sandalo, madera de gaiac",
   623: "lichi, mandarina, durazno, frambuesa, peonia, flor de azahar del naranjo, magnolia, jazmin, rosa, ylang-ylang, sandalo, almizcle, ambar, vainilla, caramelo",
   624: "frutas rojas, champán, peonia, pachulí, notas amaderadas",
-  625: ""
+  625: "Cítricos, Bergamota, Enebro, Anís, Palo de rosa de Brasil, Albahaca, Lavanda, Rosa, Clavel, Jazmín, Heliotropo, Geranio, Salvia, Abeto, Lirio de los valles, Vainilla, Haba tonka, Sándalo, Iris, Almizcle, Cedro, Ámbar, Vetiver, Pachulí"
 }
