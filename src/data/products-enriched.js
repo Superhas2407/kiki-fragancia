@@ -59,6 +59,9 @@ export const products = [
     "ml": 100,
     "precioUSD": 40,
     "categoria": "arabes",
+    "variantIds": [
+      633
+    ],
     "agotado": true
   },
   {
@@ -6204,7 +6207,7 @@ export const products = [
       "Cítricos",
       "Bergamota"
     ],
-    "ml": 100,
+    "ml": 80,
     "precioUSD": 90,
     "categoria": "arabes",
     "agotado": true
@@ -17996,7 +17999,10 @@ export const products = [
     "notes": [],
     "ml": 150,
     "precioUSD": 45,
-    "categoria": null
+    "categoria": null,
+    "variantIds": [
+      2
+    ]
   },
   {
     "id": 634,
@@ -18212,6 +18218,24 @@ export const products = [
     "notes": [],
     "ml": 100,
     "precioUSD": 75,
+    "categoria": null
+  },
+  {
+    "id": 652,
+    "house": "LACOSTE",
+    "name": "L.12.12 Rose",
+    "image": null,
+    "familia": null,
+    "tipo": "Eau de Parfum",
+    "genero": "Femenino",
+    "descripcion": null,
+    "description": null,
+    "notasSalida": null,
+    "notasCorazon": null,
+    "notasFondo": null,
+    "notes": [],
+    "ml": 100,
+    "precioUSD": 65,
     "categoria": null
   }
 ]
