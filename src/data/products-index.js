@@ -337,8 +337,7 @@ export const products = [
     "genero": "Masculino",
     "ml": 105,
     "precioUSD": 50,
-    "categoria": "arabes",
-    "agotado": true
+    "categoria": "arabes"
   },
   {
     "id": 27,
@@ -5649,8 +5648,7 @@ export const products = [
     "genero": "Femenino",
     "ml": 80,
     "precioUSD": 195,
-    "categoria": "disenador",
-    "agotado": true
+    "categoria": "disenador"
   },
   {
     "id": 451,
