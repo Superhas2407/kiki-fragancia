@@ -1754,7 +1754,8 @@ export const products = [
     ],
     "ml": 80,
     "precioUSD": 30,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "agotado": true
   },
   {
     "id": 60,
@@ -1989,7 +1990,8 @@ export const products = [
     ],
     "ml": 100,
     "precioUSD": 30,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "agotado": true
   },
   {
     "id": 68,
@@ -8049,7 +8051,8 @@ export const products = [
     ],
     "ml": 100,
     "precioUSD": 160,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "agotado": true
   },
   {
     "id": 280,
@@ -9446,7 +9449,8 @@ export const products = [
     ],
     "ml": 100,
     "precioUSD": 100,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "agotado": true
   },
   {
     "id": 329,
@@ -9816,7 +9820,8 @@ export const products = [
     ],
     "ml": 200,
     "precioUSD": 50,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "agotado": true
   },
   {
     "id": 342,
@@ -9845,7 +9850,8 @@ export const products = [
     ],
     "ml": 100,
     "precioUSD": 40,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "agotado": true
   },
   {
     "id": 343,
@@ -9908,7 +9914,8 @@ export const products = [
     ],
     "ml": 200,
     "precioUSD": 50,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "agotado": true
   },
   {
     "id": 345,
@@ -12951,7 +12958,8 @@ export const products = [
     ],
     "ml": 80,
     "precioUSD": 140,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "agotado": true
   },
   {
     "id": 450,
@@ -13622,7 +13630,8 @@ export const products = [
     ],
     "ml": 80,
     "precioUSD": 30,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "agotado": true
   },
   {
     "id": 474,
@@ -13982,7 +13991,8 @@ export const products = [
     "categoria": "disenador",
     "variantIds": [
       484
-    ]
+    ],
+    "agotado": true
   },
   {
     "id": 486,
@@ -14075,7 +14085,8 @@ export const products = [
     ],
     "ml": 90,
     "precioUSD": 25,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "agotado": true
   },
   {
     "id": 489,
@@ -16648,7 +16659,8 @@ export const products = [
     ],
     "ml": 200,
     "precioUSD": 40,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "agotado": true
   },
   {
     "id": 584,
@@ -17232,7 +17244,8 @@ export const products = [
     ],
     "ml": 100,
     "precioUSD": 125,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "agotado": true
   },
   {
     "id": 605,
@@ -17810,7 +17823,8 @@ export const products = [
     ],
     "ml": 80,
     "precioUSD": 150,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "agotado": true
   },
   {
     "id": 625,
