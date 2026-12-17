@@ -18005,7 +18005,7 @@ export const products = [
       "Almizcle"
     ],
     "ml": 100,
-    "precioUSD": 40,
+    "precioUSD": 50,
     "categoria": "arabes"
   },
   {

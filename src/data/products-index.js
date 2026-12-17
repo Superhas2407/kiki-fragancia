@@ -7890,7 +7890,7 @@ export const products = [
     "tipo": "Eau de Parfum",
     "genero": "Unisex",
     "ml": 100,
-    "precioUSD": 40,
+    "precioUSD": 50,
     "categoria": "arabes"
   },
   {
