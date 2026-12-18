@@ -7014,8 +7014,9 @@ export const products = [
     "tipo": "Eau de Toilette",
     "genero": "Masculino",
     "ml": 125,
-    "precioUSD": null,
-    "categoria": "disenador"
+    "precioUSD": 170,
+    "categoria": "disenador",
+    "agotado": true
   },
   {
     "id": 560,
