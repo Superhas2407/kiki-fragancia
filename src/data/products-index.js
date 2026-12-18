@@ -846,8 +846,7 @@ export const products = [
     "genero": "Femenino",
     "ml": 100,
     "precioUSD": 30,
-    "categoria": "disenador",
-    "agotado": true
+    "categoria": "disenador"
   },
   {
     "id": 68,
@@ -1708,8 +1707,7 @@ export const products = [
     "genero": "Unisex",
     "ml": 60,
     "precioUSD": 30,
-    "categoria": "arabes",
-    "agotado": true
+    "categoria": "arabes"
   },
   {
     "id": 137,
@@ -1721,7 +1719,8 @@ export const products = [
     "genero": "Unisex",
     "ml": 60,
     "precioUSD": 30,
-    "categoria": "arabes"
+    "categoria": "arabes",
+    "agotado": true
   },
   {
     "id": 138,
@@ -1733,7 +1732,8 @@ export const products = [
     "genero": "Femenino",
     "ml": 60,
     "precioUSD": 30,
-    "categoria": "arabes"
+    "categoria": "arabes",
+    "agotado": true
   },
   {
     "id": 139,
@@ -3070,7 +3070,7 @@ export const products = [
     "tipo": "Eau de Toilette",
     "genero": "Femenino",
     "ml": 75,
-    "precioUSD": 35,
+    "precioUSD": 40,
     "categoria": "disenador"
   },
   {
@@ -4812,7 +4812,8 @@ export const products = [
     "genero": "Masculino",
     "ml": 100,
     "precioUSD": 25,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "agotado": true
   },
   {
     "id": 383,
@@ -4941,7 +4942,8 @@ export const products = [
     "genero": "Masculino",
     "ml": 100,
     "precioUSD": 25,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "agotado": true
   },
   {
     "id": 393,
@@ -5668,7 +5670,8 @@ export const products = [
     "genero": "Femenino",
     "ml": 100,
     "precioUSD": 90,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "agotado": true
   },
   {
     "id": 452,
@@ -6312,7 +6315,8 @@ export const products = [
     "genero": "Masculino",
     "ml": 100,
     "precioUSD": 115,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "agotado": true
   },
   {
     "id": 504,
@@ -6362,7 +6366,8 @@ export const products = [
     "genero": "Masculino",
     "ml": 100,
     "precioUSD": 55,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "agotado": true
   },
   {
     "id": 508,
@@ -6374,7 +6379,8 @@ export const products = [
     "genero": "Masculino",
     "ml": 100,
     "precioUSD": 110,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "agotado": true
   },
   {
     "id": 509,
@@ -6735,7 +6741,8 @@ export const products = [
     "genero": "Femenino",
     "ml": 75,
     "precioUSD": 40,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "agotado": true
   },
   {
     "id": 538,
@@ -7269,7 +7276,7 @@ export const products = [
     "tipo": "Eau de Parfum",
     "genero": "Femenino",
     "ml": 100,
-    "precioUSD": 155,
+    "precioUSD": 165,
     "categoria": "disenador"
   },
   {
@@ -7361,7 +7368,8 @@ export const products = [
     "genero": "Masculino",
     "ml": 100,
     "precioUSD": 25,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "agotado": true
   },
   {
     "id": 588,
@@ -7398,7 +7406,8 @@ export const products = [
     "genero": "Masculino",
     "ml": 100,
     "precioUSD": 25,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "agotado": true
   },
   {
     "id": 591,
@@ -7450,7 +7459,8 @@ export const products = [
     "categoria": "arabes",
     "variantIds": [
       574
-    ]
+    ],
+    "agotado": true
   },
   {
     "id": 595,
@@ -7561,7 +7571,8 @@ export const products = [
     "genero": "Masculino",
     "ml": 100,
     "precioUSD": 110,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "agotado": true
   },
   {
     "id": 604,
@@ -7696,7 +7707,8 @@ export const products = [
     "genero": "Femenino",
     "ml": 80,
     "precioUSD": 25,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "agotado": true
   },
   {
     "id": 615,
@@ -7830,7 +7842,7 @@ export const products = [
     "tipo": "Eau de Toilette",
     "genero": "Masculino",
     "ml": 75,
-    "precioUSD": 35,
+    "precioUSD": 40,
     "categoria": "disenador"
   },
   {
