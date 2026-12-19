@@ -139,6 +139,19 @@ export default function VitrinaCard({ product, badge = null, ribbon = null, ribb
         <div className="vitrina-pedestal" />
         <div className="vitrina-vignette" aria-hidden="true" />
 
+        {modernPreview ? (
+          agotado ? <span className="vitrina-status-chip vitrina-status-chip--sold"><span className="vitrina-status-dot" aria-hidden="true" />Agotado</span>
+          : promotion?.count >= 2 ? <button type="button" className="vitrina-status-chip vitrina-status-chip--combo"
+              aria-label={'Armar combo ' + promotion.name + ': ' + promotion.label + ' en divisas'}
+              onClick={e => { e.preventDefault(); e.stopPropagation(); navigate('/promociones/' + promotion.id) }}>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 3h9l9 9-9 9-9-9z"/><circle cx="7.5" cy="7.5" r="1"/></svg>
+              <span>{promotion.label}</span>
+            </button>
+          : promotion ? <span className="vitrina-status-chip vitrina-status-chip--combo">Precio especial</span>
+          : currency === 'usd' && effectiveDiscount ? <span className="vitrina-status-chip vitrina-status-chip--discount">−{effectiveDiscount}%</span>
+          : ribbon || badge ? <span className="vitrina-status-chip vitrina-status-chip--other">{ribbon || badge}</span>
+          : null
+        ) : <>
         {badge && (
           <span className="badge-regalo">{badge}</span>
         )}
@@ -164,6 +177,7 @@ export default function VitrinaCard({ product, badge = null, ribbon = null, ribb
             <span>{ribbon}</span>
           </div>
         ) : false}
+        </>}
 
         {/* Wishlist heart button */}
         <button
@@ -265,9 +279,14 @@ export default function VitrinaCard({ product, badge = null, ribbon = null, ribb
           return (
             <div className="vitrina-price">
               <div className="vitrina-price-disc-block">
-                {effectiveDiscount ? (
+                {!modernPreview ? (effectiveDiscount ? (
                   <span className="vitrina-price-badge">{effectiveDiscount}% DESCUENTO</span>
-                ) : promotion ? <span className="vitrina-price-badge vitrina-price-badge--promo">{promotion.count === 1 ? 'PRECIO ESPECIAL · DIVISAS' : `COMBO ${promotion.label} · DIVISAS`}</span> : null}
+                ) : promotion ? <span className="vitrina-price-badge vitrina-price-badge--promo">{promotion.count === 1 ? 'PRECIO ESPECIAL · DIVISAS' : `COMBO ${promotion.label} · DIVISAS`}</span> : null) : (
+                  <>
+                    {promotion?.count >= 2 && <span className="vitrina-price-context">Precio individual</span>}
+                    {promotion && effectiveDiscount ? <span className="vitrina-price-context">−{effectiveDiscount}% descuento</span> : null}
+                  </>
+                )}
                 <span className="vitrina-price-usd vitrina-price-usd--big">
                   {hasRange ? 'Desde ' : ''}REF: {priceUsd}
                 </span>
@@ -281,7 +300,7 @@ export default function VitrinaCard({ product, badge = null, ribbon = null, ribb
           )
         })()}
         {modernPreview && <div className="vitrina-modern-actions">
-          <span className="vitrina-modern-caption">{agotado ? 'Sin disponibilidad' : promotion ? 'Oferta en divisas' : 'Original verificado'}</span>
+          <span className="vitrina-modern-caption">{agotado ? 'Sin disponibilidad' : promotion?.count >= 2 ? 'Combo en divisas' : promotion ? 'Oferta en divisas' : 'Original verificado'}</span>
           {!agotado && <button
             type="button"
             className={`vitrina-modern-add${added ? ' added' : ''}`}

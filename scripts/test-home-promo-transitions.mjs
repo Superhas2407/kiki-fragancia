@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+import { getComboSelection, adjustComboSelection } from '../src/lib/combo-selection.js'
 import { sanitizePromotions, buildPromotionCards } from '../src/data/store-promotions.js'
 const home=readFileSync('src/pages/Landing.jsx','utf8')
 const promo=readFileSync('src/components/BlackFridaySection.jsx','utf8')
@@ -62,3 +63,27 @@ assert.equal(cards[0].count,3)
 assert.deepEqual(buildPromotionCards(products,[]),[])
 assert.deepEqual(buildPromotionCards([],sanitizePromotions(rows,now)),[])
 console.log('Promotions showcase: above-the-fold entry, responsive cards, exact campaign route, live eligibility, no expired/disabled/sold-out offers.')
+
+const comboPage=readFileSync('src/pages/ArmarCombo.jsx','utf8')
+const card=readFileSync('src/components/VitrinaCard.jsx','utf8')
+assert.match(comboPage,/combo-mobile-summary/)
+assert.match(comboPage,/ComboBuilder key=\{promoId\}/)
+assert.match(comboPage,/adjustComboSelection\(prev, eligible/)
+assert.match(comboPage,/setCurrency\('usd'\)/)
+assert.match(comboPage,/verified\.total !== promo\.count/)
+assert.match(card,/vitrina-status-chip--combo/)
+assert.match(card,/vitrina-status-chip--sold/)
+assert.match(card,/Precio individual/)
+let selection={}
+const eligible=[{id:1},{id:2}]
+selection=adjustComboSelection(selection,eligible,1,1,2)
+selection=adjustComboSelection(selection,eligible,1,1,2)
+selection=adjustComboSelection(selection,eligible,2,1,2)
+assert.equal(getComboSelection(selection,eligible).total,2)
+assert.deepEqual(selection,{1:2})
+selection=adjustComboSelection(selection,eligible,1,-1,2)
+selection=adjustComboSelection(selection,eligible,2,1,2)
+assert.deepEqual(selection,{1:1,2:1})
+assert.equal(getComboSelection(selection,[{id:1}]).total,1)
+assert.deepEqual(adjustComboSelection(selection,[{id:1}],2,1,2),{1:1})
+console.log('Combo selection caps, repeats, removal and live eligibility validated.')

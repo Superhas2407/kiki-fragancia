@@ -35,11 +35,14 @@ const WhatsAppIcon = () => (
 export default function WhatsAppFab() {
   const { drawerOpen } = useCartContext()
   const waUrl = useWaUrl()
+  const { pathname } = useLocation()
+  const isCombo = pathname.startsWith('/promociones/')
 
   if (drawerOpen) return null
 
   return (
     <a
+      className={isCombo ? "whatsapp-fab--combo" : undefined}
       href={waUrl}
       target="_blank"
       rel="noopener noreferrer"
