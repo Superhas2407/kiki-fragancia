@@ -64,6 +64,34 @@ console.log('Obteniendo productos desde Sanity...')
 const raw = await fetchWithRetry(QUERY)
 console.log(`  ${raw.length} productos recibidos`)
 
+// Preview-only health check, using the same public credentials and rules as the storefront.
+// Logs aggregate counts only; never activates, edits, or exposes unpublished campaigns.
+if (process.env.VERCEL_ENV === 'preview' && process.env.VERCEL_GIT_COMMIT_REF === 'preview/mobile-product-cards-20261123') {
+  try {
+    const { sanitizePromotions, buildPromotionCards } = await import('../src/data/store-promotions.js')
+    const publicClient = createClient({
+      projectId: process.env.VITE_SANITY_PROJECT_ID || '7j25mwk7',
+      dataset: process.env.VITE_SANITY_DATASET || 'production',
+      apiVersion: '2024-01-01',
+      useCdn: false,
+    })
+    const campaignsQuery = '*[_type == "promotion" && !(_id in path("drafts.**")) && !(_id in path("versions.**")) && active == true]{_id,name,"id":slug.current,count,priceUSD,active,startsAt,endsAt,conditions,"productIds":eligibleProducts[]->id}'
+    const now = new Date()
+    const campaigns = await publicClient.fetch(campaignsQuery)
+    const individuallyValid = campaigns.filter(row => sanitizePromotions([row], now).length).length
+    const valid = sanitizePromotions(campaigns, now)
+    const cards = buildPromotionCards(raw, valid)
+    console.log('[PROMO-CHECK] ' + JSON.stringify({
+      publicPublishedEnabled: campaigns.length,
+      individuallyValid, afterOverlapCheck: valid.length,
+      visibleWithAvailableProducts: cards.length,
+    }))
+  } catch (err) {
+    console.warn('[PROMO-CHECK] Public verification failed: HTTP ' + (err?.statusCode || 'unknown'))
+  }
+}
+
+
 function toStr(val) {
   if (!val) return null
   if (Array.isArray(val)) return val.join(', ')
