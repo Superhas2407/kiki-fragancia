@@ -275,6 +275,19 @@ export default function Header() {
           <div className="mobile-header-actions">
             <button type="button" className="mobile-header-currency" onClick={() => setCurrency(currency === 'usd' ? 'bs' : 'usd')}
               aria-label={currency === 'usd' ? 'Precios en REF. Cambiar a bolívares' : 'Precios en Bs. Cambiar a divisas'}>{currency === 'usd' ? 'REF' : 'Bs'}</button>
+            <button type="button" className="mobile-header-icon mobile-theme-toggle" onClick={toggle}
+              aria-label={theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
+              title={theme === 'dark' ? 'Modo claro' : 'Modo oscuro'}>
+              {theme === 'dark' ? (
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/>
+                </svg>
+              ) : (
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M21 13.2A9.2 9.2 0 0 1 10.8 3a9.2 9.2 0 1 0 10.2 10.2Z"/>
+                </svg>
+              )}
+            </button>
             <WishlistButton />
             <button type="button" ref={accountTriggerRef} className="mobile-header-icon" onClick={() => setMenuOpen(true)}
               aria-label="Cuenta y preferencias" aria-haspopup="dialog" aria-expanded={menuOpen}>
