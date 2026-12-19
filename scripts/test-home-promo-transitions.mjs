@@ -3,8 +3,12 @@ import { readFileSync } from 'node:fs'
 const home=readFileSync('src/pages/Landing.jsx','utf8')
 const promo=readFileSync('src/components/BlackFridaySection.jsx','utf8')
 const styles=readFileSync('src/index.css','utf8')
-assert.match(home,/const showingPromos = rect && rect\.top/)
-assert.match(home,/!showingPromos/)
+// The redesigned homepage uses in-flow navigation and promotional cards,
+// rather than mounting a floating purchase CTA that could cover promotions.
+assert.doesNotMatch(home,/landing-sticky-cta|showingPromos/)
+assert.match(home,/<BlackFridaySection\s*\/>/)
+assert.match(home,/<BestsellerRow\s*\/>\s*<BlackFridaySection\s*\/>\s*<NewLaunchBanner\s*\/>/)
+assert.match(promo,/if\s*\(!promotions\.length\)\s*return null/)
 assert.match(promo,/bf-section--banner/)
 assert.match(promo,/bf-banner-link/)
 assert.match(promo,/bf-section-intro/)
