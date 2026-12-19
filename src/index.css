@@ -7683,3 +7683,97 @@
   .testimonials-section .testimonials-grid { gap: 18px; }
   .testimonials-section .testimonials-sub { margin-bottom: 12px; }
 }
+
+
+/* Mobile Tienda typography — visual feedback, 19 Dec.
+   Real Gotham Bold only for the product name; use a legible regular-weight
+   companion for small labels instead of treating Gotham Thin as variable.
+   Keep the white cards, original images, pricing markup and controls. */
+@media (max-width: 767px) {
+  .tienda-page .vitrina-grid--mobile-preview .vitrina-card--modern-preview {
+    --card-label-font: 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+    --card-text: #24211E;
+    --card-secondary: #5E5750;
+    --card-muted: #68615A;
+  }
+  .tienda-page .vitrina-grid--mobile-preview .vitrina-card--modern-preview .vitrina-info {
+    gap: 5px;
+    padding: 11px 10px 10px !important;
+  }
+  .tienda-page .vitrina-grid--mobile-preview .vitrina-card--modern-preview .vitrina-info-row {
+    gap: 3px;
+    margin-bottom: 0;
+  }
+  .tienda-page .vitrina-grid--mobile-preview .vitrina-card--modern-preview .vitrina-house {
+    font-family: var(--card-label-font);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .045em;
+    line-height: 1.3;
+    color: var(--card-secondary) !important;
+    -webkit-text-stroke: 0;
+    opacity: 1;
+  }
+  .tienda-page .vitrina-grid--mobile-preview .vitrina-card--modern-preview .vitrina-meta {
+    font-family: var(--card-label-font);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .01em;
+    line-height: 1.3;
+    color: var(--card-muted) !important;
+    -webkit-text-stroke: 0;
+    opacity: 1;
+  }
+  .tienda-page .vitrina-grid--mobile-preview .vitrina-card--modern-preview .vitrina-name {
+    font-family: 'KikiGothamDisplay', sans-serif;
+    font-weight: 700;
+    font-size: clamp(14px, 3.7vw, 16px);
+    letter-spacing: -.018em;
+    line-height: 1.24;
+    min-height: 2.48em;
+    margin: 1px 0 0;
+    color: var(--card-text) !important;
+    -webkit-text-stroke: 0;
+    font-synthesis: none;
+  }
+  .tienda-page .vitrina-grid--mobile-preview .vitrina-card--modern-preview .vitrina-price {
+    padding-top: 1px;
+    margin: 0;
+  }
+  .tienda-page .vitrina-grid--mobile-preview .vitrina-card--modern-preview .vitrina-price-usd {
+    font-family: var(--card-label-font);
+    font-weight: 600;
+    font-size: clamp(15px, 4vw, 17px) !important;
+    letter-spacing: 0;
+    line-height: 1.25;
+    font-variant-numeric: tabular-nums;
+    color: var(--card-text) !important;
+    -webkit-text-stroke: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .tienda-page .vitrina-grid--mobile-preview .vitrina-card--modern-preview .vitrina-modern-actions {
+    margin-top: 4px;
+    padding-top: 7px;
+  }
+  .tienda-page .vitrina-grid--mobile-preview .vitrina-card--modern-preview .vitrina-modern-caption {
+    font-family: var(--card-label-font);
+    font-size: 10.5px;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: 0;
+    color: var(--card-muted);
+  }
+  .tienda-page .vitrina-grid--mobile-preview .vitrina-card--modern-preview .vitrina-ribbon > span,
+  .tienda-page .vitrina-grid--mobile-preview .vitrina-card--modern-preview .vitrina-price-badge,
+  .tienda-page .vitrina-grid--mobile-preview .vitrina-card--modern-preview .vitrina-size-pill {
+    font-family: var(--card-label-font);
+    font-weight: 600;
+    letter-spacing: .015em;
+    -webkit-text-stroke: 0;
+  }
+  .tienda-page .vitrina-grid--mobile-preview .vitrina-card--modern-preview .vitrina-price-badge {
+    font-size: 10px;
+    line-height: 1.25;
+  }
+}
