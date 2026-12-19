@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
-import { usePromotions } from '../context/PromotionsContext'
+import { usePromotions, usePromotionsStatus } from '../context/PromotionsContext'
 import { useIndexProducts, resolveProductImage, productImageSrcSet } from '../context/SanityProductsContext'
 import { buildPromotionCards } from '../data/store-promotions'
 import { toSlug } from '../lib/slugs'
@@ -50,6 +50,7 @@ function CustomBanner() {
 
 export default function BlackFridaySection({ full = false }) {
   const promotions = usePromotions()
+  const status = usePromotionsStatus()
   const products = useIndexProducts()
   const campaigns = useMemo(() => buildPromotionCards(products, promotions), [products, promotions])
   const [filter, setFilter] = useState('all')
@@ -73,7 +74,7 @@ export default function BlackFridaySection({ full = false }) {
         </div>
         {!campaigns.length ? (
           <div className="promo-empty">
-            <p>Las promociones se actualizan según disponibilidad.</p>
+            <p role="status">{status === 'loading' ? 'Consultando promociones…' : status === 'error' ? 'No pudimos verificar las promociones en este momento. Intenta más tarde.' : 'Por ahora no hay promociones disponibles para mostrar.'}</p>
             <Link to="/tienda">Explorar fragancias</Link>
           </div>
         ) : <>

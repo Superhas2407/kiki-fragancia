@@ -13,13 +13,6 @@ import { norm, productMatchesQuery, scoreProduct } from '../lib/search'
 import { toSlug } from '../lib/slugs'
 const AuthModal = lazy(() => import('./AuthModal'))
 
-const NAV_LINKS = [
-  { label: 'Colección', to: '/tienda',                              type: 'route'    },
-  { label: 'Nosotros',  to: '/#nosotros',                           type: 'anchor'   },
-  { label: 'Instagram', to: 'https://instagram.com/kiki_fragancia', type: 'external' },
-  { label: 'Contacto',  to: '/#contacto',                           type: 'anchor'   },
-]
-
 const TRENDING_TERMS = ['Khamrah', 'Oud', '9 PM', 'Lattafa', 'Floral', 'Afnan']
 
 const MEGA_CATS = [
@@ -36,14 +29,6 @@ const CartIcon = ({ size = 18 }) => (
     <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
     <line x1="3" y1="6" x2="21" y2="6" />
     <path d="M16 10a4 4 0 01-8 0" />
-  </svg>
-)
-
-const HamburgerIcon = () => (
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
-    <line x1="3" y1="6" x2="21" y2="6" />
-    <line x1="3" y1="12" x2="21" y2="12" />
-    <line x1="3" y1="18" x2="21" y2="18" />
   </svg>
 )
 
@@ -134,7 +119,7 @@ export default function Header() {
   const allProducts = useIndexProducts()
   const { theme, toggleTheme: toggle } = useTheme()
   const { currency, setCurrency } = useCurrency()
-  const { ids: wishlistIds, setDrawerOpen: openWishlist, authModalOpen, setAuthModalOpen } = useWishlist()
+  const { authModalOpen, setAuthModalOpen } = useWishlist()
   const { session } = useAuth()
   const location = useLocation()
   const navigate = useNavigate()
@@ -150,6 +135,8 @@ export default function Header() {
   const [userMenuOpen, setUserMenuOpen] = useState(false)
   const searchInputRef = useRef(null)
   const megaTimer = useRef(null)
+  const accountTriggerRef = useRef(null)
+  const accountSheetRef = useRef(null)
 
   function openMega() { clearTimeout(megaTimer.current); setMegaOpen(true) }
   function closeMega() { megaTimer.current = setTimeout(() => setMegaOpen(false), 180) }
@@ -212,23 +199,28 @@ export default function Header() {
     return () => document.removeEventListener('keydown', onKey)
   }, [searchOpen, suggestions])
 
-  const mobileParams = new URLSearchParams(location.search)
-  const mActiveTipo   = mobileParams.get('tipo')
-  const mActiveGenero = mobileParams.get('genero')
-
-  function generoTo(key) {
-    const p = new URLSearchParams()
-    if (mActiveTipo) p.set('tipo', mActiveTipo)
-    if (key) p.set('genero', key)
-    return p.toString() ? `/tienda?${p}` : '/tienda'
-  }
-
-  function tipoTo(key) {
-    const p = new URLSearchParams()
-    if (mActiveGenero) p.set('genero', mActiveGenero)
-    p.set('tipo', key)
-    return `/tienda?${p}`
-  }
+  useEffect(() => {
+    if (!menuOpen) return
+    const panel = accountSheetRef.current
+    panel?.querySelector('button')?.focus()
+    function onKey(e) {
+      if (e.key === 'Escape') setMenuOpen(false)
+      if (e.key !== 'Tab') return
+      const controls = Array.from(panel?.querySelectorAll('button, a[href]') || [])
+      const first = controls[0], last = controls[controls.length - 1]
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last?.focus() }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first?.focus() }
+    }
+    const mq = window.matchMedia('(min-width: 1024px)')
+    const onResize = e => { if (e.matches) setMenuOpen(false) }
+    document.addEventListener('keydown', onKey)
+    mq.addEventListener('change', onResize)
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      mq.removeEventListener('change', onResize)
+      accountTriggerRef.current?.focus()
+    }
+  }, [menuOpen])
 
   function handleSearch(e) {
     e.preventDefault()
@@ -255,10 +247,6 @@ export default function Header() {
         <div className="header-inner">
           {/* LEFT — mobile: hamburger | desktop: currency + theme */}
           <div className="header-util-left">
-            <button className="hamburger-btn header-desktop-hide" onClick={() => setMenuOpen(v => !v)}
-              aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'} aria-expanded={menuOpen}>
-              {menuOpen ? <CloseIcon /> : <HamburgerIcon />}
-            </button>
             <span className="header-mobile-hide">
               <div className="currency-pill">
                 {[{ val: 'usd', label: 'REF' }, { val: 'bs', label: 'Bs' }].map(({ val, label }) => {
@@ -282,6 +270,18 @@ export default function Header() {
           <Link to="/" className="kiki-logo">
             <img src={theme === 'warm' ? '/logo-warm.svg' : '/logo vector letras.svg'} alt="KiKi Fragancia" className="kiki-logo-img" />
           </Link>
+
+          <div className="mobile-header-actions">
+            <button type="button" className="mobile-header-currency" onClick={() => setCurrency(currency === 'usd' ? 'bs' : 'usd')}
+              aria-label={currency === 'usd' ? 'Precios en REF. Cambiar a bolívares' : 'Precios en Bs. Cambiar a divisas'}>{currency === 'usd' ? 'REF' : 'Bs'}</button>
+            <WishlistButton />
+            <button type="button" ref={accountTriggerRef} className="mobile-header-icon" onClick={() => setMenuOpen(true)}
+              aria-label="Cuenta y preferencias" aria-haspopup="dialog" aria-expanded={menuOpen}>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <circle cx="12" cy="8" r="4" /><path d="M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2" />
+              </svg>
+            </button>
+          </div>
 
           {useRetailHeader && <nav className="home-header-nav" aria-label="Categorías principales">
             <Link to="/tienda">Tienda</Link>
@@ -391,82 +391,35 @@ export default function Header() {
 
       </header>
 
-      {/* Backdrop */}
-      <div
-        className={`kiki-mobile-backdrop${menuOpen ? ' open' : ''}`}
-        onClick={() => setMenuOpen(false)}
-        aria-hidden="true"
-      />
-
-      {/* Sidebar deslizante */}
-      <div className={`kiki-mobile-menu${menuOpen ? ' open' : ''}`} aria-hidden={!menuOpen}>
-        <div className="mobile-menu-header">
-          <img src={theme === 'warm' ? '/logo-warm.svg' : '/logo vector letras.svg'} alt="KiKi Fragancia" className="kiki-logo-img" />
-          <button onClick={() => setMenuOpen(false)} className="mobile-menu-close">
-            <CloseIcon />
-          </button>
-        </div>
-
-        <nav className="kiki-mobile-nav">
-          <Link to="/tienda" className="mobile-nav-link" style={{ transitionDelay: '40ms' }}>
-            Todas las fragancias
-          </Link>
-          <Link to="/promociones" className="mobile-nav-link mobile-promo-link" style={{ transitionDelay: '80ms' }}>Promociones</Link>
-
-          {[
-            { key: 'Masculino', label: 'Hombre' },
-            { key: 'Femenino',  label: 'Mujer'  },
-            { key: 'Unisex',    label: 'Unisex' },
-          ].map((l, i) => (
-            <Link key={l.label} to={generoTo(l.key)} className="mobile-nav-link" style={{ transitionDelay: `${i * 40 + 120}ms` }}>
-              {l.label}
-            </Link>
-          ))}
-
-          <div className="mobile-nav-divider" />
-
-          {[
-            { key: 'arabes',    label: 'Árabes'    },
-            { key: 'disenador', label: 'Diseñador' },
-            { key: 'nicho',     label: 'Nicho'     },
-          ].map((l, i) => (
-            <Link key={l.key} to={tipoTo(l.key)} className="mobile-nav-link" style={{ transitionDelay: `${i * 40 + 300}ms` }}>
-              {l.label}
-            </Link>
-          ))}
-
-          <div className="mobile-nav-divider" />
-
-          <a href="/#nosotros" className="mobile-nav-link" style={{ transitionDelay: '420ms' }}>Nosotros</a>
-          <a href="https://instagram.com/kiki_fragancia" target="_blank" rel="noopener noreferrer" className="mobile-nav-link" style={{ transitionDelay: '460ms' }}>Instagram</a>
-        </nav>
-
-        {/* Utilidades al fondo — compactas */}
-        <div className="mobile-menu-utils">
-          <button onClick={() => { openWishlist(true); setMenuOpen(false) }} className="mobile-util-link">
-            ♡ Deseos{wishlistIds.length > 0 ? ` (${wishlistIds.length})` : ''}
-          </button>
-          {session ? (
-            <button onClick={async () => { await (await getSupabase()).auth.signOut(); setMenuOpen(false) }} className="mobile-util-link">
-              ○ Cerrar sesión
-            </button>
-          ) : (
-            <button onClick={() => { setAuthOpen(true); setMenuOpen(false) }} className="mobile-util-link">
-              ○ Iniciar sesión
-            </button>
-          )}
-          <button onClick={toggle} className="mobile-util-link">
-            {theme === 'dark' ? '☀ Modo claro' : '☾ Modo oscuro'}
-          </button>
-          <div className="mobile-currency-row">
-            {[{ val: 'usd', label: 'REF' }, { val: 'bs', label: 'Bs' }].map(({ val, label }) => (
-              <button key={val} onClick={() => setCurrency(val)} className={`mobile-currency-btn${currency === val ? ' active' : ''}`}>
-                {label}
-              </button>
-            ))}
+      {menuOpen && <div className="mobile-account-backdrop" onClick={() => setMenuOpen(false)}>
+        <section ref={accountSheetRef} className="mobile-account-sheet" role="dialog" aria-modal="true" aria-label="Cuenta y preferencias" onClick={e => e.stopPropagation()}>
+          <div className="mobile-account-heading">
+            <h2>Cuenta y preferencias</h2>
+            <button type="button" onClick={() => setMenuOpen(false)} className="mobile-account-close" aria-label="Cerrar"><CloseIcon /></button>
           </div>
-        </div>
-      </div>
+          {session ? <>
+            <p className="mobile-account-email">{session.user.email}</p>
+            <button className="mobile-account-primary" onClick={async () => { await (await getSupabase()).auth.signOut(); setMenuOpen(false) }}>Cerrar sesión</button>
+          </> : <button className="mobile-account-primary" onClick={() => { setMenuOpen(false); setAuthOpen(true) }}>Iniciar sesión</button>}
+          <div className="mobile-account-setting">
+            <span>Moneda</span>
+            <div className="mobile-account-switch">
+              {[{ val: 'usd', label: 'REF' }, { val: 'bs', label: 'Bs' }].map(({ val, label }) => (
+                <button key={val} onClick={() => setCurrency(val)} aria-pressed={currency === val}>{label}</button>
+              ))}
+            </div>
+          </div>
+          <div className="mobile-account-setting">
+            <span>Apariencia</span>
+            <button className="mobile-account-theme" onClick={toggle}>{theme === 'dark' ? '☀ Modo claro' : '☾ Modo oscuro'}</button>
+          </div>
+          <div className="mobile-account-links">
+            <a href="/#nosotros" onClick={() => setMenuOpen(false)}>Nosotros</a>
+            <a href="/#contacto" onClick={() => setMenuOpen(false)}>Contacto</a>
+            <a href="https://instagram.com/kiki_fragancia" target="_blank" rel="noopener noreferrer">Instagram</a>
+          </div>
+        </section>
+      </div>}
 
       {/* Search overlay — panel style */}
       {searchOpen && (

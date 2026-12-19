@@ -8012,3 +8012,49 @@
   .tienda-page .tienda-promo-row { gap: 8px; }
   .tienda-promo-all { margin-left: 0; }
 }
+
+/* Mobile storefront navigation — one primary destination per tab. Desktop unchanged. */
+.mobile-header-actions, .ann-mobile-content, .mobile-account-backdrop { display: none; }
+@media (max-width: 1023px) {
+  .kiki-header, [data-theme='warm'] .kiki-header { background: #111; border-bottom: 1px solid #292622; }
+  .kiki-header::before { display: none; }
+  .kiki-header .header-inner { grid-template-columns: minmax(0, 1fr) auto; gap: 6px; padding: 0 12px 0 16px; height: 64px; }
+  .kiki-header .header-util-left, .kiki-header .header-util-right, .kiki-header .home-header-nav, .kiki-header .header-cat-nav { display: none !important; }
+  .kiki-header .kiki-logo { grid-column: 1; justify-self: start; min-width: 0; width: 100%; }
+  .kiki-header .kiki-logo-img { width: min(100%, 178px); height: 23px; max-height: none; object-fit: contain; object-position: left center; }
+  .mobile-header-actions { grid-column: 2; display: flex; align-items: center; gap: 2px; color: #fff; }
+  .mobile-header-actions button { color: #fff !important; min-width: 44px; min-height: 44px; }
+  .mobile-header-icon, .mobile-header-currency { border: 0; background: none; cursor: pointer; padding: 0; display: grid; place-items: center; }
+  .mobile-header-currency { font: 600 11px/1 'Avenir Next','Segoe UI',system-ui,sans-serif; color: #E8D3AF !important; }
+  .mobile-header-currency::after { content: ''; width: 12px; height: 1px; background: #B89A5F; position: absolute; transform: translateY(12px); }
+  .mobile-header-actions button:focus-visible, .bottom-nav-item:focus-visible { outline: 2px solid #B89A5F; outline-offset: -3px; border-radius: 5px; }
+  .announcement-bar .ann-marquee-track { display: none; }
+  .announcement-bar .ann-mobile-content { display: flex; align-items: center; justify-content: center; width: 100%; padding: 0 44px 0 12px; box-sizing: border-box; text-align: center; color: #5E3A0E; font: 600 11px/1.35 'Avenir Next','Segoe UI',system-ui,sans-serif; }
+  .ann-mobile-content a { color: inherit; text-decoration: none; padding: 8px 0; }
+  .announcement-bar .announcement-bar-close { background: transparent; color: #5E3A0E; width: 40px; font-size: 20px; opacity: 1; }
+  .bottom-nav { height: calc(60px + env(safe-area-inset-bottom, 0px)); z-index: 100; background: var(--bg); box-shadow: 0 -3px 18px rgba(0,0,0,.07); padding-inline: 4px; }
+  .bottom-nav .bottom-nav-item { color: var(--ink-mute); font: 500 11px/1.2 'Avenir Next','Segoe UI',system-ui,sans-serif; letter-spacing: 0; text-transform: none; -webkit-text-stroke: 0; gap: 5px; padding: 4px 1px; justify-content: center; position: relative; }
+  .bottom-nav .bottom-nav-item svg { width: 21px; height: 21px; flex-shrink: 0; }
+  .bottom-nav .bottom-nav-item.active { color: var(--gold-ink); font-weight: 700; }
+  .bottom-nav .bottom-nav-item.active::before { content: ''; position: absolute; top: 2px; width: 24px; height: 2px; border-radius: 2px; background: var(--gold); }
+  .bottom-nav .bottom-nav-promos { color: #D99AAE; font-weight: 700; }
+  [data-theme='warm'] .bottom-nav .bottom-nav-promos { color: #873F50; }
+  .bottom-nav .bottom-nav-promos > svg { box-sizing: content-box; padding: 3px 10px; margin: -3px -10px; background: rgba(135,63,80,.13); border-radius: 9px; }
+  .bottom-nav .bottom-nav-promos.active::before { background: currentColor; }
+  .global-sidebar { display: none !important; }
+  .mobile-account-backdrop { display: flex; position: fixed; inset: 0; z-index: 9999; background: rgba(0,0,0,.48); align-items: flex-end; justify-content: center; }
+  .mobile-account-sheet { width: min(100%, 520px); max-height: 85dvh; overflow: auto; border-radius: 18px 18px 0 0; background: var(--bg); color: var(--ink); padding: 18px 20px calc(20px + env(safe-area-inset-bottom, 0px)); font: 500 14px/1.4 'Avenir Next','Segoe UI',system-ui,sans-serif; }
+  .mobile-account-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 12px; }
+  .mobile-account-heading h2 { font: 650 18px/1.25 'Avenir Next','Segoe UI',system-ui,sans-serif; margin: 0; color: var(--ink); }
+  .mobile-account-close { display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: transparent; color: var(--ink); cursor: pointer; }
+  .mobile-account-email { overflow-wrap: anywhere; color: var(--ink-mute); margin-bottom: 10px; }
+  .mobile-account-primary { width: 100%; min-height: 46px; border: 0; border-radius: 8px; background: var(--gold); color: var(--gold-fill-ink); font: 650 14px/1.3 'Avenir Next','Segoe UI',system-ui,sans-serif; cursor: pointer; margin-bottom: 12px; }
+  .mobile-account-setting { min-height: 62px; border-top: 1px solid var(--line2); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .mobile-account-switch { display: flex; border: 1px solid var(--line2); border-radius: 7px; overflow: hidden; }
+  .mobile-account-switch button, .mobile-account-theme { min-height: 40px; min-width: 56px; border: 0; background: transparent; color: var(--ink); padding: 8px 12px; font: inherit; cursor: pointer; }
+  .mobile-account-switch button[aria-pressed='true'] { background: var(--gold); color: var(--gold-fill-ink); font-weight: 700; }
+  .mobile-account-theme { border: 1px solid var(--line2); border-radius: 7px; }
+  .mobile-account-links { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; border-top: 1px solid var(--line2); padding-top: 9px; }
+  .mobile-account-links a { color: var(--ink-mute); display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-size: 12px; }
+  .mobile-account-sheet button:focus-visible, .mobile-account-sheet a:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+}

@@ -28,6 +28,11 @@ export default function AnnouncementBar() {
       {/* Barra superior */}
       {!barClosed && (
         <div className="announcement-bar">
+          <div className="ann-mobile-content">
+            {promotions.length > 0
+              ? <Link to="/promociones">Ver promociones <span aria-hidden="true">→</span></Link>
+              : <span>Envíos a Venezuela · Originales verificadas</span>}
+          </div>
           <div className="ann-marquee-track">
             {[0, 1, 2, 3, 4, 5].map(i => (
               <div key={i} className="ann-marquee-content" aria-hidden={i > 0}>
