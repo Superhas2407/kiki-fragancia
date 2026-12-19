@@ -1,23 +1,46 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+import { sanitizePromotions, buildPromotionCards } from '../src/data/store-promotions.js'
 const home=readFileSync('src/pages/Landing.jsx','utf8')
 const promo=readFileSync('src/components/BlackFridaySection.jsx','utf8')
 const styles=readFileSync('src/index.css','utf8')
-// The redesigned homepage uses in-flow navigation and promotional cards,
-// rather than mounting a floating purchase CTA that could cover promotions.
+const app=readFileSync('src/App.jsx','utf8')
+const header=readFileSync('src/components/Header.jsx','utf8')
+const ann=readFileSync('src/components/AnnouncementBar.jsx','utf8')
+const store=readFileSync('src/pages/Tienda.jsx','utf8')
 assert.doesNotMatch(home,/landing-sticky-cta|showingPromos/)
-assert.match(home,/<BlackFridaySection\s*\/>/)
-assert.match(home,/<BestsellerRow\s*\/>\s*<BlackFridaySection\s*\/>\s*<NewLaunchBanner\s*\/>/)
-assert.match(promo,/if\s*\(!promotions\.length\)\s*return null/)
-assert.match(promo,/bf-section--banner/)
-assert.match(promo,/bf-banner-link/)
-assert.match(promo,/bf-section-intro/)
-assert.match(promo,/to="\/tienda\?promos=1"/)
-assert.match(promo,/banner\.mobileUrl/)
-assert.match(styles,/\.bf-section--banner \{\s*padding-top: 0;/)
-assert.match(styles,/\.bf-banner-image \{ height: auto; object-fit: contain; \}/)
-assert.match(styles,/\.bf-section \.bf-offers \{\s*gap:/)
-assert.match(styles,/\.bf-section \.bf-offer \{\s*min-height: 320px;/)
+assert.match(home,/<Hero\s*\/>\s*<BlackFridaySection\s*\/>\s*<QuickGenero\s*\/>/)
+assert.match(promo,/if\s*\(!campaigns\.length && !full\)\s*return null/)
+assert.match(promo,/buildPromotionCards\(products, promotions\)/)
+assert.match(promo,/resolveProductImage\(p, 480\)/)
+assert.match(promo,/Armar combo/)
+assert.match(promo,/priceText/)
+assert.match(promo,/aria-pressed=\{activeFilter === value\}/)
+assert.match(app,/path="\/promociones" element=\{<PromotionsPage/)
+assert.match(header,/to="\/promociones" className="header-promo-link"/)
+assert.match(header,/to="\/promociones" className="mobile-nav-link mobile-promo-link"/)
+assert.match(ann,/promotions\.length > 0/)
+assert.doesNotMatch(ann,/Black Friday/)
+assert.match(store,/promotion\.id === requestedPromotion/)
+assert.match(styles,/\.promo-campaign--featured/)
+assert.match(styles,/\.promo-campaign-grid/)
 assert.match(styles,/@media \(max-width: 767px\)/)
 assert.doesNotMatch(promo,/<img[^>]+logo/i)
-console.log('Promo transition: no top gutter, no sticky CTA overlap, proper image aspect and responsive cards')
+const now='2026-12-19T12:00:00Z'
+const rows=[
+ {id:'combo',name:'Combo',active:true,count:3,priceUSD:60,productIds:[1,2,3]},
+ {id:'one',name:'Especial',active:true,count:1,priceUSD:20,productIds:[4]},
+ {id:'sold-out',name:'Agotado',active:true,count:2,priceUSD:50,productIds:[5]},
+ {id:'expired',name:'Vencido',active:true,count:2,priceUSD:50,productIds:[6],endsAt:'2026-12-01'},
+ {id:'inactive',name:'Inactiva',active:false,count:2,priceUSD:50,productIds:[7]},
+ {id:'missing',name:'Sin producto',active:true,count:2,priceUSD:50,productIds:[99]}
+]
+const products=[{id:1},{id:2,agotado:true},{id:3},{id:4},{id:5,agotado:true},{id:6},{id:7}]
+const cards=buildPromotionCards(products,sanitizePromotions(rows,now))
+assert.deepEqual(cards.map(p=>p.id),['combo','one'])
+assert.deepEqual(cards[0].products.map(p=>p.id),[1,3])
+assert.equal(cards[0].price,60)
+assert.equal(cards[0].count,3)
+assert.deepEqual(buildPromotionCards(products,[]),[])
+assert.deepEqual(buildPromotionCards([],sanitizePromotions(rows,now)),[])
+console.log('Promotions showcase: above-the-fold entry, responsive cards, exact campaign route, live eligibility, no expired/disabled/sold-out offers.')

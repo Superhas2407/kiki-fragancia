@@ -140,7 +140,7 @@ export default function Header() {
   const navigate = useNavigate()
   const isLanding = location.pathname === '/'
   const isStore = location.pathname === '/tienda' || location.pathname.startsWith('/tienda/')
-  const useRetailHeader = isLanding || isStore
+  const useRetailHeader = isLanding || isStore || location.pathname.startsWith('/promociones')
   const [menuOpen, setMenuOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
@@ -285,6 +285,7 @@ export default function Header() {
 
           {useRetailHeader && <nav className="home-header-nav" aria-label="Categorías principales">
             <Link to="/tienda">Tienda</Link>
+            <Link to="/promociones" className="header-promo-link">Promociones</Link>
             <Link to="/tienda?genero=Masculino">Hombre</Link>
             <Link to="/tienda?genero=Femenino">Mujer</Link>
             <Link to="/tienda?genero=Unisex">Unisex</Link>
@@ -359,6 +360,7 @@ export default function Header() {
                 </button>
               </div>
               <span className="header-cat-sep" />
+              <Link to="/promociones" className="header-cat-link">Promociones</Link>
               <a href="/#nosotros" className={`header-cat-link${isPath('/') ? ' active' : ''}`}>Nosotros</a>
               <a href="https://instagram.com/kiki_fragancia" target="_blank" rel="noopener noreferrer" className="header-cat-link">Instagram</a>
             </nav>
@@ -409,6 +411,7 @@ export default function Header() {
           <Link to="/tienda" className="mobile-nav-link" style={{ transitionDelay: '40ms' }}>
             Todas las fragancias
           </Link>
+          <Link to="/promociones" className="mobile-nav-link mobile-promo-link" style={{ transitionDelay: '80ms' }}>Promociones</Link>
 
           {[
             { key: 'Masculino', label: 'Hombre' },

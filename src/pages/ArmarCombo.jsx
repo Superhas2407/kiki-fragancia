@@ -20,7 +20,7 @@ export default function ArmarCombo() {
   const total = Object.values(selection).reduce((sum,n) => sum+n,0)
 
   if (!promo) return <main style={{ minHeight: '65vh', padding: '180px 24px 50px', textAlign: 'center' }}>
-    <h1>Esta promoción no está disponible</h1><Link to="/tienda">Volver a tienda</Link>
+    <h1>Esta promoción no está disponible</h1><Link to="/promociones">Ver promociones</Link>
   </main>
 
   function adjust(id, delta) {
@@ -42,7 +42,7 @@ export default function ArmarCombo() {
   }
 
   return <main style={{ maxWidth: 1180, margin: '0 auto', minHeight: '75vh', padding: 'calc(var(--bar-h, 0px) + var(--kiki-header-h, 76px) + 35px) 20px 80px', color: 'var(--ink)', fontFamily: "'KikiGotham', sans-serif" }}>
-    <Link to="/tienda?promos=1" style={{ color: 'var(--gold)', textDecoration: 'none', fontSize: 12 }}>← Ver promociones</Link>
+    <Link to="/promociones" style={{ color: 'var(--gold)', textDecoration: 'none', fontSize: 12 }}>← Ver promociones</Link>
     <p style={{ marginTop: 35, letterSpacing: '.18em', fontSize: 10, color: '#AE7381' }}>KIKI FRAGANCIA · PROMOCIONES</p>
     <h1 style={{ fontSize: 'clamp(30px, 5vw, 50px)', fontWeight: 300, margin: '12px 0' }}>Arma tu combo {promo.name}</h1>
     <p style={{ opacity: .7, fontSize: 14 }}>Selecciona {promo.count} fragancias participantes. Puedes combinar o repetir modelos según disponibilidad.</p>

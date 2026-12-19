@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect, useRef, Component, useTransition, startTransition } from 'react'
-import { useSearchParams, useNavigate } from 'react-router-dom'
+import { Link, useSearchParams, useNavigate } from 'react-router-dom'
 import Footer from '../components/Footer'
 import { useIndexProducts } from '../context/SanityProductsContext'
 import VitrinaCard from '../components/VitrinaCard'
@@ -619,6 +619,7 @@ export default function Tienda() {
   const mountRef  = useRef(true)
   const sentinelRef = useRef(null)
 
+  const requestedPromotion = searchParams.get('promo') || null
   const urlGenero     = searchParams.get('genero')     || null
   const urlTipo       = searchParams.get('tipo')       || null
   const urlColeccion  = searchParams.get('coleccion')  || null
@@ -688,7 +689,7 @@ export default function Tienda() {
     setSortBy('featured'); setSelectedMarcas([]); setSelectedTipos([]); setSoloAgotados(false); setSoloPromociones(false)
     setPriceRange(priceBounds)
     const params = new URLSearchParams(searchParams)
-    params.delete('precioMin'); params.delete('precioMax'); params.delete('promos')
+    params.delete('precioMin'); params.delete('precioMax'); params.delete('promos'); params.delete('promo')
     setSearchParams(params, { replace: true })
   }
   const activeFilterCount = selectedMarcas.length + selectedTipos.length + (sortBy !== 'featured' ? 1 : 0) + (urlTipo ? 1 : 0) + (urlColeccion ? 1 : 0) + (soloAgotados ? 1 : 0) + (soloPromociones ? 1 : 0)
@@ -698,7 +699,10 @@ export default function Tienda() {
     if (selectedMarcas.length) result = result.filter(p => selectedMarcas.includes(p.house))
     if (selectedTipos.length)  result = result.filter(p => selectedTipos.includes(p.tipo))
     if (isAdmin && soloAgotados) result = result.filter(p => p.agotado)
-    if (soloPromociones) result = result.filter(p => !!promotionForProduct(p, promotions))
+    if (soloPromociones) result = result.filter(p => {
+      const promotion = promotionForProduct(p, promotions)
+      return !!promotion && (!requestedPromotion || promotion.id === requestedPromotion)
+    })
     if (isPriceFiltered) result = result.filter(p => (p.precioUSD || 0) >= priceRange[0] && (p.precioUSD || 0) <= priceRange[1])
     if (searchQuery.trim()) {
       const terms = norm(searchQuery.trim()).split(/\s+/).filter(Boolean)
@@ -717,7 +721,7 @@ export default function Tienda() {
     if (sortBy === 'price-asc')  result.sort((a, b) => (a.precioUSD || 9999) - (b.precioUSD || 9999))
     if (sortBy === 'price-desc') result.sort((a, b) => (b.precioUSD || 0) - (a.precioUSD || 0))
     return result
-  }, [basePool, selectedMarcas, selectedTipos, soloAgotados, soloPromociones, promotions, isAdmin, searchQuery, sortBy, priceRange, priceBounds])
+  }, [basePool, selectedMarcas, selectedTipos, soloAgotados, soloPromociones, requestedPromotion, promotions, isAdmin, searchQuery, sortBy, priceRange, priceBounds])
 
   useEffect(() => {
     setVisibleCount(PAGE_SIZE)
@@ -903,11 +907,12 @@ export default function Tienda() {
                     setSoloPromociones(next)
                     const params = new URLSearchParams(searchParams)
                     if (next) params.set('promos', '1')
-                    else params.delete('promos')
+                    else { params.delete('promos'); params.delete('promo') }
                     setSearchParams(params, { replace: true })
                   }}
                 >En promoción</button>
                 <span className="tienda-promo-note">Combos seleccionados · Pago en divisas</span>
+                <Link to="/promociones" className="tienda-promo-all">Ver promociones</Link>
               </div>
 
               {/* Banner colección activa */}

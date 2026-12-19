@@ -7870,3 +7870,145 @@
     white-space: normal;
   }
 }
+
+
+/* Promotions showcase — real Sanity products, shared retail treatment.
+   The feature and secondary cards are usable at every viewport width. */
+.promo-showcase {
+  --promo-ink: #292321;
+  --promo-mute: #60564F;
+  --promo-wine: #783443;
+  --promo-paper: #F7F5F1;
+  --promo-font: 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+  background: var(--promo-paper);
+  color: var(--promo-ink);
+  font-family: var(--promo-font);
+  padding: clamp(34px, 5vw, 70px) clamp(16px, 5vw, 72px);
+  scroll-margin-top: 130px;
+}
+.promo-showcase-inner { max-width: 1180px; margin: 0 auto; }
+.promo-showcase-heading {
+  display: flex; justify-content: space-between; align-items: baseline;
+  gap: 16px; margin-bottom: 24px;
+}
+.promo-showcase-heading h1, .promo-showcase-heading h2 {
+  font: 700 clamp(26px, 3.4vw, 42px)/1.15 'KikiGothamDisplay', sans-serif;
+  color: var(--promo-ink); letter-spacing: -.025em; margin: 0;
+}
+.promo-showcase-heading p { font-size: clamp(13px, 1.5vw, 16px); line-height: 1.5; color: var(--promo-mute); margin: 8px 0 0; }
+.promo-see-all { color: var(--promo-wine); font-weight: 600; text-decoration: none; white-space: nowrap; font-size: 13px; padding: 10px 0; }
+.promo-see-all:hover { text-decoration: underline; }
+.promo-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.promo-filters button {
+  background: transparent; color: var(--promo-ink); font: 600 13px/1.2 var(--promo-font);
+  border: 1px solid #CDC5BB; border-radius: 999px; padding: 10px 17px; cursor: pointer; min-height: 40px;
+}
+.promo-filters button[aria-pressed='true'] { background: var(--promo-wine); border-color: var(--promo-wine); color: #fff; }
+.promo-campaign {
+  min-width: 0; display: flex; flex-direction: column;
+  background: #FFFFFF; border: 1px solid #E6E0D9; border-radius: 12px; overflow: hidden;
+  box-shadow: 0 3px 12px rgba(36, 28, 23, .045);
+}
+.promo-campaign--featured {
+  display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  background: var(--promo-wine); border-color: var(--promo-wine); color: #FFF;
+  border-radius: 16px; margin-bottom: 16px; box-shadow: none;
+}
+.promo-campaign--featured.promo-campaign--no-photos { grid-template-columns: minmax(0,1fr); }
+.promo-campaign--featured .promo-campaign-media { grid-column: 2; grid-row: 1; align-self: center; padding: 20px 24px 20px 0; }
+.promo-campaign--featured .promo-campaign-copy { grid-column: 1; grid-row: 1; padding: clamp(24px, 4vw, 54px); justify-content: center; }
+.promo-campaign-media { min-width: 0; padding: 12px 12px 0; }
+.promo-campaign-photos { display: grid; grid-template-columns: repeat(var(--promo-photo-count), minmax(0,1fr)); gap: 8px; align-items: stretch; }
+.promo-product-photo {
+  min-width: 0; aspect-ratio: .84; border-radius: 8px; overflow: hidden;
+  display: grid; place-items: center; background: #F3EFE9;
+}
+.promo-product-photo img { width: 100%; height: 100%; min-height: 0; object-fit: contain; display: block; }
+.promo-campaign--featured .promo-product-photo { aspect-ratio: .77; background: #F4F0EA; }
+.promo-photo-note { color: var(--promo-mute); font-size: 11px; line-height: 1.3; margin: 7px 0 0; text-align: right; }
+.promo-campaign--featured .promo-photo-note { color: #F4DFE2; }
+.promo-campaign-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 9px; flex: 1; padding: 17px 20px 20px; min-width: 0; }
+.promo-campaign-copy h3 { font: 700 clamp(17px, 2vw, 24px)/1.23 'KikiGothamDisplay', sans-serif; color: inherit; letter-spacing: -.02em; margin: 0; overflow-wrap: anywhere; }
+.promo-campaign--featured h3 { font-size: clamp(25px, 3.1vw, 42px); }
+.promo-offer-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 8px; margin: 0; color: var(--promo-wine); font-size: 15px; font-weight: 600; line-height: 1.25; }
+.promo-offer-price strong { font-size: clamp(22px, 2.5vw, 30px); font-weight: 700; letter-spacing: -.025em; font-variant-numeric: tabular-nums; }
+.promo-campaign--featured .promo-offer-price { flex-direction: column; color: #FFF; font-size: clamp(16px, 2vw, 22px); gap: 2px; }
+.promo-campaign--featured .promo-offer-price strong { font: 700 clamp(44px, 6.8vw, 76px)/1.06 'KikiGothamDisplay',sans-serif; }
+.promo-currency { margin: 0; color: var(--promo-mute); font-size: 12px; line-height: 1.35; font-weight: 500; }
+.promo-campaign--featured .promo-currency { color: #F9E8EB; font-size: 14px; }
+.promo-campaign-conditions { margin: 0; font-size: 12px; line-height: 1.45; color: var(--promo-mute); overflow-wrap: anywhere; }
+.promo-campaign--featured .promo-campaign-conditions { color: #FFF2F3; }
+.promo-campaign-cta {
+  display: inline-flex; justify-content: center; align-items: center; min-height: 44px;
+  padding: 10px 17px; border-radius: 7px; background: #272321; color: #FFFFFF;
+  text-decoration: none; font: 600 14px/1.25 var(--promo-font); text-align: center;
+  margin-top: auto; width: 100%; box-sizing: border-box;
+}
+.promo-campaign--featured .promo-campaign-cta { color: var(--promo-ink); background: #FFF9EE; width: auto; min-width: 148px; margin-top: 8px; }
+.promo-campaign-cta:hover { background: #413A36; color: #FFF; }
+.promo-campaign--featured .promo-campaign-cta:hover { background: #F0E6D8; color: var(--promo-ink); }
+.promo-showcase a:focus-visible, .promo-showcase button:focus-visible { outline: 3px solid #B89A5F; outline-offset: 3px; }
+.promo-campaign-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
+.promo-all-bottom { display: table; margin: 22px auto 0; color: var(--promo-wine); font-weight: 600; font-size: 14px; text-decoration: underline; padding: 10px 0; }
+.promo-showcase-note { color: var(--promo-mute); text-align: center; font-size: 12px; line-height: 1.5; margin: 22px 0 0; }
+.promo-custom-banner { display: block; width: 100%; margin: 28px 0 0; }
+.promo-custom-picture, .promo-custom-banner img { display: block; width: 100%; height: auto; object-fit: contain; }
+.promo-empty { border: 1px solid #DDD5CC; background: #fff; border-radius: 10px; text-align: center; padding: 32px 20px; color: var(--promo-mute); }
+.promo-empty a { display: inline-block; color: var(--promo-wine); font-weight: 600; margin-top: 14px; }
+.promotions-page { min-height: 80vh; padding-top: calc(var(--bar-h, 0px) + var(--kiki-header-h, 76px)); background: #F7F5F1; }
+.promo-showcase--full { padding-bottom: 70px; }
+.tienda-page .tienda-promo-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.tienda-page .tienda-promo-toggle { min-height: 38px; background: transparent; color: var(--gold-ink); border: 1px solid #873F50; border-radius: 999px; padding: 8px 14px; cursor: pointer; font: 600 12px/1.25 'Avenir Next','Segoe UI',system-ui,sans-serif; }
+.tienda-page .tienda-promo-toggle[aria-pressed='true'] { background: #873F50; color: #fff; border-color: #873F50; }
+.tienda-page .tienda-promo-note { color: var(--ink-mute); font: 500 12px/1.4 'Avenir Next','Segoe UI',system-ui,sans-serif; }
+.tienda-promo-all { color: var(--gold-ink); font: 600 12px/1.4 'Avenir Next','Segoe UI',system-ui,sans-serif; margin-left: auto; text-decoration: underline; text-underline-offset: 3px; }
+.on-landing .home-header-nav .header-promo-link { color: #E8BDCD; }
+.kiki-mobile-nav .mobile-promo-link { color: var(--gold-ink); }
+@media (min-width: 1024px) and (max-width: 1350px) {
+  .on-landing .home-header-nav { gap: 10px; }
+  .on-landing .home-header-nav a { font-size: 11px; }
+}
+@media (min-width: 768px) {
+  .promo-campaign-grid .promo-campaign { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .95fr); }
+  .promo-campaign-grid .promo-campaign--no-photos { display: flex; }
+  .promo-campaign-grid .promo-campaign-media { padding: 14px; align-self: center; }
+  .promo-campaign-grid .promo-campaign-copy { padding: 18px 17px 18px 0; }
+  .promo-campaign-grid .promo-campaign--no-photos .promo-campaign-copy { padding: 18px; }
+}
+@media (max-width: 767px) {
+  .promo-showcase { padding: 32px 14px 36px; }
+  .promo-showcase-heading { gap: 10px; margin-bottom: 16px; }
+  .promo-showcase-heading h1, .promo-showcase-heading h2 { font-size: clamp(24px, 6.7vw, 30px); }
+  .promo-showcase-heading p { font-size: 13px; margin-top: 5px; }
+  .promo-see-all { font-size: 12px; }
+  .promo-filters { gap: 6px; margin-bottom: 12px; }
+  .promo-filters button { font-size: 12px; padding: 9px 12px; min-height: 38px; }
+  .promo-campaign--featured { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-radius: 12px; margin-bottom: 12px; }
+  .promo-campaign--featured .promo-campaign-copy { padding: 17px 8px 17px 14px; gap: 6px; }
+  .promo-campaign--featured .promo-campaign-media { padding: 12px 10px 12px 0; }
+  .promo-campaign--featured .promo-campaign-photos { grid-template-columns: repeat(var(--promo-photo-count-mobile), minmax(0, 1fr)); gap: 4px; }
+  .promo-campaign--featured .promo-product-photo:nth-child(n+3) { display: none; }
+  .promo-campaign--featured .promo-photo-note { font-size: 9px; text-align: center; }
+  .promo-campaign--featured h3 { font-size: clamp(17px, 4.3vw, 22px); }
+  .promo-campaign--featured .promo-offer-price { font-size: 13px; }
+  .promo-campaign--featured .promo-offer-price strong { font-size: clamp(33px, 9vw, 47px); }
+  .promo-campaign--featured .promo-currency { font-size: 11px; }
+  .promo-campaign--featured .promo-campaign-cta { width: 100%; min-width: 0; padding: 9px 7px; margin-top: 5px; font-size: 13px; }
+  .promo-campaign-conditions { font-size: 11px; }
+  .promo-campaign-grid { gap: 10px; }
+  .promo-campaign { border-radius: 10px; }
+  .promo-campaign-media { padding: 7px 7px 0; }
+  .promo-campaign-photos { gap: 4px; }
+  .promo-product-photo { border-radius: 5px; aspect-ratio: .83; }
+  .promo-photo-note { font-size: 9px; text-align: left; margin-top: 4px; }
+  .promo-campaign-copy { padding: 11px 9px 10px; gap: 6px; }
+  .promo-campaign-copy h3 { font-size: clamp(15px, 4vw, 17px); }
+  .promo-offer-price { font-size: 12px; }
+  .promo-offer-price strong { font-size: 21px; }
+  .promo-currency { font-size: 11px; }
+  .promo-campaign-cta { padding: 9px 5px; font-size: 12px; min-height: 44px; }
+  .promo-showcase-note { font-size: 11px; margin-top: 15px; }
+  .promo-showcase--full { padding-bottom: 30px; }
+  .tienda-page .tienda-promo-row { gap: 8px; }
+  .tienda-promo-all { margin-left: 0; }
+}

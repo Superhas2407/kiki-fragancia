@@ -51,9 +51,9 @@ export default function Landing() {
 
       <main>
         <Hero />
+        <BlackFridaySection />
         <QuickGenero />
         <BestsellerRow />
-        <BlackFridaySection />
         <NewLaunchBanner />
         <DeferredSection><Suspense fallback={<SectionFallback />}>
           <MustHaveMen />

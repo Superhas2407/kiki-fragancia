@@ -1,9 +1,11 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import { usePromotions } from '../context/PromotionsContext'
 
 const BAR_H = 40
 
 export default function AnnouncementBar() {
+  const promotions = usePromotions()
   const [barClosed, setBarClosed] = useState(() => {
     try { return sessionStorage.getItem('kiki-bar-closed') === '1' }
     catch { return false }
@@ -29,8 +31,7 @@ export default function AnnouncementBar() {
           <div className="ann-marquee-track">
             {[0, 1, 2, 3, 4, 5].map(i => (
               <div key={i} className="ann-marquee-content" aria-hidden={i > 0}>
-                <Link to="/#promociones" className="ann-label">Black Friday en Kiki · Ver promos ↗</Link>
-                <span className="ann-dot">✦</span>
+                {promotions.length > 0 && <><Link to="/promociones" className="ann-label">Promociones en Kiki · Ver promos</Link><span className="ann-dot">✦</span></>}
                 <span className="ann-label">Envíos en Venezuela</span>
                 <span className="ann-dot">✦</span>
                 <span className="ann-label">Originales Verificadas</span>
