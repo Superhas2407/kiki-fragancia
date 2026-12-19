@@ -125,7 +125,8 @@ export default function Header() {
   const navigate = useNavigate()
   const isLanding = location.pathname === '/'
   const isStore = location.pathname === '/tienda' || location.pathname.startsWith('/tienda/')
-  const useRetailHeader = isLanding || isStore || location.pathname.startsWith('/promociones')
+  const isPromos = location.pathname === '/promociones' || location.pathname.startsWith('/promociones/')
+  const useRetailHeader = isLanding || isStore || isPromos
   const [menuOpen, setMenuOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
@@ -285,7 +286,7 @@ export default function Header() {
 
           {useRetailHeader && <nav className="home-header-nav" aria-label="Categorías principales">
             <Link to="/tienda">Tienda</Link>
-            <Link to="/promociones" className="header-promo-link">Promociones</Link>
+            <Link to="/promociones" className="header-promo-link" aria-current={isPromos ? 'page' : undefined}>Promociones</Link>
             <Link to="/tienda?genero=Masculino">Hombre</Link>
             <Link to="/tienda?genero=Femenino">Mujer</Link>
             <Link to="/tienda?genero=Unisex">Unisex</Link>

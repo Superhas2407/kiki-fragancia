@@ -7,30 +7,37 @@ import { buildPromotionCards } from '../data/store-promotions'
 import { toSlug } from '../lib/slugs'
 import { usePromotionBanner, DEFAULT_PROMOTION_BANNER } from '../hooks/usePromotionBanner'
 
-function CampaignCard({ campaign, featured = false }) {
+function CampaignCard({ campaign }) {
   const { products, name, count, price, id, conditions } = campaign
-  const photos = products.filter(p => p.image || p.sanityImage?.asset).slice(0, featured ? 3 : 2)
+  const photos = products.filter(p => p.image || p.sanityImage?.asset).slice(0, 2)
   const combo = count > 1
   const target = combo ? '/promociones/' + id : products.length === 1
     ? '/tienda/' + toSlug(products[0].house, products[0].name, products[0].ml)
     : '/tienda?promos=1&promo=' + encodeURIComponent(id)
   const priceText = '$' + Number(price).toLocaleString('en-US', { maximumFractionDigits: 2 })
+  const availableText = products.length + (products.length === 1 ? ' modelo disponible' : ' modelos disponibles')
+  const action = combo ? 'Armar combo' : products.length === 1 ? 'Ver perfume' : 'Elegir perfumes'
   return (
-    <article className={'promo-campaign' + (featured ? ' promo-campaign--featured' : '') + (!photos.length ? ' promo-campaign--no-photos' : '')}>
-      {photos.length > 0 && <div className="promo-campaign-media">
-        <div className="promo-campaign-photos" style={{ '--promo-photo-count': photos.length, '--promo-photo-count-mobile': Math.min(2, photos.length) }}>
-          {photos.map(p => <div className="promo-product-photo" key={p.id}>
-            <img src={resolveProductImage(p, 480)} srcSet={productImageSrcSet(p)} sizes={featured ? '(max-width: 767px) 25vw, 15vw' : '(max-width: 767px) 23vw, 13vw'} alt={p.name} loading="lazy" decoding="async" />
-          </div>)}
+    <article className="promo-campaign">
+      <Link to={target} className="promo-campaign-media" aria-label={'Ver modelos de ' + name}>
+        <div className="promo-campaign-photos" style={{ '--promo-photo-count': Math.max(photos.length, 1) }}>
+          {photos.length ? photos.map(p => <div className="promo-product-photo" key={p.id}>
+            <img src={resolveProductImage(p, 480)} srcSet={productImageSrcSet(p)} sizes="(max-width: 767px) 42vw, (max-width: 1023px) 24vw, 16vw" alt={p.name} loading="lazy" decoding="async" />
+          </div>) : <div className="promo-no-photo">Ver modelos</div>}
         </div>
-        <p className="promo-photo-note">Modelos participantes</p>
-      </div>}
+        <span className="promo-photo-note">{availableText}</span>
+      </Link>
       <div className="promo-campaign-copy">
-        <h3>{name}</h3>
-        <p className="promo-offer-price"><span>{combo ? count + ' perfumes por' : 'Precio especial'}</span><strong>{priceText}</strong></p>
-        <p className="promo-currency">Pago en divisas</p>
-        {conditions && <p className="promo-campaign-conditions">{conditions}</p>}
-        <Link className="promo-campaign-cta" to={target}>{combo ? 'Armar combo' : products.length === 1 ? 'Ver perfume' : 'Elegir perfumes'}</Link>
+        <h3><Link to={target}>{name}</Link></h3>
+        <div className="promo-offer">
+          <p className="promo-offer-price"><span>{combo ? count + ' perfumes por' : 'Precio especial'}</span><strong>{priceText}</strong></p>
+          <span className="promo-currency">En divisas</span>
+        </div>
+        <Link className="promo-campaign-cta" aria-label={action + ': ' + name} to={target}>{action}<span aria-hidden="true">→</span></Link>
+        {conditions && <details className="promo-campaign-details">
+          <summary>Condiciones</summary>
+          <p className="promo-campaign-conditions">{conditions}</p>
+        </details>}
       </div>
     </article>
   )
@@ -67,10 +74,12 @@ export default function BlackFridaySection({ full = false }) {
       <div className="promo-showcase-inner">
         <div className="promo-showcase-heading">
           <div>
+            {full && <Link className="promo-back" to="/tienda"><span aria-hidden="true">←</span> Tienda</Link>}
             <Heading>Promociones</Heading>
-            {campaigns.length > 0 && <p>Arma tu combo y elige tus fragancias.</p>}
+            {campaigns.length > 0 && <p>Elige tu promoción y descubre las fragancias participantes.</p>}
           </div>
           {!full && <Link className="promo-see-all" to="/promociones">Ver todas <span aria-hidden="true">→</span></Link>}
+          {full && campaigns.length > 0 && <div className="promo-heading-count"><strong>{campaigns.length}</strong><span>{campaigns.length === 1 ? 'promoción disponible' : 'promociones disponibles'}</span></div>}
         </div>
         {!campaigns.length ? (
           <div className="promo-empty">
@@ -78,15 +87,17 @@ export default function BlackFridaySection({ full = false }) {
             <Link to="/tienda">Explorar fragancias</Link>
           </div>
         ) : <>
-          {hasCombos && hasSpecials && <div className="promo-filters" aria-label="Filtrar promociones">
-            {[['all', 'Todas'], ['combos', 'Combos'], ['specials', 'Precio especial']].map(([value, label]) =>
-              <button key={value} type="button" aria-pressed={activeFilter === value} onClick={() => setFilter(value)}>{label}</button>
-            )}
-          </div>}
-          <CampaignCard campaign={shown[0]} featured />
-          {shown.length > 1 && <div className="promo-campaign-grid">
-            {shown.slice(1).map(campaign => <CampaignCard campaign={campaign} key={campaign.id} />)}
-          </div>}
+          <div className="promo-toolbar">
+            {hasCombos && hasSpecials ? <div className="promo-filters" aria-label="Filtrar promociones">
+              {[['all', 'Todas'], ['combos', 'Combos'], ['specials', 'Precio especial']].map(([value, label]) =>
+                <button key={value} type="button" aria-pressed={activeFilter === value} onClick={() => setFilter(value)}>{label}</button>
+              )}
+            </div> : <span className="promo-toolbar-label">{hasCombos ? 'Combos disponibles' : 'Precios especiales'}</span>}
+            <span className="promo-payment-label">Exclusivo en divisas</span>
+          </div>
+          <div className="promo-campaign-grid">
+            {shown.map(campaign => <CampaignCard campaign={campaign} key={campaign.id} />)}
+          </div>
           {!full && filtered.length > shown.length && <Link className="promo-all-bottom" to="/promociones">Ver todas las promociones</Link>}
           <p className="promo-showcase-note">Promociones en divisas. Solo modelos participantes. Sujeto a disponibilidad.</p>
           {full && <CustomBanner />}
