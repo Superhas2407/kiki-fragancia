@@ -1728,7 +1728,7 @@ export const products = [
       "Ámbar"
     ],
     "ml": 100,
-    "precioUSD": 15,
+    "precioUSD": 20,
     "categoria": "disenador"
   },
   {
@@ -11851,8 +11851,7 @@ export const products = [
     ],
     "ml": 100,
     "precioUSD": 20,
-    "categoria": "disenador",
-    "agotado": true
+    "categoria": "disenador"
   },
   {
     "id": 412,

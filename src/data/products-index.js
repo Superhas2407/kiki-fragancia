@@ -730,7 +730,7 @@ export const products = [
     "tipo": "Eau de Toilette",
     "genero": "Femenino",
     "ml": 100,
-    "precioUSD": 15,
+    "precioUSD": 20,
     "categoria": "disenador"
   },
   {
@@ -5177,8 +5177,7 @@ export const products = [
     "genero": "Masculino",
     "ml": 100,
     "precioUSD": 20,
-    "categoria": "disenador",
-    "agotado": true
+    "categoria": "disenador"
   },
   {
     "id": 412,
