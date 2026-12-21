@@ -24,7 +24,7 @@ export function ThemeProvider({ children }) {
     const mq = window.matchMedia('(prefers-color-scheme: light)')
     function onSystemChange(e) {
       try {
-        if (!localStorage.getItem('kiki-theme')) setTheme(e.matches ? 'warm' : 'dark')
+        if (!localStorage.getItem(THEME_KEY)) setTheme(e.matches ? 'warm' : 'dark')
       } catch {
         setTheme(e.matches ? 'warm' : 'dark')
       }

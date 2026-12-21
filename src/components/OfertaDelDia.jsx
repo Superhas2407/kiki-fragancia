@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useIndexProducts } from '../context/SanityProductsContext'
-import { useCurrency } from '../context/CurrencyContext'
+import { formatBs } from '../lib/retail-prices'
 import { useTasaCambio } from '../hooks/useTasaCambio'
 import { useOfertaDelDia, OFERTA_DURATION_MS } from '../hooks/useOfertaDelDia'
 import { toSlug } from '../lib/slugs'
@@ -13,7 +13,6 @@ function pad(n) {
 export default function OfertaDelDia() {
   const products = useIndexProducts()
   const navigate = useNavigate()
-  const { currency } = useCurrency()
   const tasa = useTasaCambio()
   const oferta = useOfertaDelDia() // { id, setAt } desde Sanity, o null si no hay/expiró — se elige en /kiki-desk
   const [timeLeft, setTimeLeft] = useState({ h: 0, m: 0, s: 0 })
@@ -56,14 +55,9 @@ export default function OfertaDelDia() {
   const hasPromo   = oferta.precio > 0 && oferta.precio < product.precioUSD
   const precioBase = hasPromo ? oferta.precio : product.precioUSD
 
-  function fmtPrecio(usd) {
-    return currency === 'bs' && tasa
-      ? `${Math.round(usd * tasa).toLocaleString('es-VE')} Bs`
-      : `REF ${usd}`
-  }
-
-  const precio         = fmtPrecio(precioBase)
-  const precioOriginal = hasPromo ? fmtPrecio(product.precioUSD) : null
+  const precio = `REF ${precioBase}`
+  const precioOriginal = hasPromo ? `REF ${product.precioUSD}` : null
+  const precioBs = formatBs(product.precioUSD, tasa)
 
   const slug = toSlug(product.house, product.name, product.ml)
 
@@ -92,7 +86,7 @@ export default function OfertaDelDia() {
             <p className="odd-sub">{product.ml ? `${product.ml}ml` : ''}{product.familia ? ` · ${product.familia}` : ''}{product.genero ? ` · ${product.genero}` : ''}</p>
             <div className="odd-price-row">
               {precioOriginal && <span className="odd-price-original">{precioOriginal}</span>}
-              <span className="odd-price">{precio}</span>
+              <span className="odd-price">{precio}</span><span className="odd-dual-bs">{precioBs}</span>
             </div>
             <div className="odd-countdown">
               <span className="odd-countdown-label">Termina en</span>
@@ -136,7 +130,7 @@ export default function OfertaDelDia() {
         <div className="odd-bar-right">
           <span className="odd-bar-price">
             {precioOriginal && <span className="odd-bar-price-original">{precioOriginal}</span>}
-            {precio}
+            {precio}<small className="odd-dual-bs">{precioBs}</small>
           </span>
           <span className="odd-bar-timer">{pad(timeLeft.h)}:{pad(timeLeft.m)}:{pad(timeLeft.s)}</span>
         </div>

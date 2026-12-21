@@ -1,42 +1,27 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
+import { useCookieConsent, setCookieConsent } from '../lib/cookie-consent'
 
-const STORAGE_KEY = 'kiki-cookie-consent'
-
-export default function CookieBanner() {
-  const [visible, setVisible] = useState(() => {
-    try { return !localStorage.getItem(STORAGE_KEY) }
-    catch { return false }
-  })
-
-  if (!visible) return null
-
-  function accept() {
-    try { localStorage.setItem(STORAGE_KEY, 'accepted') } catch {}
-    setVisible(false)
+export default function ConsentBanner() {
+  const consent = useCookieConsent()
+  const { pathname } = useLocation()
+  const [dismissed, setDismissed] = useState(false)
+  // The legal page contains the same controls, so no banner covers them.
+  if (consent || dismissed || pathname === '/terminos-y-condiciones') return null
+  function choose(value) {
+    setCookieConsent(value)
+    setDismissed(true)
   }
-
-  function reject() {
-    try { localStorage.setItem(STORAGE_KEY, 'rejected') } catch {}
-    setVisible(false)
-  }
-
   return (
-    <div className="cookie-banner" role="dialog" aria-label="Aviso de cookies">
-      <p className="cookie-banner-text">
-        Usamos cookies para mejorar tu experiencia.{' '}
-        <Link to="/terminos-y-condiciones" className="cookie-banner-link">
-          Términos y condiciones
-        </Link>
-      </p>
-      <div className="cookie-banner-actions">
-        <button className="cookie-btn cookie-btn--reject" onClick={reject}>
-          Rechazar
-        </button>
-        <button className="cookie-btn cookie-btn--accept" onClick={accept}>
-          Aceptar
-        </button>
+    <aside className="cookie-banner cookie-banner--retail" aria-label="Preferencias de cookies">
+      <div className="cookie-banner-copy">
+        <h2>Tu privacidad importa</h2>
+        <p className="cookie-banner-text">Usamos almacenamiento esencial para la tienda y, si lo permites, herramientas de medición y publicidad. <Link to="/terminos-y-condiciones#cookies" className="cookie-banner-link">Más información</Link></p>
       </div>
-    </div>
+      <div className="cookie-banner-actions">
+        <button type="button" className="cookie-btn cookie-btn--reject" onClick={() => choose('rejected')}>Solo esenciales</button>
+        <button type="button" className="cookie-btn cookie-btn--accept" onClick={() => choose('accepted')}>Aceptar opcionales</button>
+      </div>
+    </aside>
   )
 }

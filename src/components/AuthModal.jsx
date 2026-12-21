@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { supabase } from '../lib/supabaseClient'
 import { useAuth } from '../context/AuthContext'
 
@@ -11,22 +11,39 @@ const GoogleIcon = () => (
   </svg>
 )
 
-export default function AuthModal({ open, onClose }) {
+export default function AuthModal({ open, onClose, initialTab = 'login' }) {
   const { session } = useAuth()
-  const [tab, setTab]           = useState('login')
+  const [tab, setTab]           = useState(initialTab)
   const [email, setEmail]       = useState('')
   const [password, setPassword] = useState('')
   const [name, setName]         = useState('')
   const [error, setError]       = useState(null)
   const [info, setInfo]         = useState(null)
   const [loading, setLoading]   = useState(false)
+  const [showPassword, setShowPassword] = useState(false)
+  const dialogRef = useRef(null)
+  useEffect(() => {
+    if (!open) return
+    const prev = document.activeElement
+    dialogRef.current?.focus()
+    const handleKey = e => {
+      if (e.key === 'Escape') onClose()
+      if (e.key !== 'Tab') return
+      const nodes = [...(dialogRef.current?.querySelectorAll('button:not(:disabled), input:not(:disabled), a[href]') || [])]
+      if (!nodes.length) return
+      if (e.shiftKey && (document.activeElement === nodes[0] || document.activeElement === dialogRef.current)) { e.preventDefault(); nodes.at(-1).focus() }
+      else if (!e.shiftKey && document.activeElement === nodes.at(-1)) { e.preventDefault(); nodes[0].focus() }
+    }
+    document.addEventListener('keydown', handleKey)
+    return () => { document.removeEventListener('keydown', handleKey); prev?.focus?.() }
+  }, [open])
 
   // Cerrar automáticamente al iniciar sesión
   useEffect(() => { if (session && open) onClose() }, [session, open])
 
   function reset() { setEmail(''); setPassword(''); setName(''); setError(null); setInfo(null) }
 
-  function switchTab(t) { setTab(t); reset() }
+  function switchTab(t) { setTab(t); reset(); setShowPassword(false) }
 
   async function handleSubmit(e) {
     e.preventDefault()
@@ -47,114 +64,39 @@ export default function AuthModal({ open, onClose }) {
   }
 
   async function handleGoogle() {
-    await supabase.auth.signInWithOAuth({
+    const { error: err } = await supabase.auth.signInWithOAuth({
       provider: 'google',
       options: { redirectTo: window.location.origin }
     })
+    if (err) setError('No se pudo continuar con Google. Inténtalo de nuevo.')
   }
 
   if (!open) return null
 
   return (
-    <div
-      onClick={onClose}
-      style={{
-        position: 'fixed', inset: 0, zIndex: 1000,
-        background: 'rgba(0,0,0,0.7)',
-        display: 'flex', alignItems: 'center', justifyContent: 'center',
-        padding: 20,
-      }}
-    >
-      <div
-        onClick={e => e.stopPropagation()}
-        style={{
-          width: '100%', maxWidth: 380,
-          background: '#0F0D0A',
-          border: '1px solid rgba(var(--gold-rgb),0.18)',
-          padding: '36px 32px',
-          fontFamily: 'var(--font-s, sans-serif)',
-        }}
-      >
-        {/* Logo */}
-        <p style={{ color: 'var(--gold)', fontSize: 9, letterSpacing: '0.3em', textTransform: 'uppercase', margin: '0 0 20px' }}>
-          KiKi Fragancia
-        </p>
-
-        {/* Tabs */}
-        <div style={{ display: 'flex', gap: 0, marginBottom: 28, borderBottom: '1px solid rgba(var(--gold-rgb),0.12)' }}>
-          {['login', 'register'].map(t => (
-            <button key={t} onClick={() => switchTab(t)} style={{
-              flex: 1, padding: '10px 0', background: 'none', border: 'none',
-              borderBottom: tab === t ? '2px solid var(--gold)' : '2px solid transparent',
-              color: tab === t ? '#F7F2EA' : 'rgba(247,242,234,0.35)',
-              fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase',
-              cursor: 'pointer', transition: 'color 0.2s', marginBottom: -1,
-            }}>
-              {t === 'login' ? 'Entrar' : 'Crear cuenta'}
-            </button>
-          ))}
+    <div className="kf-auth-backdrop" onClick={onClose}>
+      <section className="kf-auth-panel" ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="kf-auth-title" onClick={e => e.stopPropagation()}>
+        <button className="kf-auth-close" aria-label="Cerrar" onClick={onClose} type="button">×</button>
+        <div className="kf-auth-intro">
+          <img src="/logo vector letras.svg" alt="Kiki Fragancia" />
+          <h2 id="kf-auth-title">{tab === 'login' ? 'Bienvenido de nuevo' : 'Crea tu cuenta'}</h2>
+          <p>Guarda tus fragancias favoritas y accede a ellas donde quieras.</p>
         </div>
-
-        <form onSubmit={handleSubmit}>
-          {tab === 'register' && (
-            <>
-              <label style={labelStyle}>Nombre</label>
-              <input type="text" value={name} onChange={e => setName(e.target.value)}
-                placeholder="Tu nombre" style={inputStyle} autoComplete="name" />
-            </>
-          )}
-
-          <label style={labelStyle}>Email</label>
-          <input type="email" required value={email} onChange={e => setEmail(e.target.value)}
-            placeholder="tu@email.com" style={inputStyle} autoComplete="email" />
-
-          <label style={labelStyle}>Contraseña</label>
-          <input type="password" required value={password} onChange={e => setPassword(e.target.value)}
-            placeholder={tab === 'register' ? 'Mínimo 6 caracteres' : '••••••••'}
-            style={{ ...inputStyle, marginBottom: 20 }}
-            autoComplete={tab === 'login' ? 'current-password' : 'new-password'} />
-
-          {error && <p style={{ color: '#E05050', fontSize: 11, marginBottom: 12, textAlign: 'center' }}>{error}</p>}
-          {info  && <p style={{ color: '#6BAF6B', fontSize: 11, marginBottom: 12, textAlign: 'center' }}>{info}</p>}
-
-          <button type="submit" disabled={loading} style={{
-            width: '100%', padding: '13px',
-            background: loading ? 'rgba(var(--gold-rgb),0.4)' : 'var(--gold)',
-            border: 'none', color: '#0A0806',
-            fontSize: 10, fontWeight: 700, letterSpacing: '0.25em', textTransform: 'uppercase',
-            cursor: loading ? 'not-allowed' : 'pointer', marginBottom: 16,
-          }}>
-            {loading ? '...' : tab === 'login' ? 'Entrar' : 'Crear cuenta'}
-          </button>
+        <div className="kf-auth-tabs">
+          <button type="button" aria-pressed={tab === 'login'} disabled={loading} onClick={() => switchTab('login')}>Iniciar sesión</button>
+          <button type="button" aria-pressed={tab === 'register'} disabled={loading} onClick={() => switchTab('register')}>Crear cuenta</button>
+        </div>
+        <form onSubmit={handleSubmit} className="kf-auth-form">
+          {tab === 'register' && <label>Nombre<input type="text" value={name} onChange={e => setName(e.target.value)} placeholder="Tu nombre" autoComplete="name" /></label>}
+          <label>Correo electrónico<input type="email" required value={email} onChange={e => setEmail(e.target.value)} placeholder="nombre@correo.com" autoComplete="email" /></label>
+          <label>Contraseña<div className="kf-auth-password"><input type={showPassword ? 'text' : 'password'} required value={password} onChange={e => setPassword(e.target.value)} placeholder={tab === 'register' ? 'Mínimo 6 caracteres' : 'Tu contraseña'} autoComplete={tab === 'login' ? 'current-password' : 'new-password'} /><button type="button" aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'} onClick={() => setShowPassword(v => !v)}>{showPassword ? 'Ocultar' : 'Ver'}</button></div></label>
+          {error && <p className="kf-auth-error" role="alert">{error}</p>}
+          {info && <p className="kf-auth-info" role="status">{info}</p>}
+          <button type="submit" disabled={loading} className="kf-auth-primary">{loading ? 'Un momento…' : tab === 'login' ? 'Iniciar sesión' : 'Crear mi cuenta'}</button>
         </form>
-
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 16 }}>
-          <div style={{ flex: 1, height: 1, background: 'rgba(var(--gold-rgb),0.12)' }} />
-          <span style={{ color: 'rgba(247,242,234,0.3)', fontSize: 10 }}>o</span>
-          <div style={{ flex: 1, height: 1, background: 'rgba(var(--gold-rgb),0.12)' }} />
-        </div>
-
-        <button onClick={handleGoogle} style={{
-          width: '100%', padding: '12px',
-          background: 'rgba(255,255,255,0.05)',
-          border: '1px solid rgba(255,255,255,0.12)',
-          color: '#F7F2EA', fontSize: 11, letterSpacing: '0.08em',
-          cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10,
-        }}>
-          <GoogleIcon /> Continuar con Google
-        </button>
-      </div>
+        <div className="kf-auth-divider"><span/>o<span/></div>
+        <button type="button" disabled={loading} onClick={handleGoogle} className="kf-auth-google"><GoogleIcon /> Continuar con Google</button>
+      </section>
     </div>
   )
-}
-
-const labelStyle = {
-  display: 'block', color: 'rgba(247,242,234,0.45)',
-  fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase', marginBottom: 7,
-}
-
-const inputStyle = {
-  width: '100%', padding: '11px 13px', marginBottom: 16, boxSizing: 'border-box',
-  background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(var(--gold-rgb),0.18)',
-  color: '#F7F2EA', fontSize: 13, outline: 'none', fontFamily: 'inherit',
 }

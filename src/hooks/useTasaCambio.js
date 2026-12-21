@@ -1,124 +1,94 @@
 /**
- * useTasaCambio — tasa de cambio USDT→VES
- * Prioridad: Sanity (kiki-ajustes, TTL 5min) > API dolarapi (TTL 30min)
+ * Store-configured bolivar reference. Fetch same-origin to avoid browser CORS
+ * and keep a bounded cache; no guessed/obsolete external rate is shown.
  */
+import { useEffect, useState } from 'react'
 import { sanityClient } from '../lib/sanityClient'
+const SANITY_CACHE='kiki_tasa_sanity'
+const TTL=5*60*1000
+let pending=null
+let current=null
+let lastAttempt=0
+let interval=null
+const subscribers=new Set()
 
-const CACHE_KEY    = 'kiki_tasa_bs'
-const SANITY_CACHE = 'kiki_tasa_sanity'
-const API_TTL      = 30 * 60 * 1000
-const SANITY_TTL   =  5 * 60 * 1000
-
-let _promise = null
-let _rate    = null
-
-// ── Sanity helpers ────────────────────────────────────────────────────────────
-
-export async function setTasaSanity(rate) {
-  const { sanityWriteClient } = await import('../lib/sanityClient')
-  const r = Number(rate)
-  if (!r || r <= 0) return
-  await sanityWriteClient.createOrReplace({
-    _id:   'kiki-ajustes',
-    _type: 'ajustes',
-    tasaManual: r,
-    updatedAt: new Date().toISOString(),
-  })
-  _rate    = r
-  _promise = null
-  try { localStorage.setItem(SANITY_CACHE, JSON.stringify({ rate: r, ts: Date.now() })) } catch {}
-}
-
-export async function clearTasaSanity() {
-  const { sanityWriteClient } = await import('../lib/sanityClient')
-  await sanityWriteClient.patch('kiki-ajustes').unset(['tasaManual']).commit()
-  _rate    = null
-  _promise = null
-  try { localStorage.removeItem(SANITY_CACHE) } catch {}
-}
-
-export function getTasaSanityCache() {
+const valid=value => Number.isFinite(Number(value)) && Number(value)>0
+function cached() {
   try {
-    const c = JSON.parse(localStorage.getItem(SANITY_CACHE) || 'null')
-    return c ?? null
+    const c=JSON.parse(localStorage.getItem(SANITY_CACHE)||'null')
+    return c && valid(c.rate) && Date.now()-c.ts<TTL ? {rate:Number(c.rate),ts:c.ts} : null
   } catch { return null }
 }
-
-// ── Cache helpers ─────────────────────────────────────────────────────────────
-
-function readSanityCache() {
+function publish(rate) {
+  current=valid(rate)?{rate:Number(rate),ts:Date.now()}:null
   try {
-    const c = JSON.parse(localStorage.getItem(SANITY_CACHE) || 'null')
-    if (c && Date.now() - c.ts < SANITY_TTL && c.rate > 0) return c.rate
+    if(current) localStorage.setItem(SANITY_CACHE,JSON.stringify(current))
+    else localStorage.removeItem(SANITY_CACHE)
   } catch {}
-  return null
+  subscribers.forEach(fn=>fn(current?.rate??null))
 }
-
-function readApiCache() {
-  try {
-    const c = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null')
-    if (c && Date.now() - c.ts < API_TTL && c.rate > 0) return c.rate
-  } catch {}
-  return null
+function snapshot() {
+  const value=current && Date.now()-current.ts<TTL?current:cached()
+  return value?.rate??null
 }
-
-function writeApiCache(rate) {
-  try { localStorage.setItem(CACHE_KEY, JSON.stringify({ rate, ts: Date.now() })) } catch {}
-}
-
-// ── Fetch pipeline ────────────────────────────────────────────────────────────
-
-async function fetchRate() {
-  if (_rate) return _rate
-  if (!_promise) {
-    _promise = (async () => {
+async function refresh(force=false) {
+  if(pending) return pending
+  if(!force && Date.now()-lastAttempt < 15000) return snapshot()
+  if(!force && snapshot()!=null) return snapshot()
+  lastAttempt=Date.now()
+  pending=(async()=>{
+    try {
+      const res=await fetch('/api/retail-rate',{cache:'no-store',signal:AbortSignal.timeout(7000)})
+      if(!res.ok) throw Error('rate endpoint unavailable')
+      const body=await res.json()
+      publish(body?.rate)
+    } catch {
+      // Local development and older deployments can still read the very same
+      // published Sanity document; do not use a different exchange-rate basis.
       try {
-        // 1. Sanity local cache (5 min)
-        const sanityCache = readSanityCache()
-        if (sanityCache) { _rate = sanityCache; return _rate }
-
-        // 2. Sanity fetch
-        const doc = await sanityClient.fetch(
-          `*[_id == "kiki-ajustes"][0]{ tasaManual, updatedAt }`
-        )
-        if (doc?.tasaManual > 0) {
-          _rate = doc.tasaManual
-          try {
-            localStorage.setItem(SANITY_CACHE, JSON.stringify({ rate: _rate, ts: Date.now() }))
-          } catch {}
-          return _rate
-        }
-
-        // 3. API dolarapi local cache (30 min)
-        const apiCache = readApiCache()
-        if (apiCache) { _rate = apiCache; return _rate }
-
-        // 4. API dolarapi fetch
-        const res  = await fetch('https://ve.dolarapi.com/v1/dolares/paralelo', { signal: AbortSignal.timeout(8000) })
-        const data = await res.json()
-        if (data?.promedio > 0) {
-          _rate = data.promedio
-          writeApiCache(_rate)
-        }
-      } catch {
-        _promise = null
-      }
-      return _rate
-    })()
-  }
-  return _promise
+        const doc=await sanityClient.withConfig({useCdn:false}).fetch('*[_id == "kiki-ajustes"][0]{ tasaManual }')
+        publish(doc?.tasaManual)
+      } catch { if(snapshot()===null) publish(null) }
+    }
+    return snapshot()
+  })()
+  try { return await pending } finally { pending=null }
 }
+function wake(){ void refresh(true) }
 
-// ── Hook React ────────────────────────────────────────────────────────────────
-import { useState, useEffect } from 'react'
-
+export async function setTasaSanity(rate) {
+  const { sanityWriteClient }=await import('../lib/sanityClient')
+  if(!valid(rate)) return
+  await sanityWriteClient.createIfNotExists({_id:'kiki-ajustes',_type:'ajustes'})
+  await sanityWriteClient.patch('kiki-ajustes').set({tasaManual:Number(rate),updatedAt:new Date().toISOString()}).commit()
+  publish(rate)
+}
+export async function clearTasaSanity() {
+  const { sanityWriteClient }=await import('../lib/sanityClient')
+  await sanityWriteClient.patch('kiki-ajustes').unset(['tasaManual']).commit()
+  publish(null)
+}
+export function getTasaSanityCache() {
+  try { return JSON.parse(localStorage.getItem(SANITY_CACHE)||'null') } catch { return null }
+}
 export function useTasaCambio() {
-  const [tasa, setTasa] = useState(() => readSanityCache() || readApiCache() || _rate)
-
-  useEffect(() => {
-    if (tasa) return
-    fetchRate().then(r => { if (r) setTasa(r) })
-  }, [tasa])
-
-  return tasa
+  const [rate,setRate]=useState(snapshot)
+  useEffect(()=>{
+    subscribers.add(setRate)
+    setRate(snapshot())
+    void refresh()
+    if(interval===null) {
+      interval=setInterval(()=>void refresh(true),TTL)
+      window.addEventListener('focus',wake)
+    }
+    return ()=>{
+      subscribers.delete(setRate)
+      if(!subscribers.size && interval!==null) {
+        clearInterval(interval)
+        interval=null
+        window.removeEventListener('focus',wake)
+      }
+    }
+  },[])
+  return rate
 }

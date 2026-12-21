@@ -1,6 +1,4 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { useTheme } from '../context/ThemeContext'
 
 const IGIcon = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -23,162 +21,62 @@ const TikTokIcon = () => (
 )
 
 export default function Footer() {
-  const { theme } = useTheme()
-  const [email, setEmail] = useState('')
-  const [sent, setSent] = useState(false)
-
-  function handleNewsletter(e) {
-    e.preventDefault()
-    if (!email) return
-    setSent(true)
-    setEmail('')
-  }
-
+  const wa = 'https://wa.me/584149112002?text=Hola%20Kiki%20Fragancia%2C%20tengo%20una%20consulta&ref=footer'
   return (
-    <footer id="contacto" className="kiki-footer">
-      <div className="kf-inner">
-
-        {/* ── Grid de columnas ── */}
-        <div className="kf-grid">
-
-          {/* Col 1 — Brand */}
-          <div className="kf-col">
-            <Link to="/">
-              <img
-                src={theme === 'warm' ? '/logo-warm.svg' : '/logo vector letras.svg'}
-                alt="KiKi Fragancia"
-                className="kf-logo"
-              />
-            </Link>
-            <p className="kf-tagline">
-              La fragancia que te define,<br />verificada y original.
-            </p>
-            <p className="kf-sub">
-              Perfumería de lujo venezolana.<br />
-              Fragancias 100% originales de las mejores casas del mundo.
-            </p>
+    <footer id="contacto" className="kiki-footer kf-editorial-footer">
+      <div className="kf-editorial-inner">
+        <div className="kf-editorial-contact">
+          <div>
+            <h2>¿Buscas tu próxima fragancia?</h2>
+            <p>Te ayudamos a elegir la ideal para ti o para regalar.</p>
           </div>
-
-          {/* Col 2 — Colección */}
-          <div className="kf-col">
-            <span className="kf-label">Colección</span>
-            <nav className="kf-nav">
-              <Link to="/tienda" className="kf-link">Todas las fragancias</Link>
-              <Link to="/tienda?genero=Masculino" className="kf-link">Para hombre</Link>
-              <Link to="/tienda?genero=Femenino" className="kf-link">Para mujer</Link>
-              <Link to="/tienda?genero=Unisex" className="kf-link">Unisex</Link>
-              <Link to="/tienda?tipo=arabes" className="kf-link">Árabes</Link>
-              <Link to="/tienda?tipo=disenador" className="kf-link">Diseñador</Link>
-              <Link to="/tienda?tipo=nicho" className="kf-link">Nicho</Link>
-            </nav>
-          </div>
-
-          {/* Col 3 — Información */}
-          <div className="kf-col">
-            <span className="kf-label">Información</span>
-            <nav className="kf-nav">
-              <Link to="/#nosotros" className="kf-link">Nosotros</Link>
-              <Link to="/terminos-y-condiciones" className="kf-link">Términos y condiciones</Link>
-              <a
-                href="https://maps.app.goo.gl/HnYgeV6sxFbWJVN39"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="kf-link"
-              >
-                CC Todo Tecnología, Local #29<br />
-                <span style={{ opacity: 0.6, fontSize: 10 }}>Los Cortijos · Caracas</span>
-              </a>
-            </nav>
-          </div>
-
-          {/* Col 4 — Contacto */}
-          <div className="kf-col">
-            <span className="kf-label">Atención al cliente</span>
-            <nav className="kf-nav">
-              <a
-                href="https://wa.me/584149112002?text=Hola%20KiKi%20Fragancia%2C%20tengo%20una%20consulta&ref=footer"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="kf-link kf-link-icon"
-              >
-                <WAIcon /> WhatsApp
-              </a>
-              <a
-                href="https://instagram.com/kiki_fragancia"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="kf-link kf-link-icon"
-              >
-                <IGIcon /> @kiki_fragancia
-              </a>
-              <span className="kf-link" style={{ cursor: 'default' }}>
-                Lun – Sáb · 9am – 7pm
-              </span>
-            </nav>
-          </div>
-
-          {/* Col 5 — Newsletter */}
-          <div className="kf-col">
-            <Link to="/">
-              <img
-                src={theme === 'warm' ? '/logo-warm.svg' : '/logo vector letras.svg'}
-                alt="KiKi Fragancia"
-                className="kf-logo kf-logo-sm"
-              />
-            </Link>
-            <span className="kf-label" style={{ marginTop: 20 }}>Newsletter</span>
-            <p className="kf-sub" style={{ marginBottom: 14 }}>
-              Recibe lanzamientos exclusivos y ofertas antes que nadie.
-            </p>
-            {sent ? (
-              <p style={{ color: 'var(--gold)', fontSize: 12, letterSpacing: '0.08em' }}>
-                ¡Gracias! Te escribiremos pronto.
-              </p>
-            ) : (
-              <form onSubmit={handleNewsletter} className="kf-newsletter">
-                <input
-                  type="email"
-                  value={email}
-                  onChange={e => setEmail(e.target.value)}
-                  placeholder="tu@email.com"
-                  className="kf-newsletter-input"
-                  required
-                />
-                <button type="submit" className="kf-newsletter-btn">
-                  Suscribir
-                </button>
-              </form>
-            )}
-          </div>
-
+          <a className="kf-editorial-wa" href={wa} target="_blank" rel="noopener noreferrer"><WAIcon /> Hablar con un asesor <span aria-hidden="true">↗</span></a>
         </div>
-
-        {/* ── Divisor ── */}
-        <div className="kf-divider" />
-
-        {/* ── Bottom bar ── */}
-        <div className="kf-bottom">
-          <div className="kf-socials">
-            <a href="https://instagram.com/kiki_fragancia" target="_blank" rel="noopener noreferrer" className="kf-social-icon" aria-label="Instagram">
-              <IGIcon />
-            </a>
-            <a href="https://wa.me/584149112002" target="_blank" rel="noopener noreferrer" className="kf-social-icon" aria-label="WhatsApp">
-              <WAIcon />
-            </a>
-            <a href="https://tiktok.com/@kiki_fragancia" target="_blank" rel="noopener noreferrer" className="kf-social-icon" aria-label="TikTok">
-              <TikTokIcon />
-            </a>
+        <div className="kf-editorial-grid">
+          <div className="kf-editorial-brand">
+            <Link to="/" aria-label="Kiki Fragancia, inicio"><img src="/logo vector letras.svg" alt="Kiki Fragancia" /></Link>
+            <p>Fragancias originales. Desde Caracas para toda Venezuela.</p>
+            <div className="kf-editorial-social">
+              <a href="https://instagram.com/kiki_fragancia" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Kiki Fragancia"><IGIcon /></a>
+              <a href="https://tiktok.com/@kiki_fragancia" target="_blank" rel="noopener noreferrer" aria-label="TikTok de Kiki Fragancia"><TikTokIcon /></a>
+              <a href={wa} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp de Kiki Fragancia"><WAIcon /></a>
+            </div>
           </div>
-          <span className="kf-copy">
-            {<>© {new Date().getFullYear()} · KiKi Fragancia · Caracas, Venezuela</>}
-          </span>
-          <div className="kf-trust">
-            <span>✓ 100% originales</span>
-            <span>✓ Envío nacional</span>
-            <span>✓ Pago en Bs o divisa</span>
+          <div className="kf-editorial-col">
+            <h3>Explora</h3>
+            <nav aria-label="Catálogo">
+              <Link to="/tienda">Todas las fragancias</Link>
+              <Link className="kf-editorial-promo" to="/promociones">Promociones <span aria-hidden="true">↗</span></Link>
+              <Link to="/tienda?genero=Masculino">Hombre</Link>
+              <Link to="/tienda?genero=Femenino">Mujer</Link>
+              <Link to="/tienda?genero=Unisex">Unisex</Link>
+            </nav>
+          </div>
+          <div className="kf-editorial-col">
+            <h3>Visítanos</h3>
+            <p>CC Todo Tecnología<br />Local 29 · Los Cortijos<br />Caracas, Venezuela</p>
+            <a className="kf-editorial-map" href="https://maps.app.goo.gl/HnYgeV6sxFbWJVN39" target="_blank" rel="noopener noreferrer">Cómo llegar <span aria-hidden="true">↗</span></a>
+            <p className="kf-editorial-hours">Lun–Vie · 9 am–6 pm<br />Sáb · 10 am–5 pm</p>
+            <small>Consulta horarios especiales.</small>
+          </div>
+          <div className="kf-editorial-col kf-editorial-help">
+            <h3>Atención y compras</h3>
+            <nav aria-label="Atención al cliente">
+              <a href={wa} target="_blank" rel="noopener noreferrer">Atención por WhatsApp</a>
+              <a href="https://instagram.com/kiki_fragancia" target="_blank" rel="noopener noreferrer">@kiki_fragancia</a>
+              <Link to="/terminos-y-condiciones">Términos y condiciones</Link>
+              <Link to="/terminos-y-condiciones#cookies">Preferencias de cookies</Link>
+            </nav>
+            <p>Envíos a toda Venezuela.</p>
           </div>
         </div>
-
+        <div className="kf-editorial-bottom">
+          <div className="kf-editorial-payments">
+            <h3>Métodos de pago</h3>
+            <div><span>Zelle</span><span>USDT</span><span>Efectivo en divisas</span><span>Pago móvil</span><span>Tarjeta</span></div>
+          </div>
+          <span className="kf-editorial-copy">© {new Date().getFullYear()} Kiki Fragancia</span>
+        </div>
       </div>
     </footer>
   )

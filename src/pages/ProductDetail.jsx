@@ -2,8 +2,7 @@ import React, { useState, useEffect, useMemo } from 'react'
 import { Link, useParams, useNavigate } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import { useCartContext } from '../context/CartContext'
-import { useTheme } from '../context/ThemeContext'
-import { useCurrency } from '../context/CurrencyContext'
+import { formatBs, getRetailPrice } from '../lib/retail-prices'
 import { useTasaCambio } from '../hooks/useTasaCambio'
 import { useOfertaDelDia } from '../hooks/useOfertaDelDia'
 import { products } from '../data/products-enriched'
@@ -13,7 +12,7 @@ import { norm } from '../lib/search'
 import { promotionForProduct } from '../data/store-promotions'
 import { usePromotions } from '../context/PromotionsContext'
 import { NOTES_IMAGES } from '../data/notes-images'
-import Header from '../components/Header'
+import { useWishlist } from '../context/WishlistContext'
 import Footer from '../components/Footer'
 
 // SVG icons per note family — no emoji, consistent with luxury aesthetic
@@ -100,8 +99,9 @@ function getNoteImage(nota) {
 }
 
 function NoteIcon({ nota, size = 22 }) {
+  const [broken, setBroken] = useState(null)
   const img = getNoteImage(nota)
-  if (img) {
+  if (img && broken !== img) {
     return (
       <span style={{
         display: 'inline-flex', width: size, height: size,
@@ -112,7 +112,8 @@ function NoteIcon({ nota, size = 22 }) {
       }}>
         <img
           src={img}
-          alt={nota}
+          alt=""
+          onError={() => setBroken(img)}
           loading="lazy"
           style={{ width: '100%', height: '100%', objectFit: 'cover' }}
         />
@@ -135,13 +136,11 @@ function NoteIcon({ nota, size = 22 }) {
 }
 function parseNotes(val) {
   if (!val) return []
-  if (Array.isArray(val)) return val.filter(Boolean)
-  return val.split(',').map(n => n.trim()).filter(Boolean)
+  if (Array.isArray(val)) return val.filter(n => typeof n === 'string' && n.trim()).map(n => n.trim())
+  return typeof val === 'string' ? val.split(',').map(n => n.trim()).filter(Boolean) : []
 }
 
 
-const ACORDES_POR_PRODUTO_FALLBACK = [['floral',80],['fresco',70],['especiado',55],['ámbar',45]]
-const DEFAULT_CUANDO = { clima:[['Época seca','sun',true],['Lluviosa','rain',true]], momentos:[['Día','sun',true],['Noche','moon',true]] }
 const ACORDES_POR_PRODUCTO = {
   1: [["frutal",90],["floral",80],["cítrico",70],["fresco",60]],
   2: [["fresco",90],["cítrico",80],["frutal",70],["amaderado",60]],
@@ -1084,46 +1083,63 @@ const WhatsAppIcon = ({ size = 15 }) => (
   </svg>
 )
 
-function RelatedProducts({ product }) {
+function RelatedProducts({ product, tasa, oferta }) {
+  const catalog = useIndexProducts()
+  const promotions = usePromotions()
   const related = useMemo(() => {
     const excludeIds = new Set([product.id, ...(product.variantIds ?? [])])
-    const isValid = p => !excludeIds.has(p.id) && !(p.ml === 200 && p.variantIds)
+    const hub = catalog.find(p => p.variantIds?.includes(product.id))
+    if (hub) [hub.id, ...(hub.variantIds || [])].forEach(id => excludeIds.add(id))
+    const score = p => (p.familia && p.familia === product.familia ? 6 : 0) +
+      (p.house === product.house ? 4 : 0) + (p.genero === product.genero ? 2 : 0) +
+      (p.precioUSD > 0 && product.precioUSD > 0 && Math.abs(p.precioUSD - product.precioUSD) / product.precioUSD <= .25 ? 1 : 0)
+    const hidden = new Set(catalog.flatMap(p => p.variantIds || []))
+    return catalog.filter(p => !excludeIds.has(p.id) && !hidden.has(p.id) && !p.agotado &&
+      ((p.familia && p.familia === product.familia) || p.house === product.house))
+      .sort((a,b) => score(b) - score(a) || a.name.localeCompare(b.name,'es')).slice(0,6)
+  }, [catalog, product])
 
-    const byFamilia = products.filter(p => isValid(p) && p.familia === product.familia)
-    const byHouse   = products.filter(p => isValid(p) && p.house === product.house && p.familia !== product.familia)
-
-    const pool = [...byFamilia, ...byHouse]
-    const seen = new Set()
-    const deduped = pool.filter(p => { if (seen.has(p.id)) return false; seen.add(p.id); return true })
-    return deduped.slice(0, 8)
-  }, [product.id, product.familia, product.house])
-
+  const [expanded, setExpanded] = useState(false)
+  useEffect(() => setExpanded(false), [product.id])
   if (!related.length) return null
-
   return (
-    <section className="pd-related">
+    <section className="pd-related pd-related--retail pd-discovery" aria-labelledby="pd-related-heading">
       <div className="pd-related-inner">
-        <h2 className="pd-related-title">También te puede gustar</h2>
-        <div className="pd-related-strip">
-          {related.map(p => {
-            const slug = toSlug(p.house, p.name, p.ml)
-            const img  = resolveProductImage(p)
-            const cleanName = p.name.toLowerCase().startsWith(p.house.toLowerCase() + ' ')
-              ? p.name.slice(p.house.length + 1) : p.name
+        <div className="pd-discovery-heading">
+          <div>
+            <h2 id="pd-related-heading">También te puede gustar</h2>
+            <p>Descubre fragancias con afinidades a tu elección.</p>
+          </div>
+        </div>
+        <div className="pd-discovery-grid">
+          {(expanded ? related : related.slice(0,3)).map(p => {
+            const promo = promotionForProduct(p, promotions)
+            const price = getRetailPrice(p, promo, tasa)
+            const dayPrice = oferta?.id === p.id && oferta.precio > 0 && oferta.precio < price.usd ? oferta.precio : null
+            const img = resolveProductImage(p, 480)
+            const name = p.name.toLowerCase().startsWith((p.house || '').toLowerCase() + ' ') ? p.name.slice(p.house.length + 1) : p.name
             return (
-              <Link key={p.id} to={`/tienda/${slug}`} className="pd-related-card">
-                <div className="pd-related-img-wrap">
-                  {img
-                    ? <img src={img} alt={p.name} className="pd-related-img" loading="lazy" />
-                    : <div className="pd-related-img-placeholder" />}
+              <Link key={p.id} to={'/tienda/' + toSlug(p.house,p.name,p.ml)} className="pd-discovery-card">
+                <div className="pd-discovery-image">
+                  {img ? <img src={img} alt="" loading="lazy" onError={e => { e.currentTarget.hidden = true }} /> : null}
                 </div>
-                <p className="pd-related-house">{p.house}</p>
-                <p className="pd-related-name">{cleanName}{p.ml ? ` ${p.ml}ml` : ''}</p>
-                {p.familia && <p className="pd-related-familia">{p.familia}</p>}
-                {p.precioUSD > 0 && <p className="pd-related-price">${p.precioUSD}</p>}
+                <div className="pd-discovery-info">
+                  <span className="pd-discovery-brand">{p.house}{p.ml ? ' · ' + p.ml + ' ml' : ''}</span>
+                  <h3>{name}</h3>
+                  {dayPrice || price.special ? <span className="pd-discovery-promo">Oferta en divisas</span> : promo?.count >= 2 ? <span className="pd-discovery-promo">Participa en combo</span> : null}
+                  <div className="pd-discovery-price">
+                    <strong>{price.usd > 0 ? 'REF: ' + (dayPrice || price.usd) : 'Consultar precio'}</strong>
+                    {price.base > 0 && <span>{price.bs}</span>}
+                  </div>
+                </div>
+                <span className="pd-discovery-arrow" aria-hidden="true">↗</span>
               </Link>
             )
           })}
+        </div>
+        <div className="pd-discovery-actions">
+          {related.length > 3 && <button type="button" onClick={() => setExpanded(v => !v)} aria-expanded={expanded}>{expanded ? 'Ver menos' : 'Ver más recomendaciones'} <span aria-hidden="true">{expanded ? '−' : '+'}</span></button>}
+          <Link to="/tienda">Explorar la tienda <span aria-hidden="true">→</span></Link>
         </div>
       </div>
     </section>
@@ -1134,8 +1150,7 @@ export default function ProductDetail() {
   const { id } = useParams()
   const navigate = useNavigate()
   const { addItem } = useCartContext()
-  const { theme } = useTheme()
-  const { currency } = useCurrency()
+  const { toggle: toggleWishlist, isWishlisted } = useWishlist()
   const promotions = usePromotions()
   const tasa = useTasaCambio()
   const oferta = useOfertaDelDia() // { id, setAt, precio } del producto activo en /kiki-desk, o null
@@ -1173,10 +1188,9 @@ export default function ProductDetail() {
   const resolvedNumericId = localProduct?.id ?? (isNaN(numericId) ? null : numericId)
   const liveData = useSanityProduct(resolvedNumericId)
   const [mounted,      setMounted]      = useState(false)
-  const [barsReady,    setBarsReady]    = useState(false)
   const [added,        setAdded]        = useState(false)
 
-  const [imgHover,     setImgHover]     = useState(false)
+  const [failedImage, setFailedImage] = useState(null)
   const [waHover,      setWaHover]      = useState(false)
   const [descExpanded, setDescExpanded] = useState(false)
   const [qty,          setQty]          = useState(1)
@@ -1187,9 +1201,9 @@ export default function ProductDetail() {
     setMounted(false)
     setDescExpanded(false)
     setQty(1)
+    setAdded(false)
     const raf = requestAnimationFrame(() => setMounted(true))
-    const t2 = setTimeout(() => setBarsReady(true), 500)
-    return () => { cancelAnimationFrame(raf); clearTimeout(t2) }
+    return () => cancelAnimationFrame(raf)
   }, [id])
 
   const baseProduct = localProduct ?? liveData ?? null
@@ -1209,12 +1223,12 @@ export default function ProductDetail() {
                   liveData?.cuandoDia != null       || liveData?.cuandoNoche != null)
       ? {
           clima:    [
-            ['Época seca', 'sun',  liveData.cuandoEpocaSeca ?? true],
-            ['Lluviosa',   'rain', liveData.cuandoLluviosa  ?? false],
+            ['Época seca', 'sun',  liveData.cuandoEpocaSeca ?? null],
+            ['Lluviosa',   'rain', liveData.cuandoLluviosa  ?? null],
           ],
           momentos: [
-            ['Día',   'sun',  liveData.cuandoDia   ?? true],
-            ['Noche', 'moon', liveData.cuandoNoche ?? false],
+            ['Día',   'sun',  liveData.cuandoDia   ?? null],
+            ['Noche', 'moon', liveData.cuandoNoche ?? null],
           ],
         }
       : null,
@@ -1294,22 +1308,19 @@ export default function ProductDetail() {
 
   const descripcion = product.descripcion || (product.description ? product.description.replace(/\*\*/g, '') : null)
 
-  const hasStructuredNotes = product.notasSalida || product.notasCorazon || product.notasFondo
-  const notas = hasStructuredNotes ? {
-    salida:  parseNotes(product.notasSalida),
-    corazon: parseNotes(product.notasCorazon),
-    fondo:   parseNotes(product.notasFondo),
-  } : {
-    salida:  Array.isArray(product.notes) ? product.notes.slice(0, 4) : [],
-    corazon: Array.isArray(product.notes) ? product.notes.slice(4, 8) : [],
-    fondo:   Array.isArray(product.notes) ? product.notes.slice(8) : [],
-  }
+  const notas = { salida: parseNotes(product.notasSalida), corazon: parseNotes(product.notasCorazon), fondo: parseNotes(product.notasFondo) }
+  const hasStructuredNotes = !!(notas.salida.length || notas.corazon.length || notas.fondo.length)
+  const notasSinEtapa = !hasStructuredNotes && Array.isArray(product.notes) ? product.notes.filter(n => typeof n === 'string' && n.trim()) : []
   const acordes = product._sanityAcordes
     ? product._sanityAcordes.map(a => [a.label, a.pct])
-    : (ACORDES_POR_PRODUCTO[product.id] || ACORDES_POR_PRODUTO_FALLBACK)
-  const cuando = product._sanityWhen || CUANDO_POR_PRODUCTO[product.id] || DEFAULT_CUANDO
+    : (ACORDES_POR_PRODUCTO[product.id] || [])
+  const cuando = product._sanityWhen || CUANDO_POR_PRODUCTO[product.id] || null
+  const notePreview = notas.salida.length ? notas.salida : notasSinEtapa
+  const showNotes = notas.salida.length || notas.corazon.length || notas.fondo.length || notasSinEtapa.length
+  const accords = acordes.filter(([label,pct]) => typeof label === 'string' && Number.isFinite(Number(pct)) && Number(pct) > 0).sort((a,b) => Number(b[1])-Number(a[1]))
 
   function handleAdd() {
+    if (product.agotado) return
     addItem(product, qty)
     setAdded(true)
     setTimeout(() => setAdded(false), 1800)
@@ -1323,7 +1334,11 @@ export default function ProductDetail() {
   const metaDesc = descripcion
     ? descripcion.slice(0, 155).replace(/\s\S+$/, '…')
     : `${product.house} ${product.name} ${product.ml}ml ${product.tipo}. Fragancia 100% original en Venezuela.`
-  const resolvedImg = resolveProductImage(product)
+  const resolvedImg = resolveProductImage(product, 960)
+  const hasPhoto = resolvedImg && failedImage !== resolvedImg
+  const referencePrice = storePromotion?.count === 1 ? Math.min(product.precioUSD, storePromotion.price) : product.precioUSD
+  const priceLabel = `REF: ${referencePrice}`
+  const bsLabel = formatBs(rawProduct?.precioUSD || product.precioUSD, tasa)
   const productImage = resolvedImg
     ? (resolvedImg.startsWith('/') ? `https://kikifragancia.com${resolvedImg}` : resolvedImg)
     : 'https://kikifragancia.com/khamrah-hero.jpg'
@@ -1357,175 +1372,60 @@ export default function ProductDetail() {
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Helmet>
 
-      <Header />
-
-      <div className="pd-page">
+      <div className="pd-page pd-page--retail">
 
         {/* ── Main section ── */}
         <div className="pd-main">
           <div className="kiki-container">
 
             <div style={rv(0)}>
-              <Link to="/tienda" className="pd-back">← Catálogo</Link>
+              <Link to="/tienda" className="pd-back">← Volver a la tienda</Link>
             </div>
 
             <div className="pd-layout">
 
               {/* Image */}
-              <div style={rv(80)} onMouseEnter={() => setImgHover(true)} onMouseLeave={() => setImgHover(false)}>
-                <div className="pd-img-wrap" style={{
-                  boxShadow: theme === 'warm'
-                    ? (imgHover ? '0 32px 64px rgba(80,60,20,.22)' : '0 8px 32px rgba(80,60,20,.12)')
-                    : (imgHover ? '0 32px 64px rgba(0,0,0,.5)' : '0 8px 32px rgba(0,0,0,.3)'),
-                  transition: 'box-shadow .5s ease',
-                }}>
-                  {resolvedImg ? (
-                    <img
-                      className="pd-img-photo"
-                      src={resolvedImg}
-                      alt={`${product.house} ${product.name}`}
-                      style={{
-                        transform: imgHover ? 'scale(1.04)' : 'scale(1)',
-                        ...(product.agotado ? { opacity: 0.5, filter: 'grayscale(0.6)' } : {}),
-                      }}
-                    />
+              <div className="pd-gallery" style={rv(80)}>
+                <div className="pd-img-wrap">
+                  {hasPhoto ? (
+                    <img className="pd-img-photo" src={resolvedImg} onError={() => setFailedImage(resolvedImg)} alt={`${product.house} ${product.name}`} style={product.agotado ? {opacity:.68,filter:'grayscale(.35)'} : undefined} />
                   ) : (
-                    <div className="pd-img-placeholder" style={{ transform: imgHover ? 'scale(1.04)' : 'scale(1)' }}>
-                      <span className="pd-img-label">{product.house}<br />{product.name}<br />product photo</span>
-                    </div>
+                    <div className="pd-img-placeholder"><span className="pd-img-label">{product.house}<br />{product.name}<br />Imagen no disponible</span></div>
                   )}
-
-                  <div className="pd-img-badge">
-                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                      <polyline points="9 12 11 14 15 10" />
-                    </svg>
-                    <span className="pd-img-badge-text">Original Verificado</span>
+                  <div className={'pd-photo-ticket' + (product.agotado ? ' pd-photo-ticket--sold' : storePromotion?.count >= 2 ? ' pd-photo-ticket--combo' : '')}>
+                    {product.agotado ? 'Agotado' : storePromotion?.count >= 2 ? 'Combo · divisas' : product._ofertaDelDiaActiva ? 'Oferta del día · divisas' : product.descuento ? 'Descuento · divisas' : product.precioUSD > 0 ? 'Promo divisa' : 'Consultar precio'}
                   </div>
-
-                  {product.agotado ? (
-                    <div className="vitrina-ribbon vitrina-ribbon--agotado" aria-hidden="true">
-                      <span>Agotado</span>
-                    </div>
-                  ) : currency === 'usd' && product.descuento ? (
-                    <div className="vitrina-ribbon" aria-hidden="true">
-                      <span>{product.descuento}% DESCUENTO</span>
-                    </div>
-                  ) : false}
-
-                  <div className="pd-img-familia" style={{
-                    opacity: imgHover ? 1 : 0,
-                    transform: imgHover ? 'translateY(0)' : 'translateY(6px)',
-                    transition: 'opacity .3s ease, transform .3s ease',
-                  }}>
-                    <span style={{ fontFamily: 'var(--font-s)', fontSize: 9, letterSpacing: '.16em', textTransform: 'uppercase', color: 'var(--gold)' }}>
-                      {product.familia}
-                    </span>
-                  </div>
+                  <button type="button" className="pd-favorite" aria-pressed={isWishlisted(product.id)} aria-label={isWishlisted(product.id) ? 'Quitar de favoritos' : 'Guardar en favoritos'} onClick={() => toggleWishlist(product.id)}>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill={isWishlisted(product.id) ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 000-7.78z"/></svg>
+                  </button>
                 </div>
               </div>
 
-              {/* Franja descuento — solo móvil, entre imagen e info */}
-              {!product.agotado && currency === 'usd' && product._ofertaDelDiaActiva && (
-                <div className="pd-ddp-strip pd-ddp-strip--ofertadia">
-                  🔥 OFERTA DEL DÍA
-                </div>
-              )}
-              {!product.agotado && currency === 'usd' && !product._ofertaDelDiaActiva && product.descuento && (
-                <div className="pd-ddp-strip">
-                  {product.descuento}% DESCUENTO
-                </div>
-              )}
               {/* Info */}
               <div className="pd-info">
-                <p className="pd-house" style={rv(140)}>{product.house}</p>
-                <h1 className="pd-title" style={rv(200)}>{product.name}</h1>
+                <div className="pd-brand-line" style={rv(140)}><p className="pd-house">{product.house}</p>{product.familia && <span className="pd-family-label">{product.familia}</span>}</div>
+                <h1 className="pd-title" style={rv(200)}>{pdCleanName}</h1>
                 <p className="pd-meta" style={rv(260)}>
                   {[product.ml && `${product.ml} ml`, product.tipo, product.genero].filter(Boolean).join(' · ')}
                 </p>
+                <div className="pd-stock" data-sold={!!product.agotado}><span aria-hidden="true" />{product.agotado ? "Agotado" : "Disponible · Original verificado"}</div>
                 <div className="pd-divider" style={rv(300)}></div>
 
-                {product.precioUSD > 0 && (() => {
-                  const showBs = currency === 'bs' && tasa
-                  if (showBs) {
-                    const bsFmt = 'Bs. ' + (() => { try { return Math.round(product.precioUSD * tasa).toLocaleString('es-VE') } catch { return Math.round(product.precioUSD * tasa).toLocaleString() } })()
-                    return (
-                      <div className="pd-price" style={rv(350)}>
-                        <span className="pd-price-amount">{bsFmt}</span>
+                {product.precioUSD > 0 && (
+                  <div className="pd-price pd-price-dual" style={rv(350)}>
+                    <div className="pd-price-pair">
+                      <div><div className="pd-price-label">{product._ofertaDelDiaActiva || storePromotion?.count === 1 || product.descuento ? 'Precio promo en divisas' : 'Pago en divisas'}</div><span className="pd-price-amount">{priceLabel}</span>
+                        {referencePrice < (rawProduct?.precioUSD || product.precioUSD) && <del className="pd-price-before">REF: {rawProduct.precioUSD}</del>}
                       </div>
-                    )
-                  }
-                  const discPct = product.descuento
-                  // El badge no depende de que haya un precio promo cargado — marcar el
-                  // checkbox en Studio ya alcanza para previsualizarlo (ver SanityProductsContext).
-
-                  const badgeStyle = {
-                    fontFamily: 'var(--font-s)', fontSize: 11, fontWeight: 700,
-                    letterSpacing: '0.10em', textTransform: 'uppercase',
-                    color: '#1A1208',
-                    background: 'linear-gradient(90deg, var(--gold), var(--gold-shine) 55%, var(--gold))',
-                    padding: '4px 12px', display: 'inline-block',
-                  }
-
-                  return (
-                    <div className="pd-price" style={rv(350)}>
-                      {product._ofertaDelDiaActiva ? (
-                        <>
-                          <div style={{ marginBottom: 8 }}>
-                            <span style={badgeStyle}>🔥 OFERTA DEL DÍA</span>
-                          </div>
-                          <span className="pd-price-amount">
-                            REF: {product.precioUSD}
-                          </span>
-                          <span style={{ fontFamily: 'var(--font-s)', fontSize: 13, fontWeight: 300, color: 'var(--ink-faint)', textDecoration: 'line-through', marginLeft: 8 }}>
-                            REF: {product.precioOriginalUSD}
-                          </span>
-                        </>
-                      ) : storePromotion?.count === 1 && storePromotion.price < product.precioUSD ? (
-                        <>
-                          <div style={{ marginBottom: 8 }}>
-                            <span style={{ ...badgeStyle, background: '#873F50', color: '#FFFFFF' }}>PRECIO ESPECIAL · DIVISAS</span>
-                          </div>
-                          <span className="pd-price-amount">REF: {storePromotion.price}</span>
-                          <span style={{ fontFamily: 'var(--font-s)', fontSize: 13, color: 'var(--ink-faint)', textDecoration: 'line-through', marginLeft: 8 }}>
-                            REF: {product.precioUSD}
-                          </span>
-                        </>
-                      ) : discPct ? (
-                        <>
-                          <div style={{ marginBottom: 8 }}>
-                            <span style={badgeStyle}>
-                              {discPct}% DESCUENTO
-                            </span>
-                          </div>
-                          <span className="pd-price-amount">
-                            REF: {product.precioUSD}
-                          </span>
-                          <span style={{ fontFamily: 'var(--font-s)', fontSize: 11, fontWeight: 300, color: 'var(--ink-faint)', marginLeft: 6 }}>
-                            · Solo en divisa
-                          </span>
-                        </>
-                      ) : <>
-                          <div style={{ marginBottom: 8 }}>
-                            <span style={badgeStyle}>PROMO DIVISA</span>
-                          </div>
-                          <span className="pd-price-amount">
-                            REF: {product.precioUSD}
-                          </span>
-                          <span style={{ fontFamily: 'var(--font-s)', fontSize: 11, fontWeight: 300, color: 'var(--ink-faint)', marginLeft: 6 }}>
-                            · Solo en divisa
-                          </span>
-                        </>}
+                      <div><div className="pd-price-label">Pago en bolívares</div><strong className="pd-price-bs">{bsLabel}</strong></div>
                     </div>
-                  )
-                })()}
+                    {!product.agotado && (product._ofertaDelDiaActiva || product.descuento || storePromotion?.count === 1) && <div className="pd-offer-note">{product._ofertaDelDiaActiva ? 'Oferta del día' : storePromotion?.count === 1 ? 'Precio especial' : '−' + product.descuento + '% descuento'} · Solo en divisas</div>}
+                  </div>
+                )}
 
                 {!product.agotado && storePromotion?.count >= 2 && (
-                  <Link
-                    to={`/promociones/${storePromotion.id}`}
-                    style={{ display: 'inline-block', background: '#873F50', color: '#FFFFFF', textDecoration: 'none', padding: '12px 18px', fontFamily: 'var(--font-s)', fontSize: 12, letterSpacing: '.08em', marginTop: 14, marginBottom: 14 }}
-                  >
-                    ARMA TU COMBO {storePromotion.label} · DIVISAS
+                  <Link to={`/promociones/${storePromotion.id}`} className="pd-combo-link">
+                    <span><small>También en combo · Divisas</small><strong>{storePromotion.label}</strong></span><span>Armar combo →</span>
                   </Link>
                 )}
 
@@ -1563,6 +1463,7 @@ export default function ProductDetail() {
                               <span className="pd-size-btn-sub">
                                 {v.agotado ? 'Agotado' : v.precioUSD > 0 ? `REF: ${v.precioUSD}` : ''}
                               </span>
+                              {!v.agotado && v.precioUSD > 0 && <span className="pd-size-btn-sub">{formatBs(v.precioUSD, tasa)}</span>}
                             </button>
                           )
                         })}
@@ -1571,14 +1472,15 @@ export default function ProductDetail() {
                   ) : null
                 })()}
 
-                <div className="pd-actions" style={rv(380)}>
-                  <div className="pd-qty-row">
+                <div className="pd-actions" id="comprar-fragancia" style={rv(380)}>
+                  <div className="pd-qty-row" aria-label="Cantidad" hidden={product.agotado}>
                     <button className="pd-qty-btn" onClick={() => setQty(q => Math.max(1, q - 1))} aria-label="Restar">−</button>
                     <span className="pd-qty-val">{qty}</span>
                     <button className="pd-qty-btn" onClick={() => setQty(q => q + 1)} aria-label="Sumar">+</button>
                   </div>
 
                   <button
+                    className="pd-add-main"
                     onClick={product.agotado ? undefined : handleAdd}
                     disabled={product.agotado}
                     style={{
@@ -1637,7 +1539,7 @@ export default function ProductDetail() {
                     )}
                   </button>
 
-                  <p className="pd-trust">100% original verificado</p>
+                  <p className="pd-trust">Envíos a toda Venezuela · Disponibilidad a confirmar</p>
                 </div>
 
                 {descripcion && (
@@ -1657,160 +1559,78 @@ export default function ProductDetail() {
                   </div>
                 )}
 
-                {notas.salida.length > 0 && (
-                  <div className="pd-notes-preview" style={rv(500)}>
-                    <div className="pd-notes-label">
-                      <div className="gold-line" style={{ width: 24 }}></div>
-                      <span>Notas de salida</span>
-                    </div>
+                {notePreview.length > 0 && (
+                  <a href="#perfil-olfativo" className="pd-notes-preview pd-notes-teaser">
+                    <div className="pd-notes-label"><span>{notas.salida.length ? 'Notas de salida' : 'Notas de la fragancia'}</span><span className="pd-notes-more">Ver perfil →</span></div>
                     <div className="pd-notes-chips">
-                      {notas.salida.slice(0, 4).map(n => (
-                        <span key={n} className="pd-note-chip">
-                          <NoteIcon nota={n} />{n}
-                        </span>
-                      ))}
+                      {notePreview.slice(0,4).map(n => <span key={n} className="pd-note-chip"><NoteIcon nota={n} size={30} />{n}</span>)}
                     </div>
-                  </div>
+                  </a>
                 )}
               </div>
             </div>
           </div>
         </div>
 
-        {/* ── Dark section ── */}
-        <div className="pd-dark">
+        {(showNotes || accords.length > 0 || cuando) ? <section className="pd-dark pd-olfactory" id="perfil-olfativo" aria-labelledby="pd-olfactory-heading">
           <div className="kiki-container pd-dark-inner">
-
-            {/* Pirámide */}
-            {(notas.salida.length || notas.corazon.length || notas.fondo.length) ? (
-              <>
-                <div className="pd-section-head">
-                  <div className="pd-section-eyebrow"><div className="gold-line" style={{ width: 24 }}></div><span>Composición</span></div>
-                  <h2 className="pd-section-title">Pirámide del perfume</h2>
-                </div>
-
-                <div className="pd-pyr">
+            <header className="pd-olfactory-heading">
+              <h2 id="pd-olfactory-heading">Descubre el aroma</h2>
+              {product.familia && <span>{product.familia}</span>}
+            </header>
+            <div className="pd-olfactory-grid">
+              {!!showNotes && <article className="pd-olfactory-card pd-olfactory-notes">
+                <h3>{hasStructuredNotes ? 'Pirámide olfativa' : 'Notas de la fragancia'}</h3>
+                {hasStructuredNotes ? <div className="pd-note-layers">
                   {[
-                    { label: 'Salida',  notes: notas.salida,  tier: 0 },
-                    { label: 'Corazón', notes: notas.corazon, tier: 1 },
-                    { label: 'Fondo',   notes: notas.fondo,   tier: 2 },
-                  ].filter(l => l.notes.length > 0).map(({ label, notes, tier }) => (
-                    <div key={label} className={`pd-pyr-tier pd-pyr-tier-${tier}`}>
-                      <span className="pd-pyr-tier-label">{label}</span>
-                      <div className="pd-pyr-notes">
-                        {notes.map(n => (
-                          <div key={n} className="pd-pyr-note">
-                            <NoteIcon nota={n} size={56} />
-                            <span className="pd-pyr-note-name">{n}</span>
-                          </div>
-                        ))}
-                      </div>
+                    {label:'Salida', caption:'Primera impresión', notes:notas.salida, tier:0},
+                    {label:'Corazón', caption:'Carácter del perfume', notes:notas.corazon, tier:1},
+                    {label:'Fondo', caption:'Lo que permanece', notes:notas.fondo, tier:2}
+                  ].filter(l=>l.notes.length).map(({label,caption,notes,tier}) => <div key={label} className={'pd-note-layer pd-note-layer--'+tier}>
+                    <div className="pd-note-layer-heading"><strong>{label}</strong><span>{caption}</span></div>
+                    <div className="pd-note-visuals">{[...new Set(notes)].map(n=><div className="pd-note-visual" key={n}><NoteIcon nota={n} size={55}/><span>{n}</span></div>)}</div>
+                  </div>)}
+                </div> : <div className="pd-note-visuals">{[...new Set(notasSinEtapa)].map(n=><div className="pd-note-visual" key={n}><NoteIcon nota={n} size={55}/><span>{n}</span></div>)}</div>}
+              </article>}
+              {accords.length > 0 && <article className="pd-olfactory-card pd-olfactory-accords">
+                <h3>Acordes principales</h3>
+                <p className="pd-accord-caption">Intensidad relativa · perfil orientativo</p>
+                <div className="pd-accord-list">
+                  {accords.map(([nombre,pct],i) => {
+                    const label = nombre === 'powder' ? 'atalcado' : nombre
+                    const value = Math.max(0,Math.min(100,Number(pct)))
+                    const color = ACORDE_COLOR[nombre.toLowerCase()] || '#af9460'
+                    return <div className="pd-accord-row" key={nombre+'-'+i}>
+                      <div><span>{label}</span><strong>{Math.round(value)}%</strong></div>
+                      <div className="pd-accord-meter" role="meter" aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={value}><span style={{width:value+'%',background:color}}/></div>
                     </div>
-                  ))}
-                  <p className="pd-pyr-footer">
-                    {product.house} · {product.name} · {product.familia}
-                  </p>
+                  })}
                 </div>
-
-                <div className="pd-sep"></div>
-              </>
-            ) : null}
-
-            {/* Acordes */}
-            <div className="pd-section-head">
-              <div className="pd-section-eyebrow"><div className="gold-line" style={{ width: 24 }}></div><span>Perfil olfativo</span></div>
-              <h2 className="pd-section-title">Acordes principales</h2>
+              </article>}
             </div>
-            <div className="pd-acordes">
-              {acordes.map(([nombre, pct]) => {
-                const color = ACORDE_COLOR[nombre] || 'var(--gold)'
-                return (
-                  <div key={nombre} className="pd-acorde">
-                    <div className="pd-acorde-meta">
-                      <span className="pd-acorde-name">{nombre}</span>
-                      <span className="pd-acorde-pct">{pct}%</span>
+            {cuando && <article className="pd-olfactory-card pd-wear-card">
+              <h3>Cuándo usarlo</h3>
+              <div className="pd-wear-groups">
+                {[{titulo:'Clima',items:cuando.clima},{titulo:'Momento del día',items:cuando.momentos}].map(({titulo,items})=><div key={titulo} className="pd-wear-group">
+                  <h4>{titulo}</h4>
+                  <div className="pd-wear-options">{items.map(([nombre,iconKey,activo])=>{
+                    const Icon=CUANDO_ICONS[iconKey]
+                    return <div className={'pd-wear-option'+(activo?' pd-wear-option--active':'')} key={nombre}>
+                      <span className="pd-wear-icon">{Icon && <Icon/>}</span><strong>{nombre}</strong><small>{activo === null ? 'Sin información' : activo?'Recomendado':'Menos destacado'}</small>
                     </div>
-                    <div className="pd-acorde-track">
-                      <div className="pd-acorde-bar" style={{
-                        width: barsReady ? `${pct}%` : '0%',
-                        background: 'linear-gradient(90deg, var(--line), var(--gold-ink))',
-                      }}></div>
-                    </div>
-                  </div>
-                )
-              })}
-            </div>
-
-            <div className="pd-sep"></div>
-
-            {/* Cuándo */}
-            <div className="pd-section-head">
-              <div className="pd-section-eyebrow"><div className="gold-line" style={{ width: 24 }}></div><span>Contexto ideal</span></div>
-              <h2 className="pd-section-title">Cuándo usarlo</h2>
-            </div>
-            <div className="pd-cuando-grid">
-              {[
-                { titulo: 'Clima ideal',     items: cuando.clima },
-                { titulo: 'Momento del día', items: cuando.momentos },
-              ].map(({ titulo, items }) => (
-                <div key={titulo} className="pd-cuando-card">
-                  <p className="pd-cuando-label">{titulo}</p>
-                  <div className="pd-cuando-items">
-                    {items.map(([nombre, iconKey, activo]) => {
-                      const Icon = CUANDO_ICONS[iconKey]
-                      return (
-                        <div key={nombre} className="pd-cuando-item">
-                          <span className="pd-cuando-icon" style={{
-                            opacity: activo ? 1 : 0.22,
-                            color: activo ? 'var(--gold)' : (theme === 'warm' ? 'rgba(35,26,13,0.30)' : 'rgba(247,242,234,.4)'),
-                            boxShadow: activo ? '0 0 22px rgba(var(--gold-rgb),.25)' : 'none',
-                          }}>
-                            {Icon && <Icon />}
-                          </span>
-                          <span className="pd-cuando-text" style={{ color: activo ? 'var(--gold)' : (theme === 'warm' ? 'rgba(35,26,13,0.25)' : 'rgba(247,242,234,.2)') }}>
-                            {nombre}
-                          </span>
-                        </div>
-                      )
-                    })}
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="pd-back-bottom">
-              <Link to="/tienda" className="pd-back-link">← Volver al catálogo</Link>
-            </div>
-
+                  })}</div>
+                </div>)}
+              </div>
+            </article>}
           </div>
-        </div>
-
-        {/* Barra sticky móvil — precio + agregar al carrito */}
-        {product.precioUSD > 0 && (
-          <div className="pd-sticky-bar">
-            <button
-              className="pd-sticky-btn"
-              onClick={product.agotado ? undefined : handleAdd}
-              disabled={product.agotado}
-              style={{
-                background: product.agotado ? 'transparent' : added ? '#25D366' : 'var(--gold)',
-                color: product.agotado ? 'var(--ink-faint)' : added ? '#fff' : '#0A0A0A',
-                border: product.agotado ? '1px solid var(--line)' : 'none',
-                opacity: product.agotado ? 0.6 : 1,
-                cursor: product.agotado ? 'not-allowed' : 'pointer',
-                transition: 'background .25s ease, color .25s ease',
-              }}
-            >
-              {product.agotado ? 'Agotado' : added ? '✓ Agregado al carrito' : 'Agregar al carrito'}
-            </button>
-          </div>
-        )}
+        </section> : null}
 
       </div>
 
-      <RelatedProducts product={product} />
-
-      <Footer />
+      <div className="pd-page-end">
+        <RelatedProducts product={product} tasa={tasa} oferta={oferta} />
+        <Footer />
+      </div>
     </>
   )
 }

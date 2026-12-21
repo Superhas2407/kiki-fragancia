@@ -1,4 +1,7 @@
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
+import { useEffect } from 'react'
+import { useCookieConsent, setCookieConsent } from '../lib/cookie-consent'
+import Footer from '../components/Footer'
 import { Helmet } from 'react-helmet-async'
 
 const SECTIONS = [
@@ -56,9 +59,11 @@ Para gestionar un cambio, el cliente debe contactarnos en un plazo máximo de 48
   },
   {
     title: '8. Privacidad y cookies',
-    body: `El sitio web de KiKi Fragancia utiliza cookies estrictamente funcionales para recordar tus preferencias de moneda, tema visual y estado de sesión. No utilizamos cookies de rastreo de terceros ni publicidad comportamental.
+    body: `El sitio utiliza almacenamiento esencial para recordar tus preferencias, mantener la sesión y gestionar funciones como el carrito y los favoritos. Estas funciones no requieren aceptar las herramientas opcionales.
 
-Los datos de contacto que compartes a través de WhatsApp (nombre, número, dirección de entrega) son utilizados únicamente para gestionar tu pedido y no son cedidos a terceros.`,
+Con tu autorización, la tienda activa herramientas de medición de Vercel (Analytics y Speed Insights) y el píxel de Meta para medición publicitaria. Si eliges solo esenciales, esas herramientas no se cargan. Puedes cambiar tu elección en esta página; el cambio no elimina datos que se hayan enviado previamente.
+
+Los datos de contacto que compartes a través de WhatsApp (nombre, número, dirección de entrega) se utilizan para gestionar tu pedido.`,
   },
   {
     title: '9. Propiedad intelectual',
@@ -82,47 +87,65 @@ Hacemos el mayor esfuerzo por mantener la información del sitio actualizada y p
   },
 ]
 
+const SECTION_IDS = ['identificacion','objeto','productos','precios','pedidos','envios','cambios','cookies','propiedad','responsabilidad','modificaciones','legislacion']
+
+function CookiePreferences() {
+  const consent = useCookieConsent()
+  return <div className="kf-privacy-panel" aria-label="Preferencias de cookies">
+    <h3>Controla tus preferencias</h3>
+    <div className="kf-privacy-option"><div><strong>Esenciales</strong><p>Sesión, carrito, favoritos y preferencias de navegación.</p></div><span className="kf-privacy-status">Siempre disponibles</span></div>
+    <div className="kf-privacy-option"><div><strong>Medición y publicidad</strong><p>Vercel Analytics, Speed Insights y el píxel de Meta.</p></div><span className="kf-privacy-status" data-enabled={consent === 'accepted'}>{consent === 'accepted' ? 'Permitidas' : 'No permitidas'}</span></div>
+    <p className="kf-privacy-current" role="status">{consent === 'accepted' ? 'Preferencia guardada: opcionales aceptadas.' : consent === 'rejected' ? 'Preferencia guardada: solo esenciales.' : 'Aún no has guardado una preferencia.'}</p>
+    <div className="kf-privacy-actions"><button type="button" onClick={() => setCookieConsent('rejected')}>Solo esenciales</button><button type="button" onClick={() => setCookieConsent('accepted')}>Aceptar opcionales</button></div>
+  </div>
+}
+
 export default function TerminosPage() {
+  const { hash } = useLocation()
+  useEffect(() => {
+    if (!hash) return
+    const section = document.getElementById(hash.slice(1))
+    if (section) requestAnimationFrame(() => section.scrollIntoView({ behavior: 'auto', block: 'start' }))
+  }, [hash])
   return (
-    <main className="terminos-page">
-      <Helmet>
-        <title>Términos y Condiciones · KiKi Fragancia</title>
-        <meta name="description" content="Términos y condiciones de uso, política de ventas, devoluciones y privacidad de KiKi Fragancia, perfumería de lujo venezolana." />
-        <link rel="canonical" href="https://kikifragancia.com/terminos-y-condiciones" />
-        <meta name="robots" content="noindex" />
-      </Helmet>
-
-      <div className="kiki-container terminos-inner">
-        <Link to="/" className="terminos-back">← Volver al inicio</Link>
-
-        <header className="terminos-header">
-          <p className="terminos-eyebrow">Legal</p>
-          <h1 className="terminos-title">Términos y Condiciones</h1>
-          <p className="terminos-date">Última actualización: junio 2026</p>
-        </header>
-
-        <div className="terminos-body">
-          {SECTIONS.map(s => (
-            <section key={s.title} className="terminos-section">
-              <h2 className="terminos-section-title">{s.title}</h2>
-              {s.body.split('\n\n').map((para, i) => (
-                <p key={i} className="terminos-para">{para}</p>
+    <>
+      <main className="terminos-page terminos-page--retail">
+        <Helmet>
+          <title>Términos y Condiciones · KiKi Fragancia</title>
+          <meta name="description" content="Términos y condiciones de uso, política de ventas, devoluciones y privacidad de KiKi Fragancia." />
+          <link rel="canonical" href="https://kikifragancia.com/terminos-y-condiciones" />
+          <meta name="robots" content="noindex" />
+        </Helmet>
+        <div className="terminos-inner">
+          <Link to="/" className="terminos-back">← Volver al inicio</Link>
+          <header className="terminos-header">
+            <h1 className="terminos-title">Términos y condiciones</h1>
+            <p>Información sobre tus compras, envíos y privacidad en Kiki Fragancia.</p>
+            <p className="terminos-date">Condiciones comerciales: junio de 2026 · Información de cookies revisada en diciembre de 2026</p>
+          </header>
+          <div className="terminos-layout">
+            <nav className="terminos-index" aria-label="Contenido de los términos">
+              <h2>Contenido</h2>
+              {SECTIONS.map((s,i) => <a href={'#' + SECTION_IDS[i]} key={s.title}>{s.title}</a>)}
+            </nav>
+            <div className="terminos-body">
+              {SECTIONS.map((s,i) => (
+                <section key={s.title} id={SECTION_IDS[i]} className="terminos-section">
+                  <h2 className="terminos-section-title">{s.title}</h2>
+                  {s.body.split('\n\n').map((para, j) => <p key={j} className="terminos-para">{para}</p>)}
+                  {SECTION_IDS[i] === 'cookies' && <CookiePreferences />}
+                </section>
               ))}
-            </section>
-          ))}
+              <div className="terminos-help">
+                <h2>¿Tienes alguna duda?</h2>
+                <p>Escríbenos para aclarar cualquier consulta sobre tu compra.</p>
+                <a href={`https://wa.me/584149112002?text=${encodeURIComponent('Hola! Tengo una duda sobre los términos y condiciones de la tienda.')}`} target="_blank" rel="noopener noreferrer" className="terminos-wa-link">Hablar por WhatsApp →</a>
+              </div>
+            </div>
+          </div>
         </div>
-
-        <footer className="terminos-footer">
-          <p>¿Preguntas? Escríbenos por{' '}
-            <a
-              href={`https://wa.me/584149112002?text=${encodeURIComponent('Hola! Tengo una duda sobre los términos y condiciones de la tienda.')}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="terminos-wa-link"
-            >WhatsApp</a>.
-          </p>
-        </footer>
-      </div>
-    </main>
+      </main>
+      <Footer />
+    </>
   )
 }

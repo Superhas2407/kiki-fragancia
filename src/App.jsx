@@ -1,4 +1,6 @@
 import { Component, lazy, Suspense, useEffect } from 'react'
+import './retail-polish.css'
+import { useCookieConsent } from './lib/cookie-consent'
 import { BrowserRouter, Routes, Route, useLocation, Navigate } from 'react-router-dom'
 import { HelmetProvider } from 'react-helmet-async'
 import { CartProvider } from './context/CartContext'
@@ -9,6 +11,7 @@ import { ThemeProvider } from './context/ThemeContext'
 import { CurrencyProvider } from './context/CurrencyContext'
 import { WishlistProvider } from './context/WishlistContext'
 import Landing from './pages/Landing'
+import { PromotionsPage } from './components/BlackFridaySection'
 import CartDrawer from './components/CartDrawer'
 import CursorTrail from './components/CursorTrail'
 import Header from './components/Header'
@@ -29,8 +32,9 @@ const KikiDeskPage    = lazy(() => import('./pages/KikiDeskPage'))
 const AdminLoginPage  = lazy(() => import('./pages/AdminLoginPage'))
 
 function MetaPixel() {
+  const consent = useCookieConsent()
   useEffect(() => {
-    if (window.fbq) return
+    if (consent !== 'accepted' || window.fbq) return
     const f = window, b = document, e = 'script'
     const n = f.fbq = function() { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments) }
     if (!f._fbq) f._fbq = n
@@ -40,7 +44,7 @@ function MetaPixel() {
     b.head.appendChild(t)
     window.fbq('init', '1276910773324685')
     window.fbq('track', 'PageView')
-  }, [])
+  }, [consent])
   return null
 }
 
@@ -105,6 +109,7 @@ function AppShell() {
             <Routes>
               <Route path="/" element={<Landing />} />
               <Route path="/tienda" element={<Tienda />} />
+              <Route path="/promociones" element={<PromotionsPage />} />
               <Route path="/promociones/:promoId" element={<ArmarCombo />} />
               <Route path="/tienda/:id" element={<ProductDetail />} />
               <Route path="/terminos-y-condiciones" element={<TerminosPage />} />
