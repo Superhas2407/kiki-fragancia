@@ -49,7 +49,7 @@ export default function Landing() {
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Helmet>
 
-      <main>
+      <main className="kf-landing">
         <Hero />
         <BlackFridaySection />
         <QuickGenero />

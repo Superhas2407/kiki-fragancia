@@ -35,7 +35,7 @@ export default function Footer() {
         <div className="kf-editorial-grid">
           <div className="kf-editorial-brand">
             <Link to="/" aria-label="Kiki Fragancia, inicio"><img src="/logo vector letras.svg" alt="Kiki Fragancia" /></Link>
-            <p>Fragancias originales.<br />Desde Caracas para toda Venezuela.</p>
+            <p>Fragancias originales. Desde Caracas para toda Venezuela.</p>
             <div className="kf-editorial-social">
               <a href="https://instagram.com/kiki_fragancia" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Kiki Fragancia"><IGIcon /></a>
               <a href="https://tiktok.com/@kiki_fragancia" target="_blank" rel="noopener noreferrer" aria-label="TikTok de Kiki Fragancia"><TikTokIcon /></a>
