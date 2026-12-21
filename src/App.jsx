@@ -1,5 +1,6 @@
 import { Component, lazy, Suspense, useEffect } from 'react'
 import './retail-polish.css'
+import { useCookieConsent } from './lib/cookie-consent'
 import { BrowserRouter, Routes, Route, useLocation, Navigate } from 'react-router-dom'
 import { HelmetProvider } from 'react-helmet-async'
 import { CartProvider } from './context/CartContext'
@@ -31,8 +32,9 @@ const KikiDeskPage    = lazy(() => import('./pages/KikiDeskPage'))
 const AdminLoginPage  = lazy(() => import('./pages/AdminLoginPage'))
 
 function MetaPixel() {
+  const consent = useCookieConsent()
   useEffect(() => {
-    if (window.fbq) return
+    if (consent !== 'accepted' || window.fbq) return
     const f = window, b = document, e = 'script'
     const n = f.fbq = function() { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments) }
     if (!f._fbq) f._fbq = n
@@ -42,7 +44,7 @@ function MetaPixel() {
     b.head.appendChild(t)
     window.fbq('init', '1276910773324685')
     window.fbq('track', 'PageView')
-  }, [])
+  }, [consent]
   return null
 }
 

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useRef } from 'react'
+import React, { useState, useEffect, useMemo } from 'react'
 import { Link, useParams, useNavigate } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import { useCartContext } from '../context/CartContext'
@@ -1187,18 +1187,6 @@ export default function ProductDetail() {
   }, [id, indexProducts])
   const resolvedNumericId = localProduct?.id ?? (isNaN(numericId) ? null : numericId)
   const liveData = useSanityProduct(resolvedNumericId)
-  const endRef = useRef(null)
-  const [endVisible, setEndVisible] = useState(false)
-  useEffect(() => {
-    setEndVisible(false)
-    const element = endRef.current
-    if (!element || typeof IntersectionObserver !== 'function') return
-    const observer = new IntersectionObserver(entries => {
-      setEndVisible(entries[0]?.isIntersecting ?? false)
-    }, { rootMargin: '0px 0px -120px 0px' })
-    observer.observe(element)
-    return () => observer.disconnect()
-  }, [id, !!localProduct || !!liveData])
   const [mounted,      setMounted]      = useState(false)
   const [added,        setAdded]        = useState(false)
 
@@ -1426,7 +1414,7 @@ export default function ProductDetail() {
                 {product.precioUSD > 0 && (
                   <div className="pd-price pd-price-dual" style={rv(350)}>
                     <div className="pd-price-pair">
-                      <div><div className="pd-price-label">{storePromotion?.count >= 2 ? 'Precio individual en divisas' : 'Precio promo en divisas'}</div><span className="pd-price-amount">{priceLabel}</span>
+                      <div><div className="pd-price-label">{product._ofertaDelDiaActiva || storePromotion?.count === 1 || product.descuento ? 'Precio promo en divisas' : 'Pago en divisas'}</div><span className="pd-price-amount">{priceLabel}</span>
                         {referencePrice < (rawProduct?.precioUSD || product.precioUSD) && <del className="pd-price-before">REF: {rawProduct.precioUSD}</del>}
                       </div>
                       <div><div className="pd-price-label">Pago en bolívares</div><strong className="pd-price-bs">{bsLabel}</strong></div>
@@ -1484,7 +1472,7 @@ export default function ProductDetail() {
                   ) : null
                 })()}
 
-                <div className="pd-actions" style={rv(380)}>
+                <div className="pd-actions" id="comprar-fragancia" style={rv(380)}>
                   <div className="pd-qty-row" aria-label="Cantidad" hidden={product.agotado}>
                     <button className="pd-qty-btn" onClick={() => setQty(q => Math.max(1, q - 1))} aria-label="Restar">−</button>
                     <span className="pd-qty-val">{qty}</span>
@@ -1637,31 +1625,9 @@ export default function ProductDetail() {
           </div>
         </section> : null}
 
-        {/* Barra sticky móvil — precio + agregar al carrito */}
-        {product.precioUSD > 0 && (
-          <div className={'pd-sticky-bar' + (endVisible ? ' pd-sticky-bar--quiet' : '')}>
-            <div className="pd-sticky-price"><small>{qty > 1 ? qty + ' unidades · Precio c/u' : 'Precio individual'}</small><strong>{priceLabel}</strong><span className="pd-sticky-bs">{bsLabel}</span></div>
-            <button
-              className="pd-sticky-btn"
-              onClick={product.agotado ? undefined : handleAdd}
-              disabled={product.agotado}
-              style={{
-                background: product.agotado ? 'transparent' : added ? '#25D366' : 'var(--gold)',
-                color: product.agotado ? 'var(--ink-faint)' : added ? '#fff' : '#0A0A0A',
-                border: product.agotado ? '1px solid var(--line)' : 'none',
-                opacity: product.agotado ? 0.6 : 1,
-                cursor: product.agotado ? 'not-allowed' : 'pointer',
-                transition: 'background .25s ease, color .25s ease',
-              }}
-            >
-              {product.agotado ? 'Agotado' : added ? '✓ Agregado al carrito' : 'Agregar al carrito'}
-            </button>
-          </div>
-        )}
-
       </div>
 
-      <div ref={endRef} className="pd-page-end">
+      <div className="pd-page-end">
         <RelatedProducts product={product} tasa={tasa} oferta={oferta} />
         <Footer />
       </div>

@@ -65,6 +65,7 @@ export default function Footer() {
               <a href={wa} target="_blank" rel="noopener noreferrer">Atención por WhatsApp</a>
               <a href="https://instagram.com/kiki_fragancia" target="_blank" rel="noopener noreferrer">@kiki_fragancia</a>
               <Link to="/terminos-y-condiciones">Términos y condiciones</Link>
+              <Link to="/terminos-y-condiciones#cookies">Preferencias de cookies</Link>
             </nav>
             <p>Envíos a toda Venezuela.</p>
           </div>
