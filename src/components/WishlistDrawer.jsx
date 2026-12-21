@@ -25,7 +25,7 @@ const HeartIcon = () => (
 
 export default function WishlistDrawer() {
   const allProducts = useIndexProducts()
-  const { ids, toggle, drawerOpen, setDrawerOpen, setAuthModalOpen } = useWishlist()
+  const { ids, toggle, clear, busy, status, error, retry, drawerOpen, setDrawerOpen, setAuthModalOpen } = useWishlist()
   const { addItem } = useCartContext()
   const promotions = usePromotions()
   const tasa = useTasaCambio()
@@ -53,7 +53,7 @@ export default function WishlistDrawer() {
   }
 
   function handleClear() {
-    ids.forEach(id => toggle(id))
+    clear()
     setConfirmClear(false)
   }
 
@@ -72,11 +72,14 @@ export default function WishlistDrawer() {
           <button className="wl-close-btn" onClick={() => setDrawerOpen(false)} aria-label="Cerrar lista de deseos"><CloseIcon /></button>
         </header>
         {!session && products.length > 0 && <div className="wl-sync">
-          <div><strong>Guarda tu colección</strong><p>Accede a tus favoritos desde otros dispositivos.</p></div>
+          <div><strong>Guarda tus favoritos</strong><p>Inicia sesión y podrás importar los favoritos de invitado desde Mi cuenta.</p></div>
           <button onClick={() => { setDrawerOpen(false); setAuthModalOpen(true) }}>Iniciar sesión</button>
         </div>}
         <div className="wl-body">
-          {!products.length ? <div className="wl-empty">
+          {error&&<div role="alert" className="wl-sync">{error} {status==='error'&&<button type="button" onClick={retry}>Reintentar</button>}</div>}
+          {status==='loading'&&<p role="status">Cargando favoritos…</p>}
+          {session&&<Link to="/mi-cuenta#favoritos" className="wl-empty-link" onClick={()=>setDrawerOpen(false)}>Administrar favoritos en Mi cuenta</Link>}
+          {!products.length && status==='ready' ? <div className="wl-empty">
             <div className="wl-empty-icon"><HeartIcon /></div>
             <h3>Tu próxima fragancia te espera</h3>
             <p>Guarda las que te encantan tocando el corazón de cada perfume.</p>
@@ -98,13 +101,13 @@ export default function WishlistDrawer() {
                 {price && <div className="wl-item-price">{price}</div>}
                 <button className="wl-item-cart-btn" disabled={disabled || addedIds.includes(product.id)} onClick={() => addOne(product)}>{product.agotado ? 'Agotado' : disabled ? 'Precio a consultar' : addedIds.includes(product.id) ? '✓ Agregado' : '+ Agregar al carrito'}</button>
               </div>
-              <button className="wl-item-remove" onClick={() => toggle(product.id)} aria-label={'Quitar ' + product.name + ' de la lista'} title="Quitar de favoritos">×</button>
+              <button className="wl-item-remove" disabled={busy} onClick={() => toggle(product.id)} aria-label={'Quitar ' + product.name + ' de la lista'} title="Quitar de favoritos">×</button>
             </article>
           })}
         </div>
         {!!products.length && <div className="wl-footer">
           <button className="wl-footer-primary" onClick={handleAddAll} disabled={!available.some(p => !addedIds.includes(p.id))}>Agregar disponibles al carrito</button>
-          {confirmClear ? <div className="wl-clear-confirm"><span>¿Quitar todos los favoritos?</span><button onClick={handleClear}>Sí, quitar</button><button onClick={() => setConfirmClear(false)}>Cancelar</button></div> : <button className="wl-footer-secondary" onClick={() => setConfirmClear(true)}>Vaciar lista</button>}
+          {confirmClear ? <div className="wl-clear-confirm"><span>¿Quitar todos los favoritos?</span><button disabled={busy} onClick={handleClear}>Sí, quitar</button><button onClick={() => setConfirmClear(false)}>Cancelar</button></div> : <button className="wl-footer-secondary" onClick={() => setConfirmClear(true)}>Vaciar lista</button>}
         </div>}
       </section>}
     </>

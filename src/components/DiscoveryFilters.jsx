@@ -34,9 +34,8 @@ export function DiscoverySelection({ filters, onToggle, session, onApply }) {
     if (!session || busy) return
     setBusy(true); setStatus('')
     try {
-      const {supabase} = await import('../lib/supabaseClient')
-      const {error} = await supabase.auth.updateUser({data:{kiki_discovery_v1:filters}})
-      if (error) throw error
+      const {updateCustomerMetadata}=await import('../lib/customer-metadata')
+      await updateCustomerMetadata(session.user.id,{kiki_discovery_v1:filters})
       setStatus('Preferencias guardadas en tu cuenta.')
     } catch { setStatus('No pudimos guardar tus preferencias. Inténtalo de nuevo.') }
     finally { setBusy(false) }
@@ -48,7 +47,7 @@ export function DiscoverySelection({ filters, onToggle, session, onApply }) {
       <div>
         <button type="button" disabled={!hasSaved || busy} onClick={()=>{onApply(saved);setStatus('Preferencias aplicadas.')}}>Para mí</button>
         <button type="button" disabled={!active.length || busy} onClick={save}>{busy?'Guardando…':'Guardar selección'}</button>
-        {hasSaved && <button type="button" disabled={busy} onClick={async()=>{setBusy(true);try{const {supabase}=await import('../lib/supabaseClient');const {error}=await supabase.auth.updateUser({data:{kiki_discovery_v1:null}});if(error)throw error;setStatus('Preferencias eliminadas.')}catch{setStatus('No pudimos eliminar las preferencias.')}finally{setBusy(false)}}}>Eliminar guardadas</button>}
+        {hasSaved && <button type="button" disabled={busy} onClick={async()=>{setBusy(true);try{const {updateCustomerMetadata}=await import('../lib/customer-metadata');await updateCustomerMetadata(session.user.id,{kiki_discovery_v1:null});setStatus('Preferencias eliminadas.')}catch{setStatus('No pudimos eliminar las preferencias.')}finally{setBusy(false)}}}>Eliminar guardadas</button>}
       </div>
       {status && <p role="status">{status}</p>}
     </div>}

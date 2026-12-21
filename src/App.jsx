@@ -24,6 +24,7 @@ import InstallBanner from './components/InstallBanner'
 import OfertaDelDia from './components/OfertaDelDia'
 const WishlistDrawer  = lazy(() => import('./components/WishlistDrawer'))
 const Tienda          = lazy(() => import('./pages/Tienda'))
+const MyAccount      = lazy(() => import('./pages/MyAccount'))
 const ArmarCombo      = lazy(() => import('./pages/ArmarCombo'))
 const ProductDetail   = lazy(() => import('./pages/ProductDetail'))
 const TerminosPage    = lazy(() => import('./pages/TerminosPage'))
@@ -109,6 +110,7 @@ function AppShell() {
             <Routes>
               <Route path="/" element={<Landing />} />
               <Route path="/tienda" element={<Tienda />} />
+              <Route path="/mi-cuenta" element={<MyAccount />} />
               <Route path="/promociones" element={<PromotionsPage />} />
               <Route path="/promociones/:promoId" element={<ArmarCombo />} />
               <Route path="/tienda/:id" element={<ProductDetail />} />

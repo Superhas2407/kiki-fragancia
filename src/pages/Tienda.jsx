@@ -13,6 +13,7 @@ import { promotionForProduct } from '../data/store-promotions'
 import { usePromotions } from '../context/PromotionsContext'
 import { readDiscovery, writeDiscovery, matchesDiscovery, FACETS, normalizeDiscovery } from '../lib/discovery'
 import { DiscoveryFilters, DiscoverySelection } from '../components/DiscoveryFilters'
+import SaveSearch from '../components/SaveSearch'
 import { readStoreFilters, setStoreParam, toggleStoreParam, clearStoreFilters, parsePriceRange, matchesStock } from '../lib/store-filter-state'
 import { acordesByProduct } from '../data/acordes-index'
 
@@ -932,6 +933,7 @@ export default function Tienda() {
                   <button type="button" onClick={clearFilters}>Limpiar todo</button>
                 </div>}
                 <DiscoverySelection key={session?.user?.id || 'guest'} filters={discovery} onToggle={toggleDiscovery} onApply={applyDiscovery} session={session} />
+                <SaveSearch key={session?.user?.id || 'guest'} session={session} query={searchParams.toString()} />
               </div>
 
               {/* Grid de productos */}

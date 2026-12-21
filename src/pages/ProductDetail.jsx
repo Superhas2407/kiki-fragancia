@@ -1150,7 +1150,7 @@ export default function ProductDetail() {
   const { id } = useParams()
   const navigate = useNavigate()
   const { addItem } = useCartContext()
-  const { toggle: toggleWishlist, isWishlisted } = useWishlist()
+  const { toggle: toggleWishlist, isWishlisted, busy:wishlistBusy, status:wishlistStatus } = useWishlist()
   const promotions = usePromotions()
   const tasa = useTasaCambio()
   const oferta = useOfertaDelDia() // { id, setAt, precio } del producto activo en /kiki-desk, o null
@@ -1395,7 +1395,7 @@ export default function ProductDetail() {
                   <div className={'pd-photo-ticket' + (product.agotado ? ' pd-photo-ticket--sold' : storePromotion?.count >= 2 ? ' pd-photo-ticket--combo' : '')}>
                     {product.agotado ? 'Agotado' : storePromotion?.count >= 2 ? 'Combo · divisas' : product._ofertaDelDiaActiva ? 'Oferta del día · divisas' : product.descuento ? 'Descuento · divisas' : product.precioUSD > 0 ? 'Promo divisa' : 'Consultar precio'}
                   </div>
-                  <button type="button" className="pd-favorite" aria-pressed={isWishlisted(product.id)} aria-label={isWishlisted(product.id) ? 'Quitar de favoritos' : 'Guardar en favoritos'} onClick={() => toggleWishlist(product.id)}>
+                  <button type="button" className="pd-favorite" disabled={wishlistBusy || wishlistStatus!=='ready'} aria-pressed={isWishlisted(product.id)} aria-label={isWishlisted(product.id) ? 'Quitar de favoritos' : 'Guardar en favoritos'} onClick={() => toggleWishlist(product.id)}>
                     <svg width="22" height="22" viewBox="0 0 24 24" fill={isWishlisted(product.id) ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 000-7.78z"/></svg>
                   </button>
                 </div>

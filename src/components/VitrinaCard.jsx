@@ -62,7 +62,7 @@ export default function VitrinaCard({ product, badge = null, ribbon = null, ribb
   const effectiveDiscount = discount ?? product?.descuento ?? null
   const allProducts = useIndexProducts()
   const { addItem } = useCartContext()
-  const { toggle: wishlistToggle, isWishlisted } = useWishlist()
+  const { toggle: wishlistToggle, isWishlisted, busy:wishlistBusy, status:wishlistStatus } = useWishlist()
   const navigate = useNavigate()
   const cardRef = useRef(null)
   const [hover, setHover] = useState(false)
@@ -184,6 +184,8 @@ export default function VitrinaCard({ product, badge = null, ribbon = null, ribb
           type="button"
           className={`vitrina-heart-btn${wishlisted ? ' active' : ''}`}
           onClick={handleWishlist}
+          disabled={wishlistBusy || wishlistStatus!=='ready'}
+          aria-pressed={wishlisted}
           aria-label={wishlisted ? 'Quitar de lista de deseos' : 'Agregar a lista de deseos'}
         >
           {wishlisted ? (
