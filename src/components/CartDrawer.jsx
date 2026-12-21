@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react'
 import { useCartContext } from '../context/CartContext'
 import { Link } from 'react-router-dom'
-import { useCurrency } from '../context/CurrencyContext'
+import { useTasaCambio } from '../hooks/useTasaCambio'
+import { formatBs } from '../lib/retail-prices'
 import { toSlug } from '../lib/slugs'
 import { resolveProductImage, useIndexProducts } from '../context/SanityProductsContext'
 import { calculateCartPromotions } from '../lib/cart-promotions'
@@ -32,34 +33,32 @@ const WAIcon = () => (
   </svg>
 )
 
-function buildMessage(items, currency = 'usd', promotions = []) {
-  const pricing = calculateCartPromotions(items, currency, promotions)
+function buildMessage(items, tasa, promotions = []) {
+  const pricing = calculateCartPromotions(items, 'usd', promotions)
   const lines = items.map(item => {
     const ml = item.ml ? ` ${item.ml} ml` : ''
     const link = `https://kikifragancia.com/tienda/${toSlug(item.house, item.name, item.ml)}`
-    const individual = currency === 'usd' && item.precioUSD > 0 ? ` (precio individual REF $${item.precioUSD})` : ''
+    const individual = item.precioUSD > 0 ? ` (precio individual REF ${item.precioUSD} / ${formatBs(item.precioUSD, tasa)})` : ''
     const availability = item.agotado ? ' (verificar disponibilidad)' : ''
     return `• *${item.house} ${item.name}*${ml} ×${item.quantity}${individual}${availability}\n  ${link}`
   })
-  const offers = currency === 'usd' && pricing.applied.length
+  const offers = pricing.applied.length
     ? `\n*Promociones aplicadas (divisas):*\n${pricing.applied.map(p => `• ${p.label}: ${p.count} por ${p.price}${p.conditions ? ` · ${p.conditions}` : ''}`).join('\n')}\n*Ahorro total: $${pricing.savings}*\n`
     : ''
-  const total = currency === 'usd'
-    ? `\n*Total estimado en divisas: REF $${pricing.total}*\n`
-    : '\n*Pago en bolívares: confirmar precio y total en Bs con la tienda. No aplica promoción en divisas.*\n'
+  const total = `\n*Total estimado en divisas: REF ${pricing.total}*\n*Total estimado en bolívares: ${formatBs(pricing.subtotal, tasa)}*\nLas promociones en divisas no aplican al total en Bs.\n`
   return `Hola! Quiero hacer el siguiente pedido:\n\n${lines.join('\n\n')}\n${offers}${total}\n¿Me confirman disponibilidad?`
 }
 
 export default function CartDrawer() {
   const { items, removeItem, updateQuantity, totalItems, drawerOpen, setDrawerOpen } = useCartContext()
-  const { currency } = useCurrency()
+  const tasa = useTasaCambio()
   const promotions = usePromotions()
   const catalog = useIndexProducts()
   const liveItems = items.map(item => {
     const product = catalog.find(p => Number(p.id) === Number(item.id))
     return product ? { ...item, ...product, quantity: item.quantity } : { ...item, agotado: true }
   })
-  const pricing = calculateCartPromotions(liveItems, currency, promotions)
+  const pricing = calculateCartPromotions(liveItems, 'usd', promotions)
   const unavailable = liveItems.some(item => item.agotado)
   const closeRef = useRef(null)
   const dialogRef = useRef(null)
@@ -88,7 +87,7 @@ export default function CartDrawer() {
 
   function handleWhatsApp() {
     if (window.fbq) window.fbq('track', 'Contact')
-    const message = buildMessage(liveItems, currency, promotions)
+    const message = buildMessage(liveItems, tasa, promotions)
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}&ref=carrito`
     window.open(url, '_blank', 'noopener,noreferrer')
   }
@@ -131,7 +130,7 @@ export default function CartDrawer() {
                       <span aria-live="polite">{item.quantity}</span>
                       <button disabled={item.agotado} onClick={() => updateQuantity(item.id, item.quantity + 1)} aria-label={'Sumar ' + item.name}>+</button>
                     </div>
-                    <div className="kf-cart-lineprice">{currency === 'bs' ? <small>Bs. a confirmar</small> : <><strong>REF {unit * item.quantity}</strong>{item.quantity > 1 && <small>REF {unit} c/u</small>}</>}</div>
+                    <div className="kf-cart-lineprice"><strong>REF {unit * item.quantity}</strong><small>{formatBs(unit * item.quantity, tasa)}</small></div>
                   </div>
                 </div>
               </li>
@@ -141,16 +140,17 @@ export default function CartDrawer() {
         </>}
       </div>
       {!!items.length && <footer className="kf-cart-footer">
-        {currency === 'usd' && pricing.applied.length > 0 && <div className="kf-cart-saving">
+        {pricing.applied.length > 0 && <div className="kf-cart-saving">
           <div><strong>Promociones aplicadas</strong><span>Ahorras ${pricing.savings}</span></div>
           <ul>{pricing.applied.map((p,i) => <li key={p.id + '-' + i}>{p.label} · {p.count} por ${p.price}</li>)}</ul>
         </div>}
-        {currency === 'usd' ? <>
-          {pricing.savings > 0 && <div className="kf-cart-subtotal"><span>Subtotal individual</span><span>REF {pricing.subtotal}</span></div>}
-          <div className="kf-cart-total"><span>Total estimado</span><strong>REF {pricing.total}</strong></div>
-        </> : <div className="kf-cart-total"><span>Total en bolívares</span><strong>A confirmar</strong></div>}
+        {pricing.savings > 0 && <div className="kf-cart-subtotal"><span>Subtotal individual</span><span>REF {pricing.subtotal}</span></div>}
+        <div className="kf-cart-totals">
+          <div className="kf-cart-total"><span>Total en divisas</span><strong>REF {pricing.total}</strong></div>
+          <div className="kf-cart-total kf-cart-total-bs"><span>Total en bolívares</span><strong>{formatBs(pricing.subtotal, tasa)}</strong></div>
+        </div>
         <button className="kf-cart-primary" onClick={handleWhatsApp}><WAIcon /> Consultar pedido por WhatsApp</button>
-        <p className="kf-cart-footnote">{currency === 'bs' ? 'Las promociones en divisas no aplican para pagos en Bs.' : 'Promociones exclusivas en divisas.'} Confirmamos precio y disponibilidad por WhatsApp.</p>
+        <p className="kf-cart-footnote">Precios estimados. Las promociones en divisas no aplican al total en Bs. Confirmamos disponibilidad por WhatsApp.</p>
       </footer>}
     </aside>
   </>

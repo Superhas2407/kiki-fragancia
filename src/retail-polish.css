@@ -1,7 +1,8 @@
 
 /* Retail preview: detail, status tickets and shopping bag. */
 :root {
-  --kf-retail-font: 'KikiGotham','Avenir Next','Segoe UI',sans-serif;
+  --kf-retail-font: 'Avenir Next','Segoe UI',system-ui,sans-serif;
+  --kf-display-font: 'Avenir Next','Segoe UI',system-ui,sans-serif;
   --kf-paper: #201d19;
   --kf-surface: #27231f;
   --kf-ink: #f6f2e9;
@@ -161,3 +162,80 @@
 .kf-cart button:focus-visible,.kf-cart a:focus-visible,.pd-page--retail button:focus-visible { outline: 2px solid var(--kf-wine); outline-offset: 2px; }
 @media(max-width:360px) { .kf-cart-header,.kf-cart-body,.kf-cart-footer { padding-inline: 12px; } .kf-cart-photo { width: 66px; flex-basis: 66px; } .kf-cart-quantity button { width: 30px; } }
 @media(prefers-reduced-motion:reduce) { .kf-cart,.kf-cart-overlay { animation: none; } .pd-page--retail * { transition-duration: 0s !important; } }
+
+/* Dual currency edition — important prices visible simultaneously. */
+.kf-secondary-price { display: block; color: var(--kf-muted); font: 500 12px/1.35 var(--kf-retail-font); letter-spacing: 0; -webkit-text-stroke: 0; white-space: normal; }
+.kf-price-original { color: var(--kf-muted); font: 400 11px/1.3 var(--kf-retail-font); }
+.kf-dual-card-price .vitrina-price-disc-block { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+.vitrina-card--modern-preview .kf-dual-card-price .vitrina-price-usd { font: 750 clamp(19px,2.6vw,24px)/1.15 var(--kf-display-font) !important; letter-spacing: -.035em !important; -webkit-text-stroke: 0 !important; }
+.vitrina-card--modern-preview .kf-secondary-price { color: var(--kf-muted) !important; font: 600 12px/1.25 var(--kf-retail-font) !important; }
+.kf-home-dual-price { display: flex; flex-direction: column; gap: 3px; }
+.kf-home-dual-price .kf-secondary-price { color: var(--ink-mute); }
+.kiki-search-product-price { flex-wrap: wrap; }
+.kiki-search-product-price .kf-secondary-price { flex-basis: 100%; color: var(--ink-mute); }
+.odd-dual-bs { display: block; flex-basis: 100%; font: 600 11px/1.2 var(--kf-retail-font); color: inherit; }
+.odd-bar-price .odd-dual-bs { font-size: 9px; }
+.kf-cart-totals { display: flex; flex-direction: column; gap: 9px; }
+.kf-cart-total-bs { border-top: 1px solid var(--kf-border); padding-top: 8px; }
+.kf-cart-total-bs strong { font-size: 19px; }
+.kf-cart-saving > div span { color: #f2d5b0; }
+.kf-cart .kf-cart-total strong { font-weight: 750; }
+/* Editorial detail: type with actual weights, strong accents and visual hierarchy. */
+.pd-page--retail .pd-brand-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 5px; }
+.pd-page--retail .pd-brand-line .pd-house { margin: 0; font: 650 12px/1.2 var(--kf-display-font); letter-spacing: .15em; }
+.pd-family-label { display: inline-flex; align-items: center; border: 1px solid var(--kf-border); border-radius: 100px; padding: 5px 10px; color: var(--kf-muted); font: 500 11px/1.2 var(--kf-retail-font); }
+.pd-page--retail .pd-title { font: 750 clamp(36px,4.8vw,60px)/1.02 var(--kf-display-font); letter-spacing: -.055em; }
+.pd-page--retail .pd-meta { font: 450 13px/1.5 var(--kf-retail-font); }
+.pd-page--retail .pd-stock { padding: 6px 10px; background: var(--kf-surface); border-radius: 5px; border: 1px solid var(--kf-border); }
+.pd-page--retail .pd-divider { display: none; }
+.pd-page--retail .pd-price-dual { margin: 16px 0 17px; background: var(--kf-surface); border: 1px solid var(--kf-border); border-left: 4px solid #b79b62; border-radius: 9px; padding: 15px 16px; }
+.pd-price-pair { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); align-items: center; gap: 14px; }
+.pd-price-pair > div:last-child { border-left: 1px solid var(--kf-border); padding-left: 14px; }
+.pd-page--retail .pd-price-amount { display: block; font: 750 clamp(27px,3.4vw,42px)/1.1 var(--kf-display-font); letter-spacing: -.045em; white-space: nowrap; }
+.pd-price-bs { display: block; color: var(--kf-ink); font: 650 clamp(17px,2vw,24px)/1.15 var(--kf-display-font); letter-spacing: -.03em; overflow-wrap: anywhere; }
+.pd-price-label { font: 500 11px/1.3 var(--kf-retail-font); color: var(--kf-muted); margin-bottom: 7px; }
+.pd-page--retail .pd-price-before { margin: 4px 0 0; display: inline-block; }
+.pd-page--retail .pd-img-wrap { border-color: var(--kf-border); background: #e7dfd0 !important; border-radius: 12px; }
+:root:not([data-theme='warm']) .pd-page--retail .pd-img-wrap { background: #302923 !important; }
+.pd-page--retail .pd-img-photo { background: transparent; padding: 8px; }
+.pd-page--retail .pd-desc-wrap { padding: 16px 0; border-top: 1px solid var(--kf-border); }
+.pd-page--retail .pd-notes-preview { border: 1px solid var(--kf-border); border-radius: 9px; padding: 14px; background: var(--kf-surface); }
+.pd-page--retail .pd-notes-label span { color: var(--kf-ink); font: 650 13px/1.2 var(--kf-retail-font); letter-spacing: 0; text-transform: none; }
+.pd-page--retail .pd-section-title { font-weight: 750; }
+.pd-page--retail .pd-add-main,.pd-page--retail .pd-sticky-btn { font-weight: 700 !important; background: var(--kf-action) !important; }
+.pd-page--retail .pd-sticky-bs { font: 600 11px/1.2 var(--kf-retail-font); color: var(--kf-muted); }
+.pd-page--retail .pd-sticky-price strong { font-weight: 750; }
+@media(min-width:1024px) { .pd-page--retail .pd-info { padding-top: 20px; } .pd-page--retail .pd-layout { gap: clamp(28px,4vw,60px); } }
+@media(max-width:767px) {
+  .pd-page--retail .pd-img-wrap { max-height: 40vh; aspect-ratio: 1.25/1; }
+  .pd-page--retail .pd-title { font-size: clamp(33px,9vw,41px); }
+  .pd-page--retail .pd-price-dual { margin: 13px 0 14px; padding: 13px 11px; }
+  .pd-price-pair { gap: 8px; }
+  .pd-price-pair > div:last-child { padding-left: 10px; }
+  .pd-price-label { font-size: 10px; }
+  .pd-page--retail .pd-price-amount { font-size: clamp(25px,7.5vw,31px); }
+  .pd-price-bs { font-size: clamp(16px,5vw,22px); }
+  .pd-page--retail .pd-sticky-price { gap: 2px; }
+  .pd-page--retail .pd-sticky-bar { padding-block: 7px; }
+  .app-main:has(.pd-page--retail .pd-sticky-bar) { padding-bottom: calc(153px + env(safe-area-inset-bottom,0px)); }
+  .vitrina-card--modern-preview .kf-secondary-price { font-size: 11px !important; }
+}
+/* Retail badges: recognizable offer type, actual condition and different forms. */
+.vitrina-card--modern-preview .vitrina-status-chip--combo,
+.vitrina-card--modern-preview .vitrina-status-chip--special,
+.vitrina-card--modern-preview .vitrina-status-chip--discount {
+  top: 9px; left: 0; max-width: calc(100% - 44px); border: 0; border-radius: 0 9px 9px 0; padding: 8px 9px 8px 10px; box-shadow: 0 2px 8px #0003;
+}
+.vitrina-card--modern-preview .vitrina-status-chip--combo { background: #783443; color: #fffaf4; border-left: 3px solid #e1bd88; }
+.vitrina-card--modern-preview .vitrina-status-chip--special { background: #22201d; color: #fff8e9; border-left: 4px solid #c7a665; }
+.vitrina-card--modern-preview .vitrina-status-chip--discount { background: #edd6a7; color: #422a0c; border-left: 4px solid #9b762f; }
+.vitrina-card--modern-preview .vitrina-ticket-copy small { font: 700 9px/1.15 var(--kf-display-font); letter-spacing: .045em; opacity: .98; }
+.vitrina-card--modern-preview .vitrina-ticket-copy strong { font: 800 15px/1.15 var(--kf-display-font); letter-spacing: -.025em; }
+.vitrina-card--modern-preview .vitrina-status-chip--combo svg { width: 16px; height: 16px; flex: 0 0 16px; }
+.vitrina-card--modern-preview .vitrina-status-chip--sold { background: #252321; color: #fff; border-radius: 0 20px 20px 0; left: 0; border: none; border-left: 3px solid #979086; padding: 6px 10px; font-weight: 650; }
+@media(max-width:420px) {
+  .vitrina-card--modern-preview .vitrina-status-chip--combo,.vitrina-card--modern-preview .vitrina-status-chip--special,.vitrina-card--modern-preview .vitrina-status-chip--discount { padding: 6px; }
+  .vitrina-card--modern-preview .vitrina-ticket-copy small { font-size: 8px; }
+  .vitrina-card--modern-preview .vitrina-ticket-copy strong { font-size: 13px; }
+  .vitrina-card--modern-preview .vitrina-status-chip--combo svg { display: none; }
+}

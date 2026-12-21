@@ -2,7 +2,9 @@ import { Link } from 'react-router-dom'
 import { useWishlist } from '../context/WishlistContext'
 import { useCartContext } from '../context/CartContext'
 import { useTheme } from '../context/ThemeContext'
-import { useCurrency } from '../context/CurrencyContext'
+import { getRetailPrice } from '../lib/retail-prices'
+import { usePromotions } from '../context/PromotionsContext'
+import { promotionForProduct } from '../data/store-promotions'
 import { useTasaCambio } from '../hooks/useTasaCambio'
 import { useIndexProducts, resolveProductImage } from '../context/SanityProductsContext'
 import { useAuth } from '../context/AuthContext'
@@ -25,7 +27,7 @@ export default function WishlistDrawer() {
   const { ids, toggle, drawerOpen, setDrawerOpen, setAuthModalOpen } = useWishlist()
   const { addItem } = useCartContext()
   const { theme } = useTheme()
-  const { currency } = useCurrency()
+  const promotions = usePromotions()
   const tasa = useTasaCambio()
   const { session } = useAuth()
 
@@ -42,14 +44,8 @@ export default function WishlistDrawer() {
 
   function formatPrice(product) {
     if (!product.precioUSD) return null
-    if (currency === 'bs' && tasa) {
-      try {
-        return 'Bs. ' + Math.round(product.precioUSD * tasa).toLocaleString('es-VE')
-      } catch {
-        return 'Bs. ' + Math.round(product.precioUSD * tasa).toLocaleString()
-      }
-    }
-    return `REF ${product.precioUSD}`
+    const retail = getRetailPrice(product, promotionForProduct(product, promotions), tasa)
+    return <><span>REF {retail.usd}</span><span className="kf-secondary-price">{retail.bs}</span></>
   }
 
   return (

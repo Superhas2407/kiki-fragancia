@@ -4,7 +4,7 @@ import { useCartContext } from '../context/CartContext'
 import { useWishlist } from '../context/WishlistContext'
 import { useIndexProducts, resolveProductImage, productImageSrcSet } from '../context/SanityProductsContext'
 import { useTasaCambio } from '../hooks/useTasaCambio'
-import { useCurrency } from '../context/CurrencyContext'
+import { formatBs } from '../lib/retail-prices'
 import { toSlug } from '../lib/slugs'
 
 // ============================================================
@@ -89,7 +89,6 @@ export default function VitrinaCard({ product, badge = null, ribbon = null, ribb
   }
 
   const tasa = useTasaCambio()
-  const { currency } = useCurrency()
   const imgSrc = resolveProductImage(product, 640)
   const genderDot = GENDER_DOT[product.genero] || GENDER_DOT.Unisex
 
@@ -145,10 +144,10 @@ export default function VitrinaCard({ product, badge = null, ribbon = null, ribb
               aria-label={'Armar combo ' + promotion.name + ': ' + promotion.label + ' en divisas'}
               onClick={e => { e.preventDefault(); e.stopPropagation(); navigate('/promociones/' + promotion.id) }}>
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 3h9l9 9-9 9-9-9z"/><circle cx="7.5" cy="7.5" r="1"/></svg>
-              <span className="vitrina-ticket-copy"><small>COMBO</small><strong>{promotion.label}</strong></span><span className="vitrina-ticket-arrow" aria-hidden="true">›</span>
+              <span className="vitrina-ticket-copy"><small>COMBO · DIVISAS</small><strong>{promotion.label}</strong></span><span className="vitrina-ticket-arrow" aria-hidden="true">›</span>
             </button>
-          : promotion ? <span className="vitrina-status-chip vitrina-status-chip--combo"><span className="vitrina-ticket-copy"><small>OFERTA</small><strong>Precio especial</strong></span></span>
-          : currency === 'usd' && effectiveDiscount ? <span className="vitrina-status-chip vitrina-status-chip--discount"><span className="vitrina-ticket-copy"><small>AHORRA</small><strong>−{effectiveDiscount}%</strong></span></span>
+          : promotion ? <span className="vitrina-status-chip vitrina-status-chip--special"><span className="vitrina-ticket-copy"><small>PROMO DIVISAS</small><strong>{promotion.label}</strong></span></span>
+          : effectiveDiscount ? <span className="vitrina-status-chip vitrina-status-chip--discount"><span className="vitrina-ticket-copy"><small>DESCUENTO · DIVISAS</small><strong>−{effectiveDiscount}%</strong></span></span>
           : ribbon || badge ? <span className="vitrina-status-chip vitrina-status-chip--other">{ribbon || badge}</span>
           : null
         ) : <>
@@ -249,52 +248,19 @@ export default function VitrinaCard({ product, badge = null, ribbon = null, ribb
           </div>
         )}
         {(() => {
-          const allPrices = variants.length > 1
-            ? variants.map(v => v.precioUSD).filter(p => p > 0)
-            : product.precioUSD > 0 ? [product.precioUSD] : []
-          if (!allPrices.length) return null
-          const minPrice = Math.min(...allPrices)
-          const hasRange = variants.length > 1 && allPrices.length > 1
+          const group = [product, ...variants].filter(p => p.precioUSD > 0)
+          if (!group.length) return null
+          const hasRange = group.length > 1
+          const minPrice = Math.min(...group.map(p => p.precioUSD))
           const priceUsd = promotion?.count === 1 && !hasRange ? Math.min(minPrice, promotion.price) : minPrice
-          // discPrice eliminado — se muestra precio original con badge de %
-
-          // Modo Bs — precio base sin descuento, sin badges
-          const showBs = currency === 'bs' && tasa
-          const bsFmt = showBs
-            ? 'Bs. ' + (() => { try { return Math.round(minPrice * tasa).toLocaleString('es-VE') } catch { return Math.round(minPrice * tasa).toLocaleString() } })()
-            : null
-
-          if (showBs) {
-            return (
-              <div className="vitrina-price">
-                <div className="vitrina-price-disc-block">
-                  <span className="vitrina-price-usd vitrina-price-usd--big">
-                    {hasRange ? 'Desde ' : ''}{bsFmt}
-                  </span>
-                </div>
-              </div>
-            )
-          }
-
           return (
-            <div className="vitrina-price">
+            <div className="vitrina-price kf-dual-card-price">
               <div className="vitrina-price-disc-block">
-                {!modernPreview ? (effectiveDiscount ? (
-                  <span className="vitrina-price-badge">{effectiveDiscount}% DESCUENTO</span>
-                ) : promotion ? <span className="vitrina-price-badge vitrina-price-badge--promo">{promotion.count === 1 ? 'PRECIO ESPECIAL · DIVISAS' : `COMBO ${promotion.label} · DIVISAS`}</span> : null) : (
-                  <>
-                    {promotion?.count >= 2 && <span className="vitrina-price-context">Precio individual</span>}
-                    {promotion && effectiveDiscount ? <span className="vitrina-price-context">−{effectiveDiscount}% descuento</span> : null}
-                  </>
-                )}
-                <span className="vitrina-price-usd vitrina-price-usd--big">
-                  {hasRange ? 'Desde ' : ''}REF: {priceUsd}
-                </span>
-                {!hasRange && ((promotion?.count === 1 && minPrice > priceUsd) || product.precioOriginalUSD > minPrice) && (
-                  <span style={{ fontSize: 12, opacity: 0.5, textDecoration: 'line-through', marginLeft: 6 }}>
-                    REF: {promotion?.count === 1 && minPrice > priceUsd ? minPrice : product.precioOriginalUSD}
-                  </span>
-                )}
+                {promotion?.count >= 2 && <span className="vitrina-price-context">Precio individual</span>}
+                {!modernPreview && effectiveDiscount && <span className="vitrina-price-badge">−{effectiveDiscount}% · DIVISAS</span>}
+                <span className="vitrina-price-usd vitrina-price-usd--big">{hasRange ? 'Desde ' : ''}REF: {priceUsd}</span>
+                {priceUsd < minPrice && <del className="kf-price-original">REF: {minPrice}</del>}
+                <span className="kf-secondary-price">{hasRange ? 'Desde ' : ''}{formatBs(minPrice, tasa)}</span>
               </div>
             </div>
           )

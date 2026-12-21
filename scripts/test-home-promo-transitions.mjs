@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict'
+import { getRetailPrice, formatBs } from '../src/lib/retail-prices.js'
+import { calculateCartPromotions } from '../src/lib/cart-promotions.js'
 import { readFileSync } from 'node:fs'
 import { getComboSelection, adjustComboSelection } from '../src/lib/combo-selection.js'
 import { sanitizePromotions, buildPromotionCards } from '../src/data/store-promotions.js'
@@ -69,7 +71,8 @@ const card=readFileSync('src/components/VitrinaCard.jsx','utf8')
 assert.match(comboPage,/combo-mobile-summary/)
 assert.match(comboPage,/ComboBuilder key=\{promoId\}/)
 assert.match(comboPage,/adjustComboSelection\(prev, eligible/)
-assert.match(comboPage,/setCurrency\('usd'\)/)
+assert.doesNotMatch(comboPage,/setCurrency|Cambia a REF/)
+assert.match(comboPage,/Exclusivo en divisas/)
 assert.match(comboPage,/verified\.total !== promo\.count/)
 assert.match(card,/vitrina-status-chip--combo/)
 assert.match(card,/vitrina-status-chip--sold/)
@@ -95,3 +98,23 @@ assert.match(ann,/MobileTicker showPromos/)
 assert.match(styles,/@keyframes kiki-mobile-ticker/)
 assert.match(styles,/animation: kiki-mobile-ticker 42s linear infinite/)
 assert.match(styles,/:root:not\(\[data-theme='warm'\]\) \.combo-builder/)
+
+assert.doesNotMatch(header,/onClick=\{\(\) => setCurrency|mobile-header-currency|header-currency-mobile/)
+assert.match(card,/COMBO · DIVISAS/)
+assert.match(card,/PROMO DIVISAS/)
+assert.match(card,/formatBs\(minPrice, tasa\)/)
+const detail=readFileSync('src/pages/ProductDetail.jsx','utf8')
+const cart=readFileSync('src/components/CartDrawer.jsx','utf8')
+assert.match(detail,/Pago en bolívares/)
+assert.match(cart,/formatBs\(pricing.subtotal, tasa\)/)
+assert.match(cart,/Total en divisas/)
+
+// The single-promo amount is never used as the Bs base.
+const normal={id:1,precioUSD:40,quantity:2}
+const special={id:'special', active:true, count:1, price:30, productIds:[1], name:'Especial'}
+assert.deepEqual(getRetailPrice(normal,special,1000),{base:40,usd:30,bs:formatBs(40,1000),special:true})
+assert.equal(getRetailPrice(normal,{...special,count:2},1000).usd,40)
+assert.equal(formatBs(40,null),'Bs. a confirmar')
+assert.equal(calculateCartPromotions([normal],'usd',[special]).total,60)
+assert.equal(calculateCartPromotions([normal],'bs',[special]).total,80)
+console.log('Dual prices: individual campaign amount in divisas and undiscounted bolivar base verified.')

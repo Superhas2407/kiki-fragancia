@@ -1,21 +1,20 @@
 import { Link } from 'react-router-dom'
 import { useIndexProducts, resolveProductImage, productImageSrcSet } from '../context/SanityProductsContext'
 import { toSlug } from '../lib/slugs'
-import { useCurrency } from '../context/CurrencyContext'
+import { getRetailPrice } from '../lib/retail-prices'
+import { usePromotions } from '../context/PromotionsContext'
+import { promotionForProduct } from '../data/store-promotions'
 import { useTasaCambio } from '../hooks/useTasaCambio'
 
 const BESTSELLER_IDS_MOBILE = [88, 20, 311, 256, 172, 202, 260, 104, 247, 266]
 const BESTSELLER_IDS_DESKTOP = [88, 20, 311, 256, 172]
 
 function PriceTag({ product }) {
-  const { currency } = useCurrency()
   const tasa = useTasaCambio()
+  const promotions = usePromotions()
   if (!product.precioUSD) return null
-  if (currency === 'bs' && tasa) {
-    const bs = Math.round(product.precioUSD * tasa)
-    return <span className="bs-price">Bs. {bs.toLocaleString('es-VE')}</span>
-  }
-  return <span className="bs-price">${product.precioUSD}</span>
+  const retail = getRetailPrice(product, promotionForProduct(product, promotions), tasa)
+  return <div className="kf-home-dual-price"><span className="bs-price">REF {retail.usd}</span><span className="kf-secondary-price">{retail.bs}</span></div>
 }
 
 function BsCard({ product }) {

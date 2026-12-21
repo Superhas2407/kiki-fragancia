@@ -3,7 +3,10 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useCartContext } from '../context/CartContext'
 import { useWishlist } from '../context/WishlistContext'
 import { useTheme } from '../context/ThemeContext'
-import { useCurrency } from '../context/CurrencyContext'
+import { useTasaCambio } from '../hooks/useTasaCambio'
+import { getRetailPrice } from '../lib/retail-prices'
+import { usePromotions } from '../context/PromotionsContext'
+import { promotionForProduct } from '../data/store-promotions'
 import { useIndexProducts, resolveProductImage } from '../context/SanityProductsContext'
 import { useAuth } from '../context/AuthContext'
 const getSupabase = () => import('../lib/supabaseClient').then(m => m.supabase)
@@ -118,7 +121,8 @@ function WishlistButton() {
 export default function Header() {
   const allProducts = useIndexProducts()
   const { theme, toggleTheme: toggle } = useTheme()
-  const { currency, setCurrency } = useCurrency()
+  const tasa = useTasaCambio()
+  const promotions = usePromotions()
   const { authModalOpen, setAuthModalOpen } = useWishlist()
   const { session } = useAuth()
   const location = useLocation()
@@ -249,17 +253,6 @@ export default function Header() {
           {/* LEFT — mobile: hamburger | desktop: currency + theme */}
           <div className="header-util-left">
             <span className="header-mobile-hide">
-              <div className="currency-pill">
-                {[{ val: 'usd', label: 'REF' }, { val: 'bs', label: 'Bs' }].map(({ val, label }) => {
-                  const active = currency === val
-                  return (
-                    <button key={val} onClick={() => setCurrency(val)}
-                      title={val === 'usd' ? 'Ver precios en divisa' : 'Ver precios en bolívares'}
-                      className={`currency-btn${active ? ' active' : ''}`}
-                    >{label}</button>
-                  )
-                })}
-              </div>
               <button onClick={toggle} className="theme-toggle-btn"
                 aria-label={theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}>
                 {theme === 'dark' ? '☀' : '☾'}
@@ -273,8 +266,6 @@ export default function Header() {
           </Link>
 
           <div className="mobile-header-actions">
-            <button type="button" className="mobile-header-currency" onClick={() => setCurrency(currency === 'usd' ? 'bs' : 'usd')}
-              aria-label={currency === 'usd' ? 'Precios en REF. Cambiar a bolívares' : 'Precios en Bs. Cambiar a divisas'}>{currency === 'usd' ? 'REF' : 'Bs'}</button>
             <button type="button" className="mobile-header-icon mobile-theme-toggle" onClick={toggle}
               aria-label={theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
               title={theme === 'dark' ? 'Modo claro' : 'Modo oscuro'}>
@@ -308,13 +299,6 @@ export default function Header() {
 
           {/* RIGHT — currency pill (mobile) + search + wishlist (desktop) + cart */}
           <div className="header-util-right">
-            <div className="header-currency-mobile header-desktop-hide">
-              {[{ val: 'usd', label: 'REF' }, { val: 'bs', label: 'Bs' }].map(({ val, label }, i) => (
-                <button key={val} onClick={() => setCurrency(val)}
-                  className={`hcm-btn${currency === val ? ' active' : ''}`}
-                >{label}</button>
-              ))}
-            </div>
             <button onClick={() => setSearchOpen(true)} aria-label="Buscar" className="header-icon-btn header-search-trigger"
               style={{ background: 'none', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 8, minWidth: 44, minHeight: 44, transition: 'color .2s' }}
               onMouseEnter={e => e.currentTarget.style.color = 'var(--gold)'}
@@ -416,14 +400,6 @@ export default function Header() {
             <button className="mobile-account-primary" onClick={async () => { await (await getSupabase()).auth.signOut(); setMenuOpen(false) }}>Cerrar sesión</button>
           </> : <button className="mobile-account-primary" onClick={() => { setMenuOpen(false); setAuthOpen(true) }}>Iniciar sesión</button>}
           <div className="mobile-account-setting">
-            <span>Moneda</span>
-            <div className="mobile-account-switch">
-              {[{ val: 'usd', label: 'REF' }, { val: 'bs', label: 'Bs' }].map(({ val, label }) => (
-                <button key={val} onClick={() => setCurrency(val)} aria-pressed={currency === val}>{label}</button>
-              ))}
-            </div>
-          </div>
-          <div className="mobile-account-setting">
             <span>Apariencia</span>
             <button className="mobile-account-theme" onClick={toggle}>{theme === 'dark' ? '☀ Modo claro' : '☾ Modo oscuro'}</button>
           </div>
@@ -486,7 +462,7 @@ export default function Header() {
                     <p className="kiki-search-label">Destacados</p>
                     <div className="kiki-search-grid">
                       {topProducts.map(p => {
-                        const sale = p.descuento ? Math.round(p.precioUSD * (1 - p.descuento / 100)) : null
+                        const retail = getRetailPrice(p, promotionForProduct(p, promotions), tasa)
                         const imgSrc = resolveProductImage(p)
                         return (
                           <div key={p.id} className="kiki-search-product" onClick={() => handleSuggestionClick(p)}>
@@ -496,14 +472,8 @@ export default function Header() {
                             <p className="kiki-search-product-house">{p.house}</p>
                             <p className="kiki-search-product-name">{p.name}</p>
                             <div className="kiki-search-product-price">
-                              {sale ? (
-                                <>
-                                  <del className="kiki-search-price-orig">${p.precioUSD}</del>
-                                  <span className="kiki-search-price-sale">${sale}</span>
-                                </>
-                              ) : (
-                                <span className="kiki-search-price-normal">${p.precioUSD}</span>
-                              )}
+                              <span className="kiki-search-price-normal">REF {retail.usd}</span>
+                              <span className="kf-secondary-price">{retail.bs}</span>
                             </div>
                           </div>
                         )

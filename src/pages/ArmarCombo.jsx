@@ -3,7 +3,6 @@ import { Link, useParams } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import { useIndexProducts, resolveProductImage, productImageSrcSet } from '../context/SanityProductsContext'
 import { useCartContext } from '../context/CartContext'
-import { useCurrency } from '../context/CurrencyContext'
 import { promotionForProduct } from '../data/store-promotions'
 import { usePromotions, usePromotionsStatus } from '../context/PromotionsContext'
 import { getComboSelection, adjustComboSelection } from '../lib/combo-selection'
@@ -32,7 +31,6 @@ function SelectionList({ chosen, remaining, adjust }) {
 function ComboBuilder({ promoId }) {
   const products = useIndexProducts()
   const { addItem, setDrawerOpen, drawerOpen } = useCartContext()
-  const { currency, setCurrency } = useCurrency()
   const promotions = usePromotions()
   const status = usePromotionsStatus()
   const promo = promotions.find(p => p.id === promoId && p.active && p.count >= 2)
@@ -45,7 +43,7 @@ function ComboBuilder({ promoId }) {
   const needed = promo?.count || 0
   const remaining = Math.max(0, needed - total)
   const complete = needed > 0 && total === needed
-  const canAdd = complete && currency === 'usd'
+  const canAdd = complete
   const normalizedQuery = query.trim().toLocaleLowerCase('es')
   const visible = eligible.filter(p => !normalizedQuery || (p.name + ' ' + p.house + ' ' + p.ml).toLocaleLowerCase('es').includes(normalizedQuery))
 
@@ -57,7 +55,6 @@ function ComboBuilder({ promoId }) {
   </main>
 
   function adjust(id, delta) {
-    if (delta > 0 && currency !== 'usd') return
     setAdded(false)
     setSelection(prev => adjustComboSelection(prev, eligible, id, delta, promo.count))
   }
@@ -75,7 +72,7 @@ function ComboBuilder({ promoId }) {
 
   const selectionText = added ? 'Combo añadido al carrito' : complete ? '¡Tu combo está listo!' : total + ' de ' + needed + ' elegidos'
   const progress = Math.min(100, needed ? total / needed * 100 : 0)
-  const ctaText = canAdd ? 'Agregar combo al carrito' : currency !== 'usd' ? 'Cambia a REF para continuar' : complete ? 'Agregar combo al carrito' : remaining === 1 ? 'Elige 1 fragancia más' : 'Elige ' + remaining + ' fragancias más'
+  const ctaText = canAdd ? 'Agregar combo al carrito' : complete ? 'Agregar combo al carrito' : remaining === 1 ? 'Elige 1 fragancia más' : 'Elige ' + remaining + ' fragancias más'
 
   return <main className="combo-builder">
     <Helmet><title>{promo.name} | KiKi Fragancia</title></Helmet>
@@ -96,10 +93,6 @@ function ComboBuilder({ promoId }) {
         <summary>Condiciones de la promoción</summary>
         <p>{promo.conditions}</p>
       </details>}
-      {currency !== 'usd' && <div className="combo-currency-notice" role="status">
-        <span>Este combo es exclusivo para pagos en divisas.</span>
-        <button type="button" onClick={() => setCurrency('usd')}>Cambiar a REF</button>
-      </div>}
       <div className="combo-layout">
         <section className="combo-options" aria-label="Fragancias participantes">
           <div className="combo-options-heading">
@@ -119,7 +112,7 @@ function ComboBuilder({ promoId }) {
           {!eligible.length ? <p className="combo-no-results">No hay modelos participantes disponibles en el catálogo.</p> : !visible.length ? <p className="combo-no-results">No encontramos coincidencias. Prueba otra búsqueda.</p> : <div className="combo-products">
             {visible.map(p => {
               const quantity = quantities[p.id] || 0
-              const disabled = total >= needed || currency !== 'usd'
+              const disabled = total >= needed
               const img = resolveProductImage(p, 480)
               return <article key={p.id} className={'combo-product' + (quantity ? ' combo-product--selected' : '')}>
                 <div className="combo-product-photo">

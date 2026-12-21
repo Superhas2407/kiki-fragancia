@@ -4,7 +4,6 @@ import Footer from '../components/Footer'
 import { useIndexProducts } from '../context/SanityProductsContext'
 import VitrinaCard from '../components/VitrinaCard'
 import { useTheme } from '../context/ThemeContext'
-import { useCurrency } from '../context/CurrencyContext'
 import { useAuth } from '../context/AuthContext'
 import { COLECCIONES, coleccionById } from '../data/colecciones'
 import { notesLookup } from '../data/notes-lookup'
@@ -575,7 +574,6 @@ function FilterPanel({ sortBy, setSortBy, selectedMarcas, toggleMarca, selectedT
 export default function Tienda() {
   const products = useIndexProducts()
   const { theme } = useTheme()
-  const { currency } = useCurrency()
   const promotions = usePromotions()
   const { session } = useAuth()
   const isAdmin = !!session

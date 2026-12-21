@@ -3,7 +3,7 @@ import { Link, useParams, useNavigate } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import { useCartContext } from '../context/CartContext'
 import { useTheme } from '../context/ThemeContext'
-import { useCurrency } from '../context/CurrencyContext'
+import { formatBs } from '../lib/retail-prices'
 import { useTasaCambio } from '../hooks/useTasaCambio'
 import { useOfertaDelDia } from '../hooks/useOfertaDelDia'
 import { products } from '../data/products-enriched'
@@ -1086,7 +1086,6 @@ const WhatsAppIcon = ({ size = 15 }) => (
 
 function RelatedProducts({ product }) {
   const catalog = useIndexProducts()
-  const { currency } = useCurrency()
   const tasa = useTasaCambio()
   const related = useMemo(() => {
     const excludeIds = new Set([product.id, ...(product.variantIds ?? [])])
@@ -1123,7 +1122,7 @@ function RelatedProducts({ product }) {
                 <p className="pd-related-house">{p.house}</p>
                 <p className="pd-related-name">{cleanName}{p.ml ? ` ${p.ml}ml` : ''}</p>
                 {p.familia && <p className="pd-related-familia">{p.familia}</p>}
-                {p.precioUSD > 0 && <p className="pd-related-price">{currency === "bs" ? (tasa ? "Bs. " + Math.round(p.precioUSD * tasa).toLocaleString("es-VE") : "Bs. a confirmar") : "REF: " + p.precioUSD}</p>}
+                {p.precioUSD > 0 && <p className="pd-related-price">REF: {p.precioUSD}<span className="kf-secondary-price">{formatBs(p.precioUSD, tasa)}</span></p>}
               </Link>
             )
           })}
@@ -1139,7 +1138,6 @@ export default function ProductDetail() {
   const { addItem } = useCartContext()
   const { toggle: toggleWishlist, isWishlisted } = useWishlist()
   const { theme } = useTheme()
-  const { currency } = useCurrency()
   const promotions = usePromotions()
   const tasa = useTasaCambio()
   const oferta = useOfertaDelDia() // { id, setAt, precio } del producto activo en /kiki-desk, o null
@@ -1333,7 +1331,8 @@ export default function ProductDetail() {
   const resolvedImg = resolveProductImage(product, 960)
   const hasPhoto = resolvedImg && failedImage !== resolvedImg
   const referencePrice = storePromotion?.count === 1 ? Math.min(product.precioUSD, storePromotion.price) : product.precioUSD
-  const priceLabel = currency === 'bs' ? (tasa ? 'Bs. ' + Math.round((rawProduct?.precioUSD || product.precioUSD) * tasa).toLocaleString('es-VE') : 'Bs. a confirmar') : `REF: ${referencePrice}`
+  const priceLabel = `REF: ${referencePrice}`
+  const bsLabel = formatBs(rawProduct?.precioUSD || product.precioUSD, tasa)
   const productImage = resolvedImg
     ? (resolvedImg.startsWith('/') ? `https://kikifragancia.com${resolvedImg}` : resolvedImg)
     : 'https://kikifragancia.com/khamrah-hero.jpg'
@@ -1421,7 +1420,7 @@ export default function ProductDetail() {
 
               {/* Info */}
               <div className="pd-info">
-                <p className="pd-house" style={rv(140)}>{product.house}</p>
+                <div className="pd-brand-line" style={rv(140)}><p className="pd-house">{product.house}</p>{product.familia && <span className="pd-family-label">{product.familia}</span>}</div>
                 <h1 className="pd-title" style={rv(200)}>{pdCleanName}</h1>
                 <p className="pd-meta" style={rv(260)}>
                   {[product.ml && `${product.ml} ml`, product.tipo, product.genero].filter(Boolean).join(' · ')}
@@ -1430,15 +1429,14 @@ export default function ProductDetail() {
                 <div className="pd-divider" style={rv(300)}></div>
 
                 {product.precioUSD > 0 && (
-                  <div className="pd-price" style={rv(350)}>
-                    <div className="pd-price-label">{currency === 'bs' ? 'Precio en bolívares' : 'Precio individual'}</div>
-                    <span className="pd-price-amount">{priceLabel}</span>
-                    {currency === 'usd' && !product.agotado && (
-                      <>
-                        {(product._ofertaDelDiaActiva || storePromotion?.count === 1) && (product.precioOriginalUSD || product.precioUSD) > referencePrice && <del className="pd-price-before">REF: {product.precioOriginalUSD || product.precioUSD}</del>}
-                        {(product._ofertaDelDiaActiva || product.descuento || storePromotion?.count === 1) && <div className="pd-offer-note">{product._ofertaDelDiaActiva ? 'Oferta del día' : product.descuento ? '−' + product.descuento + '% descuento' : 'Precio especial'} · Solo en divisas</div>}
-                      </>
-                    )}
+                  <div className="pd-price pd-price-dual" style={rv(350)}>
+                    <div className="pd-price-pair">
+                      <div><div className="pd-price-label">{storePromotion?.count >= 2 ? 'Precio individual en divisas' : 'Pago en divisas'}</div><span className="pd-price-amount">{priceLabel}</span>
+                        {referencePrice < (rawProduct?.precioUSD || product.precioUSD) && <del className="pd-price-before">REF: {rawProduct.precioUSD}</del>}
+                      </div>
+                      <div><div className="pd-price-label">Pago en bolívares</div><strong className="pd-price-bs">{bsLabel}</strong></div>
+                    </div>
+                    {!product.agotado && (product._ofertaDelDiaActiva || product.descuento || storePromotion?.count === 1) && <div className="pd-offer-note">{product._ofertaDelDiaActiva ? 'Oferta del día' : storePromotion?.count === 1 ? 'Precio especial' : '−' + product.descuento + '% descuento'} · Solo en divisas</div>}
                   </div>
                 )}
 
@@ -1480,8 +1478,9 @@ export default function ProductDetail() {
                                 {v.ml} ml{showTipo ? ` · ${tipoAbbrMap[v.tipo] ?? v.tipo}` : ''}
                               </span>
                               <span className="pd-size-btn-sub">
-                                {v.agotado ? 'Agotado' : v.precioUSD > 0 ? (currency === 'bs' ? (tasa ? 'Bs. ' + Math.round(v.precioUSD * tasa).toLocaleString('es-VE') : 'Bs. a confirmar') : `REF: ${v.precioUSD}`) : ''}
+                                {v.agotado ? 'Agotado' : v.precioUSD > 0 ? `REF: ${v.precioUSD}` : ''}
                               </span>
+                              {!v.agotado && v.precioUSD > 0 && <span className="pd-size-btn-sub">{formatBs(v.precioUSD, tasa)}</span>}
                             </button>
                           )
                         })}
@@ -1708,7 +1707,7 @@ export default function ProductDetail() {
         {/* Barra sticky móvil — precio + agregar al carrito */}
         {product.precioUSD > 0 && (
           <div className="pd-sticky-bar">
-            <div className="pd-sticky-price"><small>{qty > 1 ? qty + ' unidades · Precio c/u' : 'Precio individual'}</small><strong>{priceLabel}</strong></div>
+            <div className="pd-sticky-price"><small>{qty > 1 ? qty + ' unidades · Precio c/u' : 'Precio individual'}</small><strong>{priceLabel}</strong><span className="pd-sticky-bs">{bsLabel}</span></div>
             <button
               className="pd-sticky-btn"
               onClick={product.agotado ? undefined : handleAdd}
