@@ -1,5 +1,5 @@
 import {useMemo, useState} from 'react'
-import { FACETS, discoveryOptions, normalizeDiscovery } from '../lib/discovery'
+import { FACETS, FAMILIES, discoveryOptions, normalizeDiscovery } from '../lib/discovery'
 import { notesLookup } from '../data/notes-lookup'
 import './DiscoveryFilters.css'
 
@@ -27,7 +27,7 @@ export function DiscoveryFilters({ pool, filters, onToggle }) {
 export function DiscoverySelection({ filters, onToggle, session, onApply }) {
   const [status,setStatus] = useState('')
   const [busy,setBusy] = useState(false)
-  const active = Object.entries(filters).flatMap(([key,values])=>values.map(value=>({key,value})))
+  const active = Object.entries(filters).flatMap(([key,values])=>values.map(value=>({key,value,label:key==='familia'?(FAMILIES.find(f=>f[0]===value)?.[1]||value):value})))
   const saved = session?.user?.user_metadata?.kiki_discovery_v1
   const hasSaved = saved && Object.keys(FACETS).some(key=>Array.isArray(saved[key]) && saved[key].length)
   async function save() {
@@ -42,7 +42,7 @@ export function DiscoverySelection({ filters, onToggle, session, onApply }) {
     finally { setBusy(false) }
   }
   return <div className="kf-discovery-selection">
-    {active.length > 0 && <div className="kf-discovery-chips" aria-label="Filtros de descubrimiento activos">{active.map(({key,value})=><button type="button" key={key+':'+value} aria-label={'Quitar filtro '+value} onClick={()=>onToggle(key,value)}>{value}{key==='volumen'?' ml':''} ×</button>)}</div>}
+    {active.length > 0 && <div className="kf-discovery-chips" aria-label="Filtros de descubrimiento activos">{active.map(({key,value,label})=><button type="button" key={key+':'+value} aria-label={'Quitar filtro '+value} onClick={()=>onToggle(key,value)}>{label}{key==='volumen'?' ml':''} ×</button>)}</div>}
     {session && <div className="kf-discovery-profile">
       <strong>Mi selección olfativa</strong>
       <div>

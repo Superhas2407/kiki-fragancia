@@ -326,6 +326,7 @@ export default function Header() {
               {userMenuOpen && session && (
                 <div className="kf-account-popover">
                   <strong>Mi cuenta</strong><p>{session.user.email}</p>
+                  <button type="button" onClick={() => { setUserMenuOpen(false); const p=new URLSearchParams(location.pathname==='/tienda'?location.search:''); p.set('perfil','1'); navigate('/tienda?'+p) }}>Mi perfil olfativo</button>
                   <button onClick={async () => { await (await getSupabase()).auth.signOut(); setUserMenuOpen(false) }}>Cerrar sesión</button>
                 </div>
               )}
@@ -385,6 +386,7 @@ export default function Header() {
           </div>
           {session ? <>
             <p className="mobile-account-email">{session.user.email}</p>
+            <button className="mobile-account-primary" type="button" onClick={() => { setMenuOpen(false); const p=new URLSearchParams(location.pathname==='/tienda'?location.search:''); p.set('perfil','1'); navigate('/tienda?'+p) }}>Mi perfil olfativo</button>
             <button className="mobile-account-primary" onClick={async () => { await (await getSupabase()).auth.signOut(); setMenuOpen(false) }}>Cerrar sesión</button>
           </> : <div className="kf-account-guest"><p>Guarda tus favoritos y accede a ellos desde cualquier dispositivo.</p><button className="mobile-account-primary" onClick={() => { setMenuOpen(false); setAuthInitialTab('login'); setAuthOpen(true) }}>Iniciar sesión</button><button className="kf-account-register" onClick={() => { setMenuOpen(false); setAuthInitialTab('register'); setAuthOpen(true) }}>Crear cuenta</button></div>}
           <div className="mobile-account-setting">

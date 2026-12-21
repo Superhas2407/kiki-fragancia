@@ -14,3 +14,8 @@
 .kf-discovery-profile strong{font-size:13px;font-weight:500}
 .kf-discovery-profile button:disabled{opacity:.45;cursor:default}
 .kf-discovery-profile p{margin:0;font-size:12px;color:var(--ink-mute)}
+
+.kf-brand-options input[type=search],.kf-mobile-filter-search input{width:100%;padding:10px;margin:8px 0;background:var(--raised);color:var(--ink);border:1px solid var(--line);font:inherit;font-size:12px}
+.kf-mobile-filter-search{display:block;color:var(--ink);font-size:12px;margin-bottom:20px}
+.kf-store-active{margin-bottom:12px}.kf-store-active button:last-child{border-color:var(--gold);color:var(--gold)}
+#perfil-olfativo{scroll-margin-top:120px}

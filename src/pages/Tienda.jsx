@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect, useRef, Component, useTransition, startTransition } from 'react'
+import { useState, useMemo, useEffect, useRef, Component, startTransition } from 'react'
 import { Link, useSearchParams, useNavigate } from 'react-router-dom'
 import Footer from '../components/Footer'
 import { useIndexProducts } from '../context/SanityProductsContext'
@@ -13,6 +13,8 @@ import { promotionForProduct } from '../data/store-promotions'
 import { usePromotions } from '../context/PromotionsContext'
 import { readDiscovery, writeDiscovery, matchesDiscovery, FACETS, normalizeDiscovery } from '../lib/discovery'
 import { DiscoveryFilters, DiscoverySelection } from '../components/DiscoveryFilters'
+import { readStoreFilters, setStoreParam, toggleStoreParam, clearStoreFilters, parsePriceRange, matchesStock } from '../lib/store-filter-state'
+import { acordesByProduct } from '../data/acordes-index'
 
 const PAGE_SIZE = 48
 
@@ -71,6 +73,7 @@ function GoldCheckbox({ label, checked, onToggle, count }) {
   return (
     <button
       onClick={onToggle}
+      type="button" aria-pressed={checked}
       style={{
         display: 'flex', alignItems: 'center', gap: 12,
         background: 'none', border: 'none', cursor: 'pointer',
@@ -196,25 +199,36 @@ function PriceRangeSlider({ min, max, value, onChange, step = 5 }) {
   )
 }
 
-function DesktopSidebar({ discoveryProps, urlGenero, urlTipo, urlColeccion, navigate, selectedMarcas, toggleMarca, selectedTipos, toggleTipo, hasFilters, clearFilters, basePool, priceRange, setPriceRange, priceBounds, isAdmin, soloAgotados, setSoloAgotados }) {
+function StockOptions({ stock, setStock }) {
+  return <div>
+    <GoldCheckbox label="En existencia según catálogo" checked={stock === 'available'} onToggle={() => setStock(stock === 'available' ? 'all' : 'available')} />
+    <GoldCheckbox label="Agotados" checked={stock === 'sold-out'} onToggle={() => setStock(stock === 'sold-out' ? 'all' : 'sold-out')} />
+  </div>
+}
+function BrandOptions({ pool, selectedMarcas, toggleMarca }) {
+  const [query,setQuery] = useState('')
+  const marcas = useMemo(() => [...new Set([...pool.map(p=>p.house), ...selectedMarcas])].sort((a,b)=>a.localeCompare(b,'es')), [pool,selectedMarcas])
+  const counts = useMemo(() => pool.reduce((acc,p)=>acc.set(p.house,(acc.get(p.house)||0)+1),new Map()),[pool])
+  return <div className="kf-brand-options">
+    <input type="search" aria-label="Buscar marca" placeholder="Buscar marca…" value={query} onChange={e=>setQuery(e.target.value)}/>
+    <div className="kf-discovery-options">
+      {marcas.filter(m=>norm(m).includes(norm(query))).map(m=><GoldCheckbox key={m} label={m} checked={selectedMarcas.includes(m)} onToggle={()=>toggleMarca(m)} count={counts.get(m)||0}/>)}
+      {!marcas.some(m=>norm(m).includes(norm(query))) && <p>No hay coincidencias.</p>}
+    </div>
+  </div>
+}
+function DesktopSidebar({ discoveryProps, urlGenero, urlTipo, urlColeccion, navigate, selectedMarcas, toggleMarca, selectedTipos, toggleTipo, hasFilters, clearFilters, basePool, priceRange, setPriceRange, priceBounds, stock, setStock, searchParams }) {
   const [open, setOpen] = useState({ genero: true, categoria: true, concentracion: false, precio: true, marca: false, ocasion: false, estado: true })
   const toggle = k => setOpen(s => ({ ...s, [k]: !s[k] }))
 
-  const marcas = useMemo(() => [...new Set(basePool.map(p => p.house))].sort(), [basePool])
 
   function navGenero(key) {
-    const p = new URLSearchParams()
-    if (urlTipo) p.set('tipo', urlTipo)
-    if (key) p.set('genero', key)
-    if (urlColeccion) p.set('coleccion', urlColeccion)
+    const p = setStoreParam(searchParams, 'genero', key)
     navigate(p.toString() ? `/tienda?${p}` : '/tienda')
   }
 
   function navCategoria(key) {
-    const p = new URLSearchParams()
-    if (urlTipo !== key) p.set('tipo', key)
-    if (urlGenero) p.set('genero', urlGenero)
-    if (urlColeccion) p.set('coleccion', urlColeccion)
+    const p = setStoreParam(searchParams, 'tipo', urlTipo === key ? null : key)
     navigate(p.toString() ? `/tienda?${p}` : '/tienda')
   }
 
@@ -269,17 +283,9 @@ function DesktopSidebar({ discoveryProps, urlGenero, urlTipo, urlColeccion, navi
         ))}
       </SidebarSection>
 
-      {/* Estado — solo admin */}
-      {isAdmin && (
-        <SidebarSection title="Estado" open={open.estado} onToggle={() => toggle('estado')}>
-          <GoldCheckbox
-            label="Solo agotados"
-            checked={soloAgotados}
-            onToggle={() => setSoloAgotados(v => !v)}
-            count={basePool.filter(p => p.agotado).length}
-          />
-        </SidebarSection>
-      )}
+      <SidebarSection title="Disponibilidad" open={open.estado} onToggle={() => toggle('estado')}>
+        <StockOptions stock={stock} setStock={setStock} />
+      </SidebarSection>
       {/* Concentración */}
       <SidebarSection title="Concentración" open={open.concentracion} onToggle={() => toggle('concentracion')}>
         {TIPO_OPTIONS.filter(opt => basePool.some(p => p.tipo === opt.value)).map(opt => (
@@ -298,10 +304,7 @@ function DesktopSidebar({ discoveryProps, urlGenero, urlTipo, urlColeccion, navi
         <select
           value={urlColeccion || ''}
           onChange={e => {
-            const p = new URLSearchParams()
-            if (urlTipo) p.set('tipo', urlTipo)
-            if (urlGenero) p.set('genero', urlGenero)
-            if (e.target.value) p.set('coleccion', e.target.value)
+            const p = setStoreParam(searchParams, 'coleccion', e.target.value || null)
             navigate(p.toString() ? `/tienda?${p}` : '/tienda')
           }}
           style={{
@@ -334,39 +337,19 @@ function DesktopSidebar({ discoveryProps, urlGenero, urlTipo, urlColeccion, navi
 
       {/* Marca */}
       <SidebarSection title="Marca" open={open.marca} onToggle={() => toggle('marca')}>
-        {marcas.map(m => (
-          <GoldCheckbox
-            key={m}
-            label={m}
-            checked={selectedMarcas.includes(m)}
-            onToggle={() => toggleMarca(m)}
-            count={basePool.filter(p => p.house === m).length}
-          />
-        ))}
+        <BrandOptions pool={basePool} selectedMarcas={selectedMarcas} toggleMarca={toggleMarca}/>
       </SidebarSection>
     </div>
   )
 }
 
-function FilterPanel({ discoveryProps, sortBy, setSortBy, selectedMarcas, toggleMarca, selectedTipos, toggleTipo, hasFilters, clearFilters, productPool, urlTipo, urlGenero, navigate, urlColeccion, priceRange, setPriceRange, priceBounds, isAdmin, soloAgotados, setSoloAgotados }) {
-  const marcas = useMemo(() => {
-    const set = new Set(productPool.map(p => p.house))
-    return [...set].sort()
-  }, [productPool])
-
-  function countFor(house) {
-    return productPool.filter(p => p.house === house).length
-  }
-
+function FilterPanel({ discoveryProps, sortBy, setSortBy, selectedMarcas, toggleMarca, selectedTipos, toggleTipo, hasFilters, clearFilters, productPool, urlTipo, urlGenero, navigate, urlColeccion, priceRange, setPriceRange, priceBounds, stock, setStock, searchParams }) {
   function countForTipo(tipo) {
     return productPool.filter(p => p.tipo === tipo).length
   }
 
   function navGenero(key) {
-    const p = new URLSearchParams()
-    if (urlTipo) p.set('tipo', urlTipo)
-    if (key) p.set('genero', key)
-    if (urlColeccion) p.set('coleccion', urlColeccion)
+    const p = setStoreParam(searchParams, 'genero', key)
     navigate(p.toString() ? `/tienda?${p}` : '/tienda')
   }
 
@@ -464,10 +447,7 @@ function FilterPanel({ discoveryProps, sortBy, setSortBy, selectedMarcas, toggle
         <select
           value={urlColeccion || ''}
           onChange={e => {
-            const p = new URLSearchParams()
-            if (urlTipo) p.set('tipo', urlTipo)
-            if (urlGenero) p.set('genero', urlGenero)
-            if (e.target.value) p.set('coleccion', e.target.value)
+            const p = setStoreParam(searchParams, 'coleccion', e.target.value || null)
             navigate(p.toString() ? `/tienda?${p}` : '/tienda')
           }}
           style={{
@@ -503,10 +483,7 @@ function FilterPanel({ discoveryProps, sortBy, setSortBy, selectedMarcas, toggle
             label={label}
             checked={urlTipo === key}
             onToggle={() => {
-              const p = new URLSearchParams()
-              if (urlTipo !== key) p.set('tipo', key)
-              if (urlGenero) p.set('genero', urlGenero)
-              if (urlColeccion) p.set('coleccion', urlColeccion)
+              const p = setStoreParam(searchParams, 'tipo', urlTipo === key ? null : key)
               navigate(p.toString() ? `/tienda?${p}` : '/tienda')
             }}
             count={productPool.filter(p => p.categoria === key).length}
@@ -514,17 +491,10 @@ function FilterPanel({ discoveryProps, sortBy, setSortBy, selectedMarcas, toggle
         ))}
       </div>
 
-      {isAdmin && (
-        <div style={{ paddingTop: 24, marginTop: 24, borderTop: '1px solid var(--line2)' }}>
-          {sectionLabel('Estado')}
-          <GoldCheckbox
-            label="Solo agotados"
-            checked={soloAgotados}
-            onToggle={() => setSoloAgotados(v => !v)}
-            count={productPool.filter(p => p.agotado).length}
-          />
-        </div>
-      )}
+      <div style={{ paddingTop: 24, marginTop: 24, borderTop: '1px solid var(--line2)' }}>
+        {sectionLabel('Disponibilidad')}
+        <StockOptions stock={stock} setStock={setStock} />
+      </div>
       <div style={{ paddingTop: 24, marginTop: 24, borderTop: '1px solid var(--line2)' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16 }}>
           <span style={{ width: 18, height: 1, background: 'var(--gold)', flexShrink: 0 }}/>
@@ -562,15 +532,7 @@ function FilterPanel({ discoveryProps, sortBy, setSortBy, selectedMarcas, toggle
             Marca
           </span>
         </div>
-        {marcas.map(m => (
-          <GoldCheckbox
-            key={m}
-            label={m}
-            checked={selectedMarcas.includes(m)}
-            onToggle={() => toggleMarca(m)}
-            count={countFor(m)}
-          />
-        ))}
+        <BrandOptions pool={productPool} selectedMarcas={selectedMarcas} toggleMarca={toggleMarca}/>
       </div>
     </div>
   )
@@ -581,7 +543,6 @@ export default function Tienda() {
   const { theme } = useTheme()
   const promotions = usePromotions()
   const { session } = useAuth()
-  const isAdmin = !!session
   // Tienda tiene su propia paleta hardcodeada en JS (no los tokens --bg/--ink de
   // index.css) — antes solo contemplaba dark/warm vía un ternario binario, así que
   // el tema 'halloween' (admin-only, ver ThemeContext.jsx) caía siempre a warm por
@@ -613,131 +574,116 @@ export default function Tienda() {
     const current = discovery[key]
     applyDiscovery({...discovery, [key]:current.includes(value) ? current.filter(v => v !== value) : [...current, value]})
   }
-  const [, startTransition] = useTransition()
-  const [sortBy, setSortBy]           = useState('featured')
-  const [selectedMarcas, setSelectedMarcas] = useState([])
-  const [selectedTipos, setSelectedTipos]   = useState([])
-  const [soloAgotados, setSoloAgotados]     = useState(false)
-  const [soloPromociones, setSoloPromociones] = useState(() => searchParams.get('promos') === '1')
-  const [drawerOpen, setDrawerOpen]   = useState(false)
-  const [searchQuery, setSearchQuery] = useState(() => searchParams.get('q') || '')
-  const [priceRange, setPriceRange]   = useState(() => {
-    const lo = parseInt(searchParams.get('precioMin'))
-    const hi = parseInt(searchParams.get('precioMax'))
-    return (lo >= 0 && hi > 0) ? [lo, hi] : [0, 9999]
-  })
+  const standard = useMemo(() => readStoreFilters(searchParams), [searchParams])
+  const { brands:selectedMarcas, types:selectedTipos, sort:sortBy, stock, promos:soloPromociones, query:searchQuery } = standard
+  const setParam = (key,value,replace=false) => setSearchParams(prev=>setStoreParam(prev,key,value),{replace})
+  const setSortBy = value => setParam('orden',value==='featured'?null:value)
+  const setSearchQuery = value => setParam('q', value.slice(0,160), true)
+  const setStock = value => setParam('stock',value==='all'?null:value)
+  const toggleMarca = value => setSearchParams(prev=>toggleStoreParam(prev,'marca',value))
+  const toggleTipo = value => setSearchParams(prev=>toggleStoreParam(prev,'concentracion',value))
+  const [drawerOpen, setDrawerOpen] = useState(false)
   const [searchFocused, setSearchFocused] = useState(false)
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
-  const topRef    = useRef(null)
-  const mountRef  = useRef(true)
+  const topRef = useRef(null)
+  const mountRef = useRef(true)
   const sentinelRef = useRef(null)
-
+  const filterDrawerRef = useRef(null)
+  const profileRef = useRef(null)
+  const profileRequested = searchParams.get('perfil') === '1'
+  useEffect(() => {
+    if (!profileRequested || !session) return
+    const frame = requestAnimationFrame(()=>profileRef.current?.scrollIntoView({block:'center',behavior:'smooth'}))
+    return ()=>cancelAnimationFrame(frame)
+  }, [profileRequested,session?.user?.id])
+  useEffect(() => {
+    if (!drawerOpen) return
+    const previous = document.activeElement
+    const overflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    filterDrawerRef.current?.querySelector('button')?.focus()
+    const keydown = e => {
+      if (e.key === 'Escape') { setDrawerOpen(false); return }
+      if (e.key !== 'Tab') return
+      const nodes = [...(filterDrawerRef.current?.querySelectorAll('button:not(:disabled), input:not(:disabled), select:not(:disabled), summary') || [])].filter(el=>el.getClientRects().length)
+      if (!nodes.length) return
+      if (e.shiftKey && document.activeElement===nodes[0]) { e.preventDefault(); nodes.at(-1).focus() }
+      else if (!e.shiftKey && document.activeElement===nodes.at(-1)) { e.preventDefault(); nodes[0].focus() }
+    }
+    document.addEventListener('keydown',keydown)
+    return () => { document.body.style.overflow = overflow; document.removeEventListener('keydown',keydown); previous?.focus?.() }
+  }, [drawerOpen])
   const requestedPromotion = searchParams.get('promo') || null
-  const urlGenero     = searchParams.get('genero')     || null
-  const urlTipo       = searchParams.get('tipo')       || null
-  const urlColeccion  = searchParams.get('coleccion')  || null
+  const urlGenero = searchParams.get('genero') || null
+  const urlTipo = searchParams.get('tipo') || null
+  const urlColeccion = searchParams.get('coleccion') || null
   const coleccionData = urlColeccion ? coleccionById[urlColeccion] : null
-
-  useEffect(() => {
-    setSearchQuery(searchParams.get('q') || '')
-  }, [searchParams.get('q')])
-
-  // A click on the homepage promotion banner updates the URL. Keep the
-  // selected promotion filter in sync even when React reuses this route.
-  useEffect(() => {
-    setSoloPromociones(searchParams.get('promos') === '1')
-  }, [searchParams.get('promos')])
-
-  useEffect(() => {
-    setSelectedMarcas([])
-    setSelectedTipos([])
-    setPriceRange([0, 9999])
-  }, [urlGenero, urlTipo])
-
-  const toggleMarca = v => startTransition(() => setSelectedMarcas(p => p.includes(v) ? p.filter(x => x !== v) : [...p, v]))
-  const toggleTipo  = v => startTransition(() => setSelectedTipos(p  => p.filter(x => x !== v).concat(p.includes(v) ? [] : [v])))
-
   const discoveryPool = useMemo(() => {
-    let pool = products
-    if (urlGenero)     pool = pool.filter(p => p.genero === urlGenero)
-    if (urlTipo)       pool = pool.filter(p => p.categoria === urlTipo)
+    let pool = products.map(p => Array.isArray(p.acordes) ? p : {...p, acordes:acordesByProduct[p.id] || []})
+    if (urlGenero) pool = pool.filter(p => p.genero === urlGenero)
+    if (urlTipo) pool = pool.filter(p => p.categoria === urlTipo)
     if (coleccionData) pool = pool.filter(p => coleccionData.ids.includes(p.id))
     return pool
-  }, [products, urlGenero, urlTipo, coleccionData])
-  // Selecting a volume must expose the actual matching presentation.
-  const basePool = useMemo(() => soloPromociones || discovery.volumen.length ? discoveryPool : excludeVariantDuplicates(discoveryPool), [discoveryPool, soloPromociones, discovery.volumen.length])
-
+  }, [products,urlGenero,urlTipo,coleccionData])
+  const basePool = discoveryPool
   const priceBounds = useMemo(() => {
-    const prices = basePool.map(p => p.precioUSD).filter(v => v > 0)
-    if (!prices.length) return [0, 200]
-    return [Math.floor(Math.min(...prices) / 5) * 5, Math.ceil(Math.max(...prices) / 5) * 5]
-  }, [basePool])
-
-  useEffect(() => {
-    const lo = parseInt(searchParams.get('precioMin'))
-    const hi = parseInt(searchParams.get('precioMax'))
-    if (lo >= 0 && hi > 0 && lo >= priceBounds[0] && hi <= priceBounds[1]) {
-      setPriceRange([lo, hi])
-    } else {
-      setPriceRange(priceBounds)
-    }
-  }, [priceBounds[0], priceBounds[1]])
-
-  function handlePriceChange(newRange) {
-    setPriceRange(newRange)
-    const params = new URLSearchParams(searchParams)
-    if (newRange[0] === priceBounds[0] && newRange[1] === priceBounds[1]) {
-      params.delete('precioMin')
-      params.delete('precioMax')
-    } else {
-      params.set('precioMin', newRange[0])
-      params.set('precioMax', newRange[1])
-    }
-    setSearchParams(params, { replace: true })
-  }
-
-  const isPriceFiltered = priceRange[0] > priceBounds[0] || priceRange[1] < priceBounds[1]
-  const hasFilters = discoveryCount > 0 || selectedMarcas.length > 0 || selectedTipos.length > 0 || sortBy !== 'featured' || isPriceFiltered || soloAgotados || soloPromociones
-  const clearFilters = () => {
-    setSortBy('featured'); setSelectedMarcas([]); setSelectedTipos([]); setSoloAgotados(false); setSoloPromociones(false)
-    setPriceRange(priceBounds)
-    const params = new URLSearchParams(searchParams)
-    params.delete('precioMin'); params.delete('precioMax'); params.delete('promos'); params.delete('promo')
-    Object.keys(FACETS).forEach(key => params.delete(key))
-    setSearchParams(params, { replace: true })
-  }
-  const activeFilterCount = discoveryCount + selectedMarcas.length + selectedTipos.length + (sortBy !== 'featured' ? 1 : 0) + (urlTipo ? 1 : 0) + (urlColeccion ? 1 : 0) + (soloAgotados ? 1 : 0) + (soloPromociones ? 1 : 0)
-
-  const filtered = useMemo(() => {
-    let result = basePool.filter(p => matchesDiscovery(p, discovery, notesLookup[p.id]))
-    if (selectedMarcas.length) result = result.filter(p => selectedMarcas.includes(p.house))
-    if (selectedTipos.length)  result = result.filter(p => selectedTipos.includes(p.tipo))
-    if (isAdmin && soloAgotados) result = result.filter(p => p.agotado)
-    if (soloPromociones) result = result.filter(p => {
-      const promotion = promotionForProduct(p, promotions)
-      return !!promotion && (!requestedPromotion || promotion.id === requestedPromotion)
-    })
-    if (isPriceFiltered) result = result.filter(p => (p.precioUSD || 0) >= priceRange[0] && (p.precioUSD || 0) <= priceRange[1])
-    if (searchQuery.trim()) {
-      const terms = norm(searchQuery.trim()).split(/\s+/).filter(Boolean)
-      result = result.filter(p => productMatchesQuery(terms, [
-        norm(p.name),
-        norm(p.house),
-        norm(p.familia),
-        norm(p.notasSalida), norm(p.notasCorazon), norm(p.notasFondo),
-        norm(notesLookup[p.id]),
-        norm(Array.isArray(p.acordes) ? p.acordes.map(a => a?.label || a).join(' ') : ''),
-      ]))
-      if (sortBy === 'featured') {
-        result.sort((a, b) => scoreProduct(terms, b.name, b.house) - scoreProduct(terms, a.name, a.house))
+    const prices = products.map(p => p.precioUSD).filter(v => v > 0)
+    return [0, prices.length ? Math.ceil(Math.max(...prices)/5)*5 : 200]
+  }, [products])
+  const requestedRange = useMemo(()=>parsePriceRange(searchParams,priceBounds),[searchParams,priceBounds])
+  const priceRange = [Math.min(priceBounds[1],requestedRange[0]),Math.min(priceBounds[1],requestedRange[1])]
+  const isPriceFiltered = requestedRange[0] > priceBounds[0] || requestedRange[1] < priceBounds[1]
+  function handlePriceChange(range) {
+    setSearchParams(prev=>{
+      const params = new URLSearchParams(prev)
+      if (range[0] === priceBounds[0] && range[1] === priceBounds[1]) {
+        params.delete('precioMin'); params.delete('precioMax')
+      } else {
+        params.set('precioMin',range[0]); params.set('precioMax',range[1])
       }
+      return params
+    },{replace:true})
+  }
+  const clearFilters = () => setSearchParams(prev=>clearStoreFilters(prev,Object.keys(FACETS)),{replace:true})
+  const activeFilterCount = discoveryCount + selectedMarcas.length + selectedTipos.length + Number(sortBy!=='featured') + Number(!!urlGenero) + Number(!!urlTipo) + Number(!!urlColeccion) + Number(stock!=='all') + Number(soloPromociones) + Number(isPriceFiltered) + Number(!!searchQuery.trim())
+  const hasFilters = activeFilterCount > 0
+  const basicChips=[
+    ...(urlGenero?[{key:'genero',label:urlGenero,onRemove:()=>setParam('genero',null)}]:[]),
+    ...(urlTipo?[{key:'tipo',label:({arabes:'Árabes',disenador:'Diseñador',nicho:'Nicho'})[urlTipo]||urlTipo,onRemove:()=>setParam('tipo',null)}]:[]),
+    ...(urlColeccion?[{key:'coleccion',label:coleccionData?.titulo||urlColeccion,onRemove:()=>setParam('coleccion',null)}]:[]),
+    ...selectedMarcas.map(m=>({key:'marca:'+m,label:m,onRemove:()=>toggleMarca(m)})),
+    ...selectedTipos.map(t=>({key:'concentracion:'+t,label:t,onRemove:()=>toggleTipo(t)})),
+    ...(stock!=='all'?[{key:'stock',label:stock==='available'?'En existencia':'Agotados',onRemove:()=>setStock('all')}]:[]),
+    ...(isPriceFiltered?[{key:'precio',label:'USD '+requestedRange[0]+'–'+requestedRange[1],onRemove:()=>handlePriceChange(priceBounds)}]:[]),
+    ...(searchQuery.trim()?[{key:'query',label:searchQuery,onRemove:()=>setSearchQuery('')}]:[]),
+    ...(soloPromociones?[{key:'promo',label:'En promoción',onRemove:()=>setSearchParams(prev=>setStoreParam(setStoreParam(prev,'promos',null),'promo',null))}]:[]),
+    ...(sortBy!=='featured'?[{key:'sort',label:SORT_OPTIONS.find(opt=>opt.key===sortBy)?.label||sortBy,onRemove:()=>setSortBy('featured')}]:[]),
+  ]
+  const terms = useMemo(()=>norm(searchQuery.trim()).split(/\s+/).filter(Boolean),[searchQuery])
+  const contextPool = useMemo(() => discoveryPool.filter(p => {
+    if (selectedMarcas.length && !selectedMarcas.includes(p.house)) return false
+    if (selectedTipos.length && !selectedTipos.includes(p.tipo)) return false
+    if (!matchesStock(p,stock)) return false
+    if (soloPromociones) {
+      const promo=promotionForProduct(p,promotions)
+      if (!promo || (requestedPromotion && promo.id!==requestedPromotion)) return false
     }
-    if (sortBy === 'name')       result.sort((a, b) => a.name.localeCompare(b.name))
-    if (sortBy === 'name-desc')  result.sort((a, b) => b.name.localeCompare(a.name))
-    if (sortBy === 'price-asc')  result.sort((a, b) => (a.precioUSD || 9999) - (b.precioUSD || 9999))
-    if (sortBy === 'price-desc') result.sort((a, b) => (b.precioUSD || 0) - (a.precioUSD || 0))
+    if (isPriceFiltered && (!Number.isFinite(p.precioUSD) || p.precioUSD<=0 || p.precioUSD<requestedRange[0] || p.precioUSD>requestedRange[1])) return false
+    return !terms.length || productMatchesQuery(terms,[
+      norm(p.name),norm(p.house),norm(p.familia),norm(p.notasSalida),norm(p.notasCorazon),norm(p.notasFondo),norm(notesLookup[p.id]),
+      norm(Array.isArray(p.acordes)?p.acordes.map(a=>a?.label||a).join(' '):''),
+    ])
+  }),[discoveryPool,selectedMarcas,selectedTipos,stock,soloPromociones,promotions,requestedPromotion,isPriceFiltered,requestedRange,terms])
+  const filtered = useMemo(() => {
+    let result=contextPool.filter(p=>matchesDiscovery(p,discovery,notesLookup[p.id]))
+    if (!soloPromociones && !discovery.volumen.length) result=excludeVariantDuplicates(result)
+    if(sortBy==='featured' && terms.length) result.sort((a,b)=>scoreProduct(terms,b.name,b.house)-scoreProduct(terms,a.name,a.house))
+    if(sortBy==='name') result.sort((a,b)=>a.name.localeCompare(b.name))
+    if(sortBy==='name-desc') result.sort((a,b)=>b.name.localeCompare(a.name))
+    if(sortBy==='price-asc') result.sort((a,b)=>(a.precioUSD||9999)-(b.precioUSD||9999))
+    if(sortBy==='price-desc') result.sort((a,b)=>(b.precioUSD||0)-(a.precioUSD||0))
     return result
-  }, [basePool, discovery, selectedMarcas, selectedTipos, soloAgotados, soloPromociones, requestedPromotion, promotions, isAdmin, searchQuery, sortBy, priceRange, priceBounds])
+  },[contextPool,discovery,soloPromociones,terms,sortBy])
 
   useEffect(() => {
     setVisibleCount(PAGE_SIZE)
@@ -761,7 +707,7 @@ export default function Tienda() {
   useEffect(() => {
     if (mountRef.current) { mountRef.current = false; return }
     topRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  }, [sortBy, selectedMarcas, searchQuery, urlGenero])
+  }, [urlGenero, urlTipo, urlColeccion])
 
   const LABEL_MAP   = { Masculino: 'Hombre', Femenino: 'Mujer', Unisex: 'Unisex' }
   const TIPO_MAP    = { arabes: 'Árabes', disenador: 'Diseñador', nicho: 'Nicho' }
@@ -770,9 +716,9 @@ export default function Tienda() {
     urlGenero ? LABEL_MAP[urlGenero]  : null,
   ].filter(Boolean).join(' · ') || 'Fragancias'
 
-  const discoveryProps = { pool: discoveryPool, filters: discovery, onToggle: toggleDiscovery }
-  const filterProps = { discoveryProps, sortBy, setSortBy, selectedMarcas, toggleMarca, selectedTipos, toggleTipo, hasFilters, clearFilters, productPool: basePool, urlTipo, urlGenero, navigate, urlColeccion, priceRange, setPriceRange: handlePriceChange, priceBounds, isAdmin, soloAgotados, setSoloAgotados }
-  const sidebarProps = { discoveryProps, urlGenero, urlTipo, urlColeccion, navigate, selectedMarcas, toggleMarca, selectedTipos, toggleTipo, hasFilters, clearFilters, basePool, priceRange, setPriceRange: handlePriceChange, priceBounds, isAdmin, soloAgotados, setSoloAgotados }
+  const discoveryProps = { pool: contextPool, filters: discovery, onToggle: toggleDiscovery }
+  const filterProps = { discoveryProps, sortBy, setSortBy, selectedMarcas, toggleMarca, selectedTipos, toggleTipo, hasFilters, clearFilters, productPool: basePool, urlTipo, urlGenero, navigate, urlColeccion, priceRange, setPriceRange: handlePriceChange, priceBounds, stock, setStock, searchParams }
+  const sidebarProps = { discoveryProps, urlGenero, urlTipo, urlColeccion, navigate, selectedMarcas, toggleMarca, selectedTipos, toggleTipo, hasFilters, clearFilters, basePool, priceRange, setPriceRange: handlePriceChange, priceBounds, stock, setStock, searchParams }
 
   const visibleProducts = filtered.slice(0, visibleCount)
   const hasMore = visibleCount < filtered.length
@@ -921,7 +867,6 @@ export default function Tienda() {
                   aria-pressed={soloPromociones}
                   onClick={() => {
                     const next = !soloPromociones
-                    setSoloPromociones(next)
                     const params = new URLSearchParams(searchParams)
                     if (next) params.set('promos', '1')
                     else { params.delete('promos'); params.delete('promo') }
@@ -981,7 +926,13 @@ export default function Tienda() {
                 </div>
               </div>
 
-              <div className="tienda-main-pad"><DiscoverySelection key={session?.user?.id || 'guest'} filters={discovery} onToggle={toggleDiscovery} onApply={applyDiscovery} session={session} /></div>
+              <div ref={profileRef} id="perfil-olfativo" className="tienda-main-pad">
+                {hasFilters && <div className="kf-discovery-chips kf-store-active" aria-label="Filtros activos">
+                  {basicChips.map(chip=><button type="button" key={chip.key} aria-label={'Quitar '+chip.label} onClick={chip.onRemove}>{chip.label} ×</button>)}
+                  <button type="button" onClick={clearFilters}>Limpiar todo</button>
+                </div>}
+                <DiscoverySelection key={session?.user?.id || 'guest'} filters={discovery} onToggle={toggleDiscovery} onApply={applyDiscovery} session={session} />
+              </div>
 
               {/* Grid de productos */}
               <div className="tienda-products-stage tienda-main-pad" style={{ paddingBottom: 80 }}>
@@ -1064,7 +1015,7 @@ export default function Tienda() {
       />
 
       {/* Drawer de filtros (mobile) */}
-      <div
+      <div ref={filterDrawerRef} role="dialog" aria-modal={drawerOpen || undefined} aria-label="Filtros del catálogo" inert={!drawerOpen}
         style={{
           position: 'fixed', top: 0, left: 0, bottom: 0,
           width: 300, maxWidth: '88vw',
@@ -1084,6 +1035,7 @@ export default function Tienda() {
           </span>
           <button
             onClick={() => setDrawerOpen(false)}
+            aria-label="Cerrar filtros"
             style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--ink-mute)', padding: 4, display: 'flex' }}
           >
             <CloseIcon />
@@ -1091,10 +1043,11 @@ export default function Tienda() {
         </div>
 
         <div style={{ flex: 1, overflowY: 'auto', padding: '20px 20px' }}>
+          <label className="kf-mobile-filter-search">Buscar perfume<input type="search" value={searchQuery} onChange={e=>setSearchQuery(e.target.value)} placeholder="Nombre, marca o nota…"/></label>
           <FilterPanel {...filterProps} />
         </div>
 
-        <div style={{ padding: '16px 20px', borderTop: '1px solid var(--line2)', flexShrink: 0 }}>
+        <div style={{ padding: '16px 20px calc(16px + env(safe-area-inset-bottom, 0px))', borderTop: '1px solid var(--line2)', flexShrink: 0 }}>
           <button
             onClick={() => setDrawerOpen(false)}
             style={{
