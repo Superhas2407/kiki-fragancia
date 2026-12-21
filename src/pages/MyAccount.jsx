@@ -13,6 +13,10 @@ import {cleanPreferences} from '../lib/customer-discovery'
 import Footer from '../components/Footer'
 import './MyAccount.css'
 
+function AccountIcon({name}){
+  const paths={heart:<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>,bookmark:<path d="M6 4h12v17l-6-4-6 4z"/>,profile:<><circle cx="12" cy="8" r="3"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></>,arrow:<path d="M4 12h15m-6-6 6 6-6 6"/>,search:<><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></>}
+  return <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>
+}
 function ProductTile({product,detail,onRemove,disabled}){
   const src=resolveProductImage(product,320),url='/tienda/'+toSlug(product.house,product.name,product.ml)
   return <article className="kf-account-product">
@@ -38,28 +42,48 @@ function CustomerPanel({session}){
     catch{setStatus('No pudimos guardar el cambio. Inténtalo de nuevo.')}
     finally{setBusy(false)}
   }
+  const discover=useMemo(()=>{
+    const seen=new Set(),items=[]
+    for(const p of products){
+      if(!p.agotado&&!seen.has(p.house)&&!wish.ids.includes(p.id)&&resolveProductImage(p,320)){
+        seen.add(p.house);items.push(p)
+        if(items.length===4)break
+      }
+    }
+    return items
+  },[products,wish.ids])
   const name=typeof meta.full_name==='string'?meta.full_name.trim().split(/\s+/)[0]:''
   return <>
-    <header className="kf-account-head"><div><h1>Mi cuenta</h1><p>{name?'Hola, '+name:session.user.email}</p></div><Link className="kf-account-link" to="/tienda">Explorar fragancias</Link></header>
+    <header className="kf-account-head">
+      <div className="kf-account-identity"><div className="kf-account-avatar" aria-hidden="true">{(name||session.user.email||'K').slice(0,1).toUpperCase()}</div><div><h1>{name?'Hola, '+name:'Mi cuenta'}</h1>{session.user.email&&<p>{session.user.email}</p>}</div></div>
+      <Link className="kf-account-text-link" to="/tienda">Explorar fragancias <AccountIcon name="arrow"/></Link>
+    </header>
+    <nav className="kf-account-shortcuts" aria-label="Mi cuenta">
+      <a href="#preferencias"><AccountIcon name="profile"/><span>Mi perfil</span></a>
+      <a href="#favoritos"><AccountIcon name="heart"/><span>Favoritos</span>{wish.status==='ready'&&wish.ids.length>0&&<small>{wish.ids.length}</small>}</a>
+      <a href="#busquedas"><AccountIcon name="bookmark"/><span>Búsquedas</span>{saved.length>0&&<small>{saved.length}</small>}</a>
+    </nav>
     <div className="kf-account-overview">
-      <section className="kf-account-panel" id="preferencias">
-        <h2>Mi perfil olfativo</h2>
-        {tags.length?<><div className="kf-account-tags">{tags.map(t=><span key={t.key+':'+t.value}>{t.label}</span>)}</div><p>Estas son tus preferencias guardadas.</p></>:<p>Selecciona las familias, acordes, notas y presentaciones que te gustan para encontrar perfumes que encajen contigo.</p>}
-        <Link to={'/tienda?'+writeDiscovery(new URLSearchParams('perfil=1'),cleanPreferences(profile)).toString()} className="kf-account-link">{tags.length?'Editar preferencias':'Crear mi perfil'}</Link>
+      <section className="kf-account-profile" id="preferencias">
+        <div className="kf-account-profile-content"><h2>Mi perfil olfativo</h2>
+        {tags.length?<div className="kf-account-tags">{tags.map(t=><span key={t.key+':'+t.value}>{t.label}</span>)}</div>:<p>Encuentra fragancias que van con tu estilo.</p>}
+        <Link to={'/tienda?'+writeDiscovery(new URLSearchParams('perfil=1'),cleanPreferences(profile)).toString()} className="kf-account-link">{tags.length?'Editar perfil':'Crear mi perfil'} <AccountIcon name="arrow"/></Link></div>
+        <div className="kf-account-profile-image"><img src="/hero/unisex-mobile.webp" alt="" loading="eager"/></div>
       </section>
       <section className="kf-account-panel" id="busquedas">
-        <h2>Mis búsquedas guardadas</h2>
-        {!saved.length?<p>Guarda una búsqueda en el catálogo para volver a ella cuando quieras.</p>:<ul className="kf-account-searches">{saved.map(s=><li key={s.query}><Link to={'/tienda?'+s.query}>{s.name}</Link><button type="button" disabled={busy} aria-label={'Eliminar búsqueda '+s.name} onClick={()=>removeSearch(s.query)}>Eliminar</button></li>)}</ul>}
-        <Link to="/tienda" className="kf-account-link">Buscar perfumes</Link>
+        <div className="kf-account-panel-heading"><AccountIcon name="bookmark"/><h2>Mis búsquedas guardadas</h2></div>
+        {!saved.length?<p>Guarda tus filtros favoritos y vuelve a ellos cuando quieras.</p>:<ul className="kf-account-searches">{saved.map(s=><li key={s.query}><Link to={'/tienda?'+s.query}><AccountIcon name="search"/>{s.name}</Link><button type="button" disabled={busy} aria-label={'Eliminar búsqueda '+s.name} onClick={()=>removeSearch(s.query)}>Eliminar</button></li>)}</ul>}
+        <Link to="/tienda" className="kf-account-text-link">Buscar perfumes <AccountIcon name="arrow"/></Link>
         {status&&<p role="status">{status}</p>}
       </section>
     </div>
-    <section className="kf-account-section" id="favoritos"><div className="kf-account-section-head"><h2>Mis favoritos</h2><span>{wish.ids.length} guardados</span></div>
+    <section className="kf-account-section" id="favoritos"><div className="kf-account-section-head"><h2>Mis favoritos</h2>{wish.status==='ready'&&wish.ids.length>0&&<span>{wish.ids.length} guardados</span>}</div>
       {wish.status==='loading'?<p>Cargando tus favoritos…</p>:wish.status==='error'?<button className="kf-account-link" type="button" onClick={wish.retry}>Reintentar carga</button>:null}
       {wish.error&&<p role="alert">{wish.error}</p>}
       {wish.status==='ready'&&wish.guestCount>0&&<div className="kf-account-sync"><p>Hay {wish.guestCount} favoritos de una sesión de invitado en este dispositivo. Puedes agregarlos a tu cuenta si son tuyos.</p><button type="button" className="kf-account-link" disabled={wish.busy} onClick={wish.importGuest}>Importar favoritos de invitado</button></div>}
-      {favorites.length?<div className="kf-account-grid">{favorites.map(product=><ProductTile key={product.id} product={product} disabled={wish.busy} onRemove={()=>wish.toggle(product.id)}/>)}</div>:wish.status==='ready'&&<div className="kf-account-empty"><p>Organiza tus próximas compras guardando los perfumes que te llaman la atención.</p><Link to="/tienda" className="kf-account-link">Descubrir fragancias</Link></div>}
+      {favorites.length?<div className="kf-account-grid">{favorites.map(product=><ProductTile key={product.id} product={product} disabled={wish.busy} onRemove={()=>wish.toggle(product.id)}/>)}</div>:wish.status==='ready'&&<div className="kf-account-empty"><AccountIcon name="heart"/><p>Guarda los perfumes que te gustan para tenerlos siempre a mano.</p><Link to="/tienda" className="kf-account-text-link">Explorar <AccountIcon name="arrow"/></Link></div>}
     </section>
+    {!tags.length&&wish.status==='ready'&&!favorites.length&&discover.length>0&&<section className="kf-account-section"><div className="kf-account-section-head"><h2>Descubre fragancias</h2><Link className="kf-account-text-link" to="/tienda">Ver tienda <AccountIcon name="arrow"/></Link></div><div className="kf-account-grid">{discover.map(product=><ProductTile key={product.id} product={product}/>)}</div></section>}
     {tags.length>0&&<section className="kf-account-section" id="recomendaciones"><div className="kf-account-section-head"><h2>Fragancias para ti</h2><span>Según tus preferencias</span></div>{recommended.length?<div className="kf-account-grid">{recommended.map(({product,matched})=><ProductTile key={product.id} product={product} detail={matched.slice(0,3).map(m=>m.label).join(' · ')}/>)}</div>:<p>No hay coincidencias disponibles. Prueba otras preferencias.</p>}</section>}
   </>
 }
@@ -67,6 +91,6 @@ export default function MyAccount(){
   const {session,loading}=useAuth()
   const {setAuthModalOpen}=useWishlist()
   return <><main className="kf-account-page">
-    {loading?<p role="status">Cargando tu cuenta…</p>:session?<CustomerPanel key={session.user.id} session={session}/>:<div className="kf-account-guest-page"><h1>Tu espacio de fragancias</h1><p>Guarda tus favoritos, tus búsquedas y tus preferencias en un solo lugar.</p><button className="kf-account-link" type="button" onClick={()=>setAuthModalOpen(true)}>Iniciar sesión o crear cuenta</button><Link to="/tienda">Continuar explorando</Link></div>}
+    {loading?<p role="status">Cargando tu cuenta…</p>:session?<CustomerPanel key={session.user.id} session={session}/>:<div className="kf-account-guest-page"><div className="kf-account-guest-photo"><img src="/hero/unisex-mobile.webp" alt=""/></div><div className="kf-account-guest-content"><h1>Tu espacio de fragancias</h1><p>Guarda tus favoritos, tus búsquedas y tus preferencias en un solo lugar.</p><button className="kf-account-link" type="button" onClick={()=>setAuthModalOpen(true)}>Iniciar sesión o crear cuenta <AccountIcon name="arrow"/></button><Link className="kf-account-text-link" to="/tienda">Continuar explorando <AccountIcon name="arrow"/></Link></div></div>}
   </main><Footer/></>
 }

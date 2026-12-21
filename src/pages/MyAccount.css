@@ -1,32 +1,77 @@
-.kf-account-page{max-width:1250px;margin:auto;padding:clamp(42px,6vw,88px) clamp(18px,4vw,46px) 90px;min-height:65vh;color:var(--ink);font-family:var(--font-s,'KikiGotham',sans-serif)}
-.kf-account-head{display:flex;justify-content:space-between;align-items:end;gap:20px;padding-bottom:26px;border-bottom:1px solid var(--line);margin-bottom:28px}
-.kf-account-page h1{font-size:clamp(32px,4vw,48px);font-weight:400;line-height:1.15;margin:0 0 10px}
-.kf-account-page h2{font-size:clamp(19px,2.2vw,24px);font-weight:450;line-height:1.3;margin:0}
-.kf-account-page p{font-size:14px;color:var(--ink-mute);line-height:1.65;margin:10px 0 16px}
-.kf-account-link{display:inline-flex;align-items:center;justify-content:center;background:transparent;border:1px solid var(--gold);color:var(--ink);padding:11px 15px;min-height:42px;font:inherit;font-size:12px;text-decoration:none;cursor:pointer}
+.kf-account-page{--account-surface:var(--raised);--account-offset:calc(var(--bar-h,0px) + var(--kiki-header-h,76px));max-width:1250px;margin:auto;padding:calc(var(--account-offset) + clamp(24px,3.5vw,48px)) clamp(18px,4vw,46px) 90px;min-height:65vh;color:var(--ink);font-family:var(--font-s,'KikiGotham',sans-serif)}
+.kf-account-page *{box-sizing:border-box}
+[data-theme='warm'] .kf-account-page{--account-surface:#fffdf8}
+.kf-account-head{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:24px}
+.kf-account-identity{display:flex;align-items:center;gap:16px;min-width:0}
+.kf-account-identity>div:last-child{min-width:0}
+.kf-account-avatar{width:62px;height:62px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;background:#211d16;color:#e6d3aa;font-size:25px;font-weight:500}
+.kf-account-page h1{font-size:clamp(27px,3.5vw,40px);font-weight:600;letter-spacing:-.045em;line-height:1.15;margin:0;overflow-wrap:anywhere}
+.kf-account-page h2{font-size:clamp(19px,2vw,25px);font-weight:600;letter-spacing:-.035em;line-height:1.2;margin:0}
+.kf-account-page p{font-size:14px;color:var(--ink-mute);line-height:1.55;margin:10px 0 16px}
+.kf-account-identity p{font-size:12px;overflow-wrap:anywhere;margin:4px 0 0}
+.kf-account-link,.kf-account-text-link{display:inline-flex;align-items:center;justify-content:center;gap:9px;color:var(--ink);font:inherit;font-size:12px;font-weight:600;text-decoration:none;cursor:pointer}
+.kf-account-link{background:var(--ink);color:var(--bg);border:1px solid transparent;border-radius:7px;padding:11px 15px;min-height:44px}
 .kf-account-link:disabled{opacity:.45;cursor:default}
-.kf-account-overview{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.kf-account-panel{padding:24px;border:1px solid var(--line);background:var(--raised);min-width:0;scroll-margin-top:120px}
-.kf-account-panel h2{margin-bottom:14px}
-.kf-account-tags{display:flex;gap:8px;flex-wrap:wrap}
-.kf-account-tags span{padding:7px 11px;background:var(--bg);border:1px solid var(--line);font-size:12px;text-transform:capitalize}
-.kf-account-searches{list-style:none;padding:0;margin:0 0 14px}
-.kf-account-searches li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0;border-bottom:1px solid var(--line2);font-size:13px;overflow-wrap:anywhere}
+.kf-account-text-link{min-height:36px;justify-content:flex-start}
+.kf-account-text-link svg,.kf-account-link svg{flex:0 0 auto;width:17px;height:17px}
+.kf-account-text-link:hover{text-decoration:underline;text-underline-offset:4px}
+.kf-account-page a:focus-visible,.kf-account-page button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.kf-account-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.kf-account-shortcuts a{display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--line2);background:var(--account-surface);border-radius:9px;min-height:53px;padding:10px;color:var(--ink);font-size:13px;font-weight:500;text-decoration:none}
+.kf-account-shortcuts a:hover{border-color:var(--gold)}
+.kf-account-shortcuts svg{color:var(--gold);flex:0 0 auto}
+.kf-account-shortcuts small{font-size:10px;font-weight:600}
+.kf-account-overview{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;align-items:stretch}
+.kf-account-profile,.kf-account-panel,.kf-account-section{scroll-margin-top:calc(var(--account-offset) + 16px)}
+.kf-account-profile{display:grid;grid-template-columns:1.2fr 1fr;min-height:250px;border-radius:14px;overflow:hidden;background:#211d16;color:#f9f4e9;isolation:isolate}
+.kf-account-profile-content{padding:clamp(20px,3vw,34px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-width:0}
+.kf-account-profile h2{font-size:clamp(23px,3vw,35px);font-weight:500;line-height:1.11;letter-spacing:-.04em}
+.kf-account-profile p{color:#ded3bd;margin:12px 0 20px}
+.kf-account-profile .kf-account-link{background:#efe5cf;color:#211d16;margin-top:3px}
+.kf-account-profile-image{position:relative;min-width:0;min-height:100%;background:#3b3024}
+.kf-account-profile-image img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.kf-account-panel{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:25px;background:var(--account-surface);border:1px solid var(--line2);border-radius:14px;min-width:0}
+.kf-account-panel-heading{display:flex;align-items:center;gap:10px}
+.kf-account-panel-heading svg{color:var(--gold);flex:0 0 auto}
+.kf-account-panel-heading h2{font-size:20px}
+.kf-account-panel p{margin:12px 0 8px}
+.kf-account-tags{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 16px}
+.kf-account-tags span{padding:5px 9px;background:#ffffff10;border:1px solid #e6d3aa55;border-radius:20px;color:#f1e3c8;font-size:11px;text-transform:capitalize}
+.kf-account-searches{list-style:none;padding:0;margin:10px 0;width:100%}
+.kf-account-searches li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 0;border-bottom:1px solid var(--line2);font-size:13px;overflow-wrap:anywhere}
 .kf-account-searches a,.kf-account-product-copy a{color:var(--ink);text-decoration:none}
+.kf-account-searches a{display:flex;gap:8px;align-items:center;min-width:0}
+.kf-account-searches svg{width:16px;flex:0 0 auto;color:var(--gold)}
 .kf-account-searches button,.kf-account-product-copy button{border:0;background:transparent;color:var(--ink-mute);font:inherit;font-size:11px;cursor:pointer;text-decoration:underline}
-.kf-account-section{margin-top:42px;scroll-margin-top:120px}
-.kf-account-section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
-.kf-account-section-head span{color:var(--ink-mute);font-size:12px}
-.kf-account-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.kf-account-product{display:flex;align-items:center;gap:14px;min-width:0;border:1px solid var(--line);padding:12px;background:var(--raised)}
-.kf-account-product-photo{display:flex;align-items:center;justify-content:center;width:110px;min-width:110px;aspect-ratio:4/5;overflow:hidden;background:var(--bg);color:var(--ink-mute);font-size:11px;text-decoration:none}
-.kf-account-product-photo img{width:100%;height:100%;object-fit:contain}
-.kf-account-product-copy{display:grid;gap:8px;min-width:0;overflow-wrap:anywhere}
+.kf-account-section{margin-top:30px}
+.kf-account-section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}
+.kf-account-section-head span{color:var(--ink-mute);font-size:12px;text-align:right}
+.kf-account-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.kf-account-product{min-width:0;overflow:hidden;border-radius:10px;border:1px solid var(--line2);background:var(--account-surface)}
+.kf-account-product-photo{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:1;overflow:hidden;background:#f4efe7;color:#615749;font-size:11px;text-decoration:none}
+.kf-account-product-photo img{display:block;width:100%;height:100%;object-fit:contain;transition:transform .25s ease}
+.kf-account-product:hover img{transform:scale(1.035)}
+.kf-account-product-copy{display:grid;gap:5px;min-width:0;overflow-wrap:anywhere;padding:12px}
 .kf-account-product-copy>span,.kf-account-product-copy small{color:var(--ink-mute);font-size:11px;line-height:1.35}
-.kf-account-product-copy>a{font-size:14px;line-height:1.45;font-weight:500}
+.kf-account-product-copy>a{font-size:14px;line-height:1.4;font-weight:600}
 .kf-account-product-copy button{text-align:left;padding:0;min-height:32px}
-.kf-account-empty,.kf-account-sync{padding:20px 24px;border:1px solid var(--line);margin-bottom:14px}
-.kf-account-guest-page{max-width:480px;margin:8vh auto;text-align:center}
-.kf-account-guest-page>a{display:block;margin-top:20px;color:var(--ink-mute)}
-@media(max-width:900px){.kf-account-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:620px){.kf-account-head{align-items:start;flex-direction:column}.kf-account-overview,.kf-account-grid{grid-template-columns:1fr}.kf-account-panel{padding:20px}.kf-account-section-head{align-items:start;flex-direction:column}.kf-account-product-photo{width:92px;min-width:92px}.kf-account-page{padding-bottom:calc(85px + env(safe-area-inset-bottom))}}
+.kf-account-empty{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px dashed var(--line);border-radius:10px}
+.kf-account-empty>svg{color:var(--gold);flex:0 0 auto}
+.kf-account-empty p{margin:0;flex:1;font-size:13px}
+.kf-account-empty .kf-account-text-link{flex:0 0 auto}
+.kf-account-sync{padding:16px 20px;border:1px solid var(--line);border-radius:10px;margin-bottom:14px}
+.kf-account-guest-page{display:grid;grid-template-columns:1fr 1fr;max-width:850px;min-height:410px;margin:16px auto;border-radius:16px;overflow:hidden;background:var(--account-surface);border:1px solid var(--line2)}
+.kf-account-guest-photo{position:relative;min-height:240px;background:#3b3024}
+.kf-account-guest-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.kf-account-guest-content{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(24px,5vw,50px)}
+.kf-account-guest-content>.kf-account-text-link{margin-top:10px}
+@media(max-width:900px){.kf-account-overview{grid-template-columns:1fr}.kf-account-profile{min-height:220px}.kf-account-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){
+.kf-account-page{padding-left:16px;padding-right:16px;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.kf-account-head{align-items:center;margin-bottom:18px;gap:8px}.kf-account-identity{gap:10px;flex:1}.kf-account-avatar{width:46px;height:46px;font-size:19px}.kf-account-head h1{font-size:24px}.kf-account-identity p{font-size:10px}.kf-account-head>.kf-account-text-link{font-size:0;flex:0 0 40px;height:40px;border:1px solid var(--line2);border-radius:50%;justify-content:center}.kf-account-head>.kf-account-text-link svg{width:20px;height:20px}
+.kf-account-shortcuts{gap:7px;margin-bottom:16px}.kf-account-shortcuts a{min-height:58px;gap:4px;flex-direction:column;font-size:11px;padding:7px 4px;position:relative}.kf-account-shortcuts small{position:absolute;top:5px;right:8px}.kf-account-shortcuts svg{width:20px;height:20px}
+.kf-account-overview{gap:12px}.kf-account-profile{grid-template-columns:1.25fr 1fr;min-height:190px;border-radius:12px}.kf-account-profile-content{padding:18px 14px}.kf-account-profile h2{font-size:23px}.kf-account-profile p{font-size:12px;margin:9px 0 12px}.kf-account-profile .kf-account-link{font-size:11px;padding:9px 10px;gap:5px;min-height:40px}.kf-account-profile .kf-account-link svg{width:15px;height:15px}
+.kf-account-panel{padding:16px;border-radius:12px}.kf-account-panel-heading h2{font-size:18px}.kf-account-panel p{font-size:12px;margin:8px 0 2px}.kf-account-section{margin-top:25px}.kf-account-section-head h2{font-size:20px}.kf-account-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kf-account-product-copy{padding:10px}.kf-account-product-copy>a{font-size:13px}.kf-account-empty{padding:11px;gap:8px}.kf-account-empty p{font-size:12px}.kf-account-empty .kf-account-text-link{font-size:11px}
+.kf-account-guest-page{grid-template-columns:1fr;margin:0}.kf-account-guest-photo{min-height:195px}.kf-account-guest-content{padding:22px}
+}
+@media(prefers-reduced-motion:reduce){.kf-account-product-photo img{transition:none}}
