@@ -1,18 +1,20 @@
-import { useState, useMemo, useEffect, useRef, Component, startTransition } from 'react'
+import { useState, useMemo, useEffect, useRef, Component } from 'react'
+import {createPortal} from 'react-dom'
 import { Link, useSearchParams, useNavigate } from 'react-router-dom'
 import Footer from '../components/Footer'
 import { useIndexProducts } from '../context/SanityProductsContext'
 import VitrinaCard from '../components/VitrinaCard'
 import { useTheme } from '../context/ThemeContext'
 import { useAuth } from '../context/AuthContext'
-import { COLECCIONES, coleccionById } from '../data/colecciones'
+import { coleccionById } from '../data/colecciones'
 import { notesLookup } from '../data/notes-lookup'
 import { norm, productMatchesQuery, scoreProduct } from '../lib/search'
 import { excludeVariantDuplicates } from '../lib/variants'
 import { promotionForProduct } from '../data/store-promotions'
 import { usePromotions } from '../context/PromotionsContext'
-import { readDiscovery, writeDiscovery, matchesDiscovery, FACETS, normalizeDiscovery } from '../lib/discovery'
-import { DiscoveryFilters, DiscoverySelection } from '../components/DiscoveryFilters'
+import { readDiscovery, writeDiscovery, matchesDiscovery, FACETS, FAMILIES, normalizeDiscovery } from '../lib/discovery'
+import { DiscoverySelection } from '../components/DiscoveryFilters'
+import {CatalogFilterPanel,CatalogToolbar,CatalogIcon,SORT_OPTIONS} from '../components/CatalogFilters'
 import SaveSearch from '../components/SaveSearch'
 import { readStoreFilters, setStoreParam, toggleStoreParam, clearStoreFilters, parsePriceRange, matchesStock } from '../lib/store-filter-state'
 import { acordesByProduct } from '../data/acordes-index'
@@ -40,101 +42,6 @@ class GridBoundary extends Component {
   }
 }
 
-const SORT_OPTIONS = [
-  { label: 'Destacados',    key: 'featured'   },
-  { label: 'Nombre A – Z',  key: 'name'       },
-  { label: 'Nombre Z – A',  key: 'name-desc'  },
-  { label: 'Precio: menor', key: 'price-asc'  },
-  { label: 'Precio: mayor', key: 'price-desc' },
-]
-
-const FilterIcon = () => (
-  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
-    <line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/>
-  </svg>
-)
-const SearchIcon = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-    <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-  </svg>
-)
-const CloseIcon = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
-    <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
-  </svg>
-)
-const ChevronIcon = ({ open }) => (
-  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"
-    style={{ transform: open ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s ease', flexShrink: 0 }}>
-    <polyline points="6 9 12 15 18 9" />
-  </svg>
-)
-
-function GoldCheckbox({ label, checked, onToggle, count }) {
-  return (
-    <button
-      onClick={onToggle}
-      type="button" aria-pressed={checked}
-      style={{
-        display: 'flex', alignItems: 'center', gap: 12,
-        background: 'none', border: 'none', cursor: 'pointer',
-        padding: '8px 0', width: '100%', textAlign: 'left',
-      }}
-    >
-      <span style={{
-        width: 15, height: 15, flexShrink: 0,
-        border: checked ? '1px solid var(--gold)' : '1px solid var(--line)',
-        background: checked ? 'var(--gold)' : 'transparent',
-        display: 'flex', alignItems: 'center', justifyContent: 'center',
-        transition: 'background 0.18s, border-color 0.18s',
-      }}>
-        {checked && (
-          <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" strokeWidth="3.5" strokeLinecap="round">
-            <polyline points="20 6 9 17 4 12"/>
-          </svg>
-        )}
-      </span>
-      <span style={{
-        fontFamily: "'KikiGotham', sans-serif", fontSize: 13, fontWeight: checked ? 400 : 300,
-        color: checked ? 'var(--ink)' : 'var(--ink-mute)',
-        letterSpacing: '0.03em', flex: 1, transition: 'color 0.18s',
-      }}>
-        {label}
-      </span>
-      {count !== undefined && (
-        <span style={{
-          fontFamily: "'KikiGotham', sans-serif", fontSize: 11,
-          color: checked ? 'var(--gold)' : 'var(--ink-faint)', transition: 'color 0.18s',
-        }}>
-          {count}
-        </span>
-      )}
-    </button>
-  )
-}
-
-const TIPO_OPTIONS = [
-  { label: 'EDP',              value: 'Eau de Parfum'     },
-  { label: 'EDT',              value: 'Eau de Toilette'   },
-  { label: 'Parfum',           value: 'Parfum'            },
-  { label: 'Elixir',           value: 'Elixir'            },
-  { label: 'Extrait de Parfum',value: 'Extrait de Parfum' },
-  { label: 'EDC',              value: 'Eau de Cologne'    },
-]
-
-const GENERO_OPTIONS = [
-  { key: null,        label: 'Todos' },
-  { key: 'Masculino', label: 'Hombre' },
-  { key: 'Femenino',  label: 'Mujer' },
-  { key: 'Unisex',    label: 'Unisex' },
-]
-
-const CATEGORIA_OPTIONS = [
-  { key: 'arabes',    label: 'Árabes' },
-  { key: 'disenador', label: 'Diseñador' },
-  { key: 'nicho',     label: 'Nicho' },
-]
-
 const COLLECTION_TILES = [
   { label: 'Árabes', tipo: 'arabes', img: '/silhouettes/mega-arabes.jpeg' },
   { label: 'Diseñador', tipo: 'disenador', img: '/silhouettes/mega-disenador.jpeg' },
@@ -148,396 +55,6 @@ const MOBILE_STORE_CATEGORIES = [
   { label: 'Unisex',    genero: 'Unisex',    tipo: null },
 ]
 
-function SidebarSection({ title, open, onToggle, children }) {
-  return (
-    <div style={{ borderBottom: '1px solid var(--line2)' }}>
-      <button
-        onClick={onToggle}
-        style={{
-          display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-          width: '100%', background: 'none', border: 'none', cursor: 'pointer',
-          padding: '16px 0', color: 'var(--ink)',
-        }}
-      >
-        <span style={{ fontFamily: "'KikiGotham', sans-serif", fontSize: 11, letterSpacing: '0.18em', textTransform: 'uppercase' }}>
-          {title}
-        </span>
-        <ChevronIcon open={open} />
-      </button>
-      {open && <div style={{ paddingBottom: 16 }}>{children}</div>}
-    </div>
-  )
-}
-
-function PriceRangeSlider({ min, max, value, onChange, step = 5 }) {
-  const [lo, hi] = value
-  const pct = v => ((v - min) / (max - min)) * 100
-
-  return (
-    <div style={{ paddingBottom: 4 }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: "'KikiGotham', sans-serif", fontSize: 11, letterSpacing: '0.04em', color: 'var(--ink-mute)', marginBottom: 14 }}>
-        <span>${lo}</span>
-        <span>${hi}{hi >= max ? '+' : ''}</span>
-      </div>
-      <div className="price-slider-track-wrap">
-        <div className="price-slider-track" />
-        <div
-          className="price-slider-fill"
-          style={{ left: `${pct(lo)}%`, right: `${100 - pct(hi)}%` }}
-        />
-        <input
-          type="range" min={min} max={max} step={step} value={lo}
-          className="price-slider-input"
-          onChange={e => onChange([Math.min(Number(e.target.value), hi - step), hi])}
-        />
-        <input
-          type="range" min={min} max={max} step={step} value={hi}
-          className="price-slider-input"
-          onChange={e => onChange([lo, Math.max(Number(e.target.value), lo + step)])}
-        />
-      </div>
-    </div>
-  )
-}
-
-function StockOptions({ stock, setStock }) {
-  return <div>
-    <GoldCheckbox label="En existencia según catálogo" checked={stock === 'available'} onToggle={() => setStock(stock === 'available' ? 'all' : 'available')} />
-    <GoldCheckbox label="Agotados" checked={stock === 'sold-out'} onToggle={() => setStock(stock === 'sold-out' ? 'all' : 'sold-out')} />
-  </div>
-}
-function BrandOptions({ pool, selectedMarcas, toggleMarca }) {
-  const [query,setQuery] = useState('')
-  const marcas = useMemo(() => [...new Set([...pool.map(p=>p.house), ...selectedMarcas])].sort((a,b)=>a.localeCompare(b,'es')), [pool,selectedMarcas])
-  const counts = useMemo(() => pool.reduce((acc,p)=>acc.set(p.house,(acc.get(p.house)||0)+1),new Map()),[pool])
-  return <div className="kf-brand-options">
-    <input type="search" aria-label="Buscar marca" placeholder="Buscar marca…" value={query} onChange={e=>setQuery(e.target.value)}/>
-    <div className="kf-discovery-options">
-      {marcas.filter(m=>norm(m).includes(norm(query))).map(m=><GoldCheckbox key={m} label={m} checked={selectedMarcas.includes(m)} onToggle={()=>toggleMarca(m)} count={counts.get(m)||0}/>)}
-      {!marcas.some(m=>norm(m).includes(norm(query))) && <p>No hay coincidencias.</p>}
-    </div>
-  </div>
-}
-function DesktopSidebar({ discoveryProps, urlGenero, urlTipo, urlColeccion, navigate, selectedMarcas, toggleMarca, selectedTipos, toggleTipo, hasFilters, clearFilters, basePool, priceRange, setPriceRange, priceBounds, stock, setStock, searchParams }) {
-  const [open, setOpen] = useState({ genero: true, categoria: true, concentracion: false, precio: true, marca: false, ocasion: false, estado: true })
-  const toggle = k => setOpen(s => ({ ...s, [k]: !s[k] }))
-
-
-  function navGenero(key) {
-    const p = setStoreParam(searchParams, 'genero', key)
-    navigate(p.toString() ? `/tienda?${p}` : '/tienda')
-  }
-
-  function navCategoria(key) {
-    const p = setStoreParam(searchParams, 'tipo', urlTipo === key ? null : key)
-    navigate(p.toString() ? `/tienda?${p}` : '/tienda')
-  }
-
-  return (
-    <div className="tienda-sidebar-filters">
-      {/* Header */}
-      <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', paddingBottom: 16, marginBottom: 4, borderBottom: '1px solid var(--line2)' }}>
-        <span style={{ fontFamily: "'KikiGotham', sans-serif", fontSize: 18, fontWeight: 200, fontStyle: 'italic', letterSpacing: '0.04em', color: 'var(--ink)' }}>
-          Filtrar
-        </span>
-        {hasFilters && (
-          <button onClick={clearFilters} style={{ fontFamily: "'KikiGotham', sans-serif", fontSize: 9, letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--gold)', background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}>
-            Limpiar
-          </button>
-        )}
-      </div>
-
-      {/* Género */}
-      <SidebarSection title="Género" open={open.genero} onToggle={() => toggle('genero')}>
-        {GENERO_OPTIONS.map(({ key, label }) => {
-          const active = urlGenero === key
-          return (
-            <button
-              key={label}
-              onClick={() => navGenero(key)}
-              style={{ display: 'flex', alignItems: 'center', gap: 10, width: '100%', background: 'none', border: 'none', cursor: 'pointer', padding: '8px 0' }}
-            >
-              <span style={{
-                width: 7, height: 7, borderRadius: '50%', flexShrink: 0, transition: 'all 0.18s',
-                background: active ? 'var(--gold)' : 'transparent',
-                border: `1px solid ${active ? 'var(--gold)' : 'var(--line)'}`,
-                boxShadow: active ? '0 0 0 2px rgba(var(--gold-rgb),0.18)' : 'none',
-              }} />
-              <span style={{ fontFamily: "'KikiGotham', sans-serif", fontSize: 13, fontWeight: active ? 400 : 300, color: active ? 'var(--ink)' : 'var(--ink-mute)', letterSpacing: '0.03em', transition: 'color 0.18s' }}>
-                {label}
-              </span>
-            </button>
-          )
-        })}
-      </SidebarSection>
-
-      {/* Categoría */}
-      <SidebarSection title="Categoría" open={open.categoria} onToggle={() => toggle('categoria')}>
-        {CATEGORIA_OPTIONS.map(({ key, label }) => (
-          <GoldCheckbox
-            key={key}
-            label={label}
-            checked={urlTipo === key}
-            onToggle={() => navCategoria(key)}
-            count={basePool.filter(p => p.categoria === key).length}
-          />
-        ))}
-      </SidebarSection>
-
-      <SidebarSection title="Disponibilidad" open={open.estado} onToggle={() => toggle('estado')}>
-        <StockOptions stock={stock} setStock={setStock} />
-      </SidebarSection>
-      {/* Concentración */}
-      <SidebarSection title="Concentración" open={open.concentracion} onToggle={() => toggle('concentracion')}>
-        {TIPO_OPTIONS.filter(opt => basePool.some(p => p.tipo === opt.value)).map(opt => (
-          <GoldCheckbox
-            key={opt.value}
-            label={opt.label}
-            checked={selectedTipos.includes(opt.value)}
-            onToggle={() => toggleTipo(opt.value)}
-            count={basePool.filter(p => p.tipo === opt.value).length}
-          />
-        ))}
-      </SidebarSection>
-
-      {/* Por ocasión */}
-      <SidebarSection title="Por ocasión" open={open.ocasion} onToggle={() => toggle('ocasion')}>
-        <select
-          value={urlColeccion || ''}
-          onChange={e => {
-            const p = setStoreParam(searchParams, 'coleccion', e.target.value || null)
-            navigate(p.toString() ? `/tienda?${p}` : '/tienda')
-          }}
-          style={{
-            width: '100%',
-            fontFamily: "'KikiGotham', sans-serif", fontSize: 11, fontWeight: 300,
-            color: urlColeccion ? 'var(--ink)' : 'var(--ink-mute)',
-            background: 'var(--raised)', border: '1px solid var(--line)',
-            padding: '8px 10px', cursor: 'pointer', outline: 'none',
-          }}
-        >
-          <option value="">Todas las ocasiones</option>
-          {COLECCIONES.map(col => (
-            <option key={col.key} value={col.key}>{col.emoji} {col.titulo}</option>
-          ))}
-        </select>
-      </SidebarSection>
-
-      {/* Precio */}
-      {priceBounds[0] < priceBounds[1] && (
-        <SidebarSection title="Precio" open={open.precio} onToggle={() => toggle('precio')}>
-          <PriceRangeSlider
-            min={priceBounds[0]} max={priceBounds[1]}
-            value={priceRange}
-            onChange={setPriceRange}
-          />
-        </SidebarSection>
-      )}
-
-      <DiscoveryFilters {...discoveryProps} />
-
-      {/* Marca */}
-      <SidebarSection title="Marca" open={open.marca} onToggle={() => toggle('marca')}>
-        <BrandOptions pool={basePool} selectedMarcas={selectedMarcas} toggleMarca={toggleMarca}/>
-      </SidebarSection>
-    </div>
-  )
-}
-
-function FilterPanel({ discoveryProps, sortBy, setSortBy, selectedMarcas, toggleMarca, selectedTipos, toggleTipo, hasFilters, clearFilters, productPool, urlTipo, urlGenero, navigate, urlColeccion, priceRange, setPriceRange, priceBounds, stock, setStock, searchParams }) {
-  function countForTipo(tipo) {
-    return productPool.filter(p => p.tipo === tipo).length
-  }
-
-  function navGenero(key) {
-    const p = setStoreParam(searchParams, 'genero', key)
-    navigate(p.toString() ? `/tienda?${p}` : '/tienda')
-  }
-
-  function RadioItem({ label, value }) {
-    const active = sortBy === value
-    return (
-      <button
-        onClick={() => startTransition(() => setSortBy(value))}
-        style={{
-          display: 'flex', alignItems: 'center', gap: 12,
-          background: 'none', border: 'none', cursor: 'pointer',
-          padding: '6px 0', width: '100%', textAlign: 'left',
-        }}
-      >
-        <span style={{
-          width: 15, height: 15, flexShrink: 0,
-          border: active ? '1px solid var(--gold)' : '1px solid var(--line)',
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          transition: 'border-color 0.18s',
-        }}>
-          {active && <span style={{ width: 6, height: 6, background: 'var(--gold)' }}/>}
-        </span>
-        <span style={{
-          fontFamily: "'KikiGotham', sans-serif", fontSize: 12, fontWeight: active ? 400 : 300,
-          color: active ? 'var(--ink)' : 'var(--ink-mute)', transition: 'color 0.18s',
-        }}>
-          {label}
-        </span>
-      </button>
-    )
-  }
-
-  const sectionLabel = (text) => (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 14 }}>
-      <span style={{ width: 18, height: 1, background: 'var(--gold)', flexShrink: 0 }}/>
-      <span style={{ fontFamily: "'KikiGotham', sans-serif", fontSize: 9, letterSpacing: '0.28em', textTransform: 'uppercase', color: 'var(--gold)' }}>
-        {text}
-      </span>
-    </div>
-  )
-
-  return (
-    <div>
-      <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: 24 }}>
-        <h2 style={{
-          fontFamily: "'KikiGotham', sans-serif", fontSize: 22,
-          fontWeight: 300, color: 'var(--ink)', fontStyle: 'italic', margin: 0,
-        }}>
-          Filtrar
-        </h2>
-        {hasFilters && (
-          <button onClick={clearFilters} style={{
-            fontFamily: "'KikiGotham', sans-serif", fontSize: 9,
-            letterSpacing: '0.15em', textTransform: 'uppercase',
-            color: 'var(--gold)', background: 'none', border: 'none', cursor: 'pointer', padding: 0,
-          }}>
-            Limpiar
-          </button>
-        )}
-      </div>
-
-      {/* Género — solo en mobile drawer */}
-      <div style={{ marginBottom: 24 }}>
-        {sectionLabel('Género')}
-        {GENERO_OPTIONS.map(({ key, label }) => {
-          const active = urlGenero === key
-          return (
-            <button key={label} onClick={() => navGenero(key)}
-              style={{ display: 'flex', alignItems: 'center', gap: 12, width: '100%', background: 'none', border: 'none', cursor: 'pointer', padding: '8px 0' }}>
-              <span style={{
-                width: 7, height: 7, borderRadius: '50%', flexShrink: 0, transition: 'all 0.18s',
-                background: active ? 'var(--gold)' : 'transparent',
-                border: `1px solid ${active ? 'var(--gold)' : 'var(--line)'}`,
-              }} />
-              <span style={{ fontFamily: "'KikiGotham', sans-serif", fontSize: 13, fontWeight: active ? 400 : 300, color: active ? 'var(--ink)' : 'var(--ink-mute)', letterSpacing: '0.03em' }}>
-                {label}
-              </span>
-            </button>
-          )
-        })}
-      </div>
-
-      <div style={{ borderTop: '1px solid var(--line2)', paddingTop: 20, marginBottom: 0 }}>
-        {sectionLabel('Ordenar')}
-        {SORT_OPTIONS.map(opt => <RadioItem key={opt.key} label={opt.label} value={opt.key}/>)}
-      </div>
-
-      <div style={{ paddingTop: 24, marginTop: 24, borderTop: '1px solid var(--line2)' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 14 }}>
-          <span style={{ width: 18, height: 1, background: 'var(--gold)', flexShrink: 0 }}/>
-          <span style={{ fontFamily: "'KikiGotham', sans-serif", fontSize: 9, letterSpacing: '0.28em', textTransform: 'uppercase', color: 'var(--gold)' }}>
-            Por ocasión
-          </span>
-        </div>
-        <select
-          value={urlColeccion || ''}
-          onChange={e => {
-            const p = setStoreParam(searchParams, 'coleccion', e.target.value || null)
-            navigate(p.toString() ? `/tienda?${p}` : '/tienda')
-          }}
-          style={{
-            width: '100%',
-            fontFamily: "'KikiGotham', sans-serif", fontSize: 12, fontWeight: 300,
-            color: urlColeccion ? 'var(--ink)' : 'var(--ink-mute)',
-            background: 'var(--raised)', border: '1px solid var(--line)',
-            padding: '9px 12px', cursor: 'pointer', outline: 'none',
-            letterSpacing: '0.03em',
-          }}
-        >
-          <option value="">Todas las ocasiones</option>
-          {COLECCIONES.map(col => (
-            <option key={col.key} value={col.key}>{col.emoji} {col.titulo}</option>
-          ))}
-        </select>
-      </div>
-
-      <div style={{ paddingTop: 24, marginTop: 24, borderTop: '1px solid var(--line2)' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16 }}>
-          <span style={{ width: 18, height: 1, background: 'var(--gold)', flexShrink: 0 }}/>
-          <span style={{ fontFamily: "'KikiGotham', sans-serif", fontSize: 9, letterSpacing: '0.28em', textTransform: 'uppercase', color: 'var(--gold)' }}>
-            Categoría
-          </span>
-        </div>
-        {[
-          { key: 'arabes',    label: 'Árabes' },
-          { key: 'nicho',     label: 'Nicho' },
-          { key: 'disenador', label: 'Diseñador' },
-        ].map(({ key, label }) => (
-          <GoldCheckbox
-            key={key}
-            label={label}
-            checked={urlTipo === key}
-            onToggle={() => {
-              const p = setStoreParam(searchParams, 'tipo', urlTipo === key ? null : key)
-              navigate(p.toString() ? `/tienda?${p}` : '/tienda')
-            }}
-            count={productPool.filter(p => p.categoria === key).length}
-          />
-        ))}
-      </div>
-
-      <div style={{ paddingTop: 24, marginTop: 24, borderTop: '1px solid var(--line2)' }}>
-        {sectionLabel('Disponibilidad')}
-        <StockOptions stock={stock} setStock={setStock} />
-      </div>
-      <div style={{ paddingTop: 24, marginTop: 24, borderTop: '1px solid var(--line2)' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16 }}>
-          <span style={{ width: 18, height: 1, background: 'var(--gold)', flexShrink: 0 }}/>
-          <span style={{ fontFamily: "'KikiGotham', sans-serif", fontSize: 9, letterSpacing: '0.28em', textTransform: 'uppercase', color: 'var(--gold)' }}>
-            Concentración
-          </span>
-        </div>
-        {TIPO_OPTIONS.filter(opt => countForTipo(opt.value) > 0).map(opt => (
-          <GoldCheckbox
-            key={opt.value}
-            label={opt.label}
-            checked={selectedTipos.includes(opt.value)}
-            onToggle={() => toggleTipo(opt.value)}
-            count={countForTipo(opt.value)}
-          />
-        ))}
-      </div>
-
-      {priceBounds[0] < priceBounds[1] && (
-        <div style={{ paddingTop: 24, marginTop: 24, borderTop: '1px solid var(--line2)' }}>
-          {sectionLabel('Precio')}
-          <PriceRangeSlider
-            min={priceBounds[0]} max={priceBounds[1]}
-            value={priceRange}
-            onChange={setPriceRange}
-          />
-        </div>
-      )}
-
-      <DiscoveryFilters {...discoveryProps} />
-      <div style={{ paddingTop: 24, marginTop: 24, borderTop: '1px solid var(--line2)' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16 }}>
-          <span style={{ width: 18, height: 1, background: 'var(--gold)', flexShrink: 0 }}/>
-          <span style={{ fontFamily: "'KikiGotham', sans-serif", fontSize: 9, letterSpacing: '0.28em', textTransform: 'uppercase', color: 'var(--gold)' }}>
-            Marca
-          </span>
-        </div>
-        <BrandOptions pool={productPool} selectedMarcas={selectedMarcas} toggleMarca={toggleMarca}/>
-      </div>
-    </div>
-  )
-}
 
 export default function Tienda() {
   const products = useIndexProducts()
@@ -581,10 +98,10 @@ export default function Tienda() {
   const setSortBy = value => setParam('orden',value==='featured'?null:value)
   const setSearchQuery = value => setParam('q', value.slice(0,160), true)
   const setStock = value => setParam('stock',value==='all'?null:value)
+  const togglePromos = () => setSearchParams(prev=>soloPromociones?setStoreParam(setStoreParam(prev,'promos',null),'promo',null):setStoreParam(prev,'promos','1'))
   const toggleMarca = value => setSearchParams(prev=>toggleStoreParam(prev,'marca',value))
   const toggleTipo = value => setSearchParams(prev=>toggleStoreParam(prev,'concentracion',value))
   const [drawerOpen, setDrawerOpen] = useState(false)
-  const [searchFocused, setSearchFocused] = useState(false)
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
   const topRef = useRef(null)
   const mountRef = useRef(true)
@@ -612,7 +129,10 @@ export default function Tienda() {
       else if (!e.shiftKey && document.activeElement===nodes.at(-1)) { e.preventDefault(); nodes[0].focus() }
     }
     document.addEventListener('keydown',keydown)
-    return () => { document.body.style.overflow = overflow; document.removeEventListener('keydown',keydown); previous?.focus?.() }
+    const desktop=window.matchMedia('(min-width:1024px)')
+    const closeOnDesktop=e=>{if(e.matches)setDrawerOpen(false)}
+    desktop.addEventListener('change',closeOnDesktop)
+    return () => { document.body.style.overflow = overflow; document.removeEventListener('keydown',keydown); desktop.removeEventListener('change',closeOnDesktop); previous?.focus?.() }
   }, [drawerOpen])
   const requestedPromotion = searchParams.get('promo') || null
   const urlGenero = searchParams.get('genero') || null
@@ -717,9 +237,8 @@ export default function Tienda() {
     urlGenero ? LABEL_MAP[urlGenero]  : null,
   ].filter(Boolean).join(' · ') || 'Fragancias'
 
-  const discoveryProps = { pool: contextPool, filters: discovery, onToggle: toggleDiscovery }
-  const filterProps = { discoveryProps, sortBy, setSortBy, selectedMarcas, toggleMarca, selectedTipos, toggleTipo, hasFilters, clearFilters, productPool: basePool, urlTipo, urlGenero, navigate, urlColeccion, priceRange, setPriceRange: handlePriceChange, priceBounds, stock, setStock, searchParams }
-  const sidebarProps = { discoveryProps, urlGenero, urlTipo, urlColeccion, navigate, selectedMarcas, toggleMarca, selectedTipos, toggleTipo, hasFilters, clearFilters, basePool, priceRange, setPriceRange: handlePriceChange, priceBounds, stock, setStock, searchParams }
+  const panelProps = {pool:basePool,discoveryPool:contextPool,discovery,onToggleDiscovery:toggleDiscovery,selectedMarcas,toggleMarca,selectedTipos,toggleTipo,urlGenero,urlTipo,urlColeccion,setParam,priceRange,priceBounds,setPriceRange:handlePriceChange,stock,setStock,promos:soloPromociones,togglePromos,hasFilters,clearFilters,filterCount:activeFilterCount,resultCount:filtered.length}
+  const activeChips=[...basicChips,...Object.entries(discovery).flatMap(([key,values])=>values.map(value=>({key:key+':'+value,label:key==='familia'?FAMILIES.find(f=>f[0]===value)?.[1]||value:key==='volumen'?value+' ml':value,onRemove:()=>toggleDiscovery(key,value)})))]
 
   const visibleProducts = filtered.slice(0, visibleCount)
   const hasMore = visibleCount < filtered.length
@@ -796,86 +315,15 @@ export default function Tienda() {
 
             {/* === SIDEBAR DESKTOP === */}
             <aside className="tienda-sidebar-desktop">
-              <DesktopSidebar {...sidebarProps} />
+              <CatalogFilterPanel {...panelProps} />
             </aside>
 
             {/* === CONTENIDO PRINCIPAL === */}
             <div className="tienda-main">
 
-              {/* Barra superior — desktop */}
-              <div className="tienda-topbar-desktop tienda-main-pad">
-                <span style={{ fontFamily: "'KikiGotham', sans-serif", fontSize: 12, color: 'var(--ink-mute)', letterSpacing: '0.05em' }}>
-                  {filtered.length} {filtered.length === 1 ? 'fragancia' : 'fragancias'}
-                </span>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                  <span style={{ fontFamily: "'KikiGotham', sans-serif", fontSize: 9, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--ink-faint)' }}>
-                    Ordenar
-                  </span>
-                  <select
-                    value={sortBy}
-                    onChange={e => setSortBy(e.target.value)}
-                    style={{
-                      fontFamily: "'KikiGotham', sans-serif", fontSize: 11, fontWeight: 300,
-                      color: 'var(--ink)', background: 'var(--raised)',
-                      border: '1px solid var(--line)', padding: '6px 10px',
-                      cursor: 'pointer', outline: 'none', letterSpacing: '0.03em',
-                    }}
-                  >
-                    {SORT_OPTIONS.map(opt => <option key={opt.key} value={opt.key}>{opt.label}</option>)}
-                  </select>
-                </div>
-              </div>
-
-              {/* Barra Filtrar | Ordenar — mobile */}
-              <div className="tienda-mobile-bar tienda-mobile-only">
-                <button
-                  className="tienda-mobile-bar-btn"
-                  onClick={() => setDrawerOpen(true)}
-                >
-                  <FilterIcon />
-                  <span>Filtrar</span>
-                  {activeFilterCount > 0 && (
-                    <span className="tienda-mobile-bar-badge">{activeFilterCount}</span>
-                  )}
-                </button>
-                <div className="tienda-mobile-bar-sep" />
-                <div className="tienda-mobile-bar-sort">
-                  <span className="tienda-mobile-bar-sort-label">Ordenar</span>
-                  <ChevronIcon open={false} />
-                  <select
-                    value={sortBy}
-                    onChange={e => setSortBy(e.target.value)}
-                    className="tienda-mobile-bar-sort-select"
-                  >
-                    {SORT_OPTIONS.map(opt => <option key={opt.key} value={opt.key}>{opt.label}</option>)}
-                  </select>
-                </div>
-              </div>
-
-              {/* Conteo — mobile */}
-              <div className="tienda-mobile-context tienda-mobile-only">
-                <span style={{ fontFamily: "'KikiGotham', sans-serif", fontSize: 11, color: 'var(--ink-faint)', letterSpacing: '0.05em' }}>
-                  {filtered.length} {filtered.length === 1 ? 'fragancia' : 'fragancias'}
-                  {sectionTitle !== 'Fragancias' && ` · ${sectionTitle}`}
-                </span>
-              </div>
-
-              {/* Promociones reales: filtro separado de precios individuales en divisas */}
-              <div className="tienda-promo-row tienda-main-pad">
-                <button
-                  type="button"
-                  className="tienda-promo-toggle"
-                  aria-pressed={soloPromociones}
-                  onClick={() => {
-                    const next = !soloPromociones
-                    const params = new URLSearchParams(searchParams)
-                    if (next) params.set('promos', '1')
-                    else { params.delete('promos'); params.delete('promo') }
-                    setSearchParams(params, { replace: true })
-                  }}
-                >En promoción</button>
-                <span className="tienda-promo-note">Combos seleccionados · Pago en divisas</span>
-                <Link to="/promociones" className="tienda-promo-all">Ver promociones</Link>
+              <div className="tienda-main-pad">
+                <CatalogToolbar query={searchQuery} setQuery={setSearchQuery} sort={sortBy} setSort={setSortBy} count={filtered.length} activeCount={activeFilterCount} onOpen={()=>setDrawerOpen(true)} stock={stock} setStock={setStock} promos={soloPromociones} togglePromos={togglePromos} discovery={discovery} onToggleDiscovery={toggleDiscovery}/>
+                <div className="kf-catalog-promo-caption"><span>{soloPromociones?'Combos seleccionados · Pago en divisas':''}</span><Link to="/promociones">Ver promociones</Link></div>
               </div>
 
               {/* Banner colección activa */}
@@ -888,51 +336,12 @@ export default function Tienda() {
                 </div>
               )}
 
-              {/* Buscador */}
-              <div
-                className="tienda-pad tienda-search-desktop"
-                style={{ marginBottom: 28, animation: 'vitrina-fadein 0.4s cubic-bezier(0.22,1,0.36,1) 0.1s both' }}
-              >
-                <div style={{
-                  display: 'flex', alignItems: 'center',
-                  border: `1px solid ${searchFocused ? 'var(--gold)' : 'rgba(var(--gold-rgb),0.3)'}`,
-                  background: 'var(--raised)', padding: '0 16px', gap: 12,
-                  transition: 'border-color 0.2s',
-                }}>
-                  <span style={{ color: searchFocused ? 'var(--gold)' : 'var(--ink-faint)', display: 'flex', flexShrink: 0, transition: 'color 0.2s' }}>
-                    <SearchIcon />
-                  </span>
-                  <input
-                    type="text"
-                    placeholder="Buscar por perfume, marca o nota…"
-                    value={searchQuery}
-                    onChange={e => setSearchQuery(e.target.value)}
-                    onFocus={() => setSearchFocused(true)}
-                    onBlur={() => setSearchFocused(false)}
-                    style={{
-                      flex: 1, fontFamily: "'KikiGotham', sans-serif", fontSize: 13, fontWeight: 300,
-                      color: 'var(--ink)', background: 'none', border: 'none', outline: 'none',
-                      padding: '12px 0', letterSpacing: '0.02em',
-                    }}
-                  />
-                  {searchQuery && (
-                    <button
-                      onClick={() => setSearchQuery('')}
-                      style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--ink-faint)', display: 'flex', padding: 4 }}
-                      aria-label="Limpiar búsqueda"
-                    >
-                      <CloseIcon />
-                    </button>
-                  )}
-                </div>
-              </div>
-
               <div ref={profileRef} id="perfil-olfativo" className="tienda-main-pad">
                 {hasFilters && <div className="kf-discovery-chips kf-store-active" aria-label="Filtros activos">
-                  {basicChips.map(chip=><button type="button" key={chip.key} aria-label={'Quitar '+chip.label} onClick={chip.onRemove}>{chip.label} ×</button>)}
+                  {activeChips.map(chip=><button type="button" key={chip.key} aria-label={'Quitar '+chip.label} onClick={chip.onRemove}>{chip.label} ×</button>)}
                   <button type="button" onClick={clearFilters}>Limpiar todo</button>
                 </div>}
-                <DiscoverySelection key={session?.user?.id || 'guest'} filters={discovery} onToggle={toggleDiscovery} onApply={applyDiscovery} session={session} />
+                <DiscoverySelection showChips={false} key={session?.user?.id || 'guest'} filters={discovery} onToggle={toggleDiscovery} onApply={applyDiscovery} session={session} />
                 <SaveSearch key={session?.user?.id || 'guest'} session={session} query={searchParams.toString()} />
               </div>
 
@@ -1003,66 +412,18 @@ export default function Tienda() {
 
       <Footer />
 
-      {/* Backdrop drawer (mobile) */}
-      <div
-        onClick={() => setDrawerOpen(false)}
-        style={{
-          position: 'fixed', inset: 0,
-          background: 'rgba(0,0,0,0.6)',
-          zIndex: 99,
-          opacity: drawerOpen ? 1 : 0,
-          pointerEvents: drawerOpen ? 'auto' : 'none',
-          transition: 'opacity 0.25s ease',
-        }}
-      />
-
-      {/* Drawer de filtros (mobile) */}
-      <div ref={filterDrawerRef} role="dialog" aria-modal={drawerOpen || undefined} aria-label="Filtros del catálogo" inert={!drawerOpen}
-        style={{
-          position: 'fixed', top: 0, left: 0, bottom: 0,
-          width: 300, maxWidth: '88vw',
-          background: C.bg, zIndex: 100,
-          display: 'flex', flexDirection: 'column',
-          transform: drawerOpen ? 'translateX(0)' : 'translateX(-100%)',
-          transition: 'transform 0.32s cubic-bezier(0.4, 0, 0.2, 1)',
-        }}
-      >
-        <div style={{
-          display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-          padding: '0 20px', height: 60,
-          borderBottom: '1px solid var(--line2)', flexShrink: 0,
-        }}>
-          <span style={{ fontFamily: "'KikiGotham', sans-serif", fontSize: 22, fontStyle: 'italic', color: 'var(--ink)', fontWeight: 300 }}>
-            Filtros
-          </span>
-          <button
-            onClick={() => setDrawerOpen(false)}
-            aria-label="Cerrar filtros"
-            style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--ink-mute)', padding: 4, display: 'flex' }}
-          >
-            <CloseIcon />
-          </button>
-        </div>
-
-        <div style={{ flex: 1, overflowY: 'auto', padding: '20px 20px' }}>
-          <label className="kf-mobile-filter-search">Buscar perfume<input type="search" value={searchQuery} onChange={e=>setSearchQuery(e.target.value)} placeholder="Nombre, marca o nota…"/></label>
-          <FilterPanel {...filterProps} />
-        </div>
-
-        <div style={{ padding: '16px 20px calc(16px + env(safe-area-inset-bottom, 0px))', borderTop: '1px solid var(--line2)', flexShrink: 0 }}>
-          <button
-            onClick={() => setDrawerOpen(false)}
-            style={{
-              width: '100%', background: 'var(--gold)', color: '#0A0A0A', border: 'none',
-              padding: 14, fontFamily: "'KikiGotham', sans-serif",
-              fontSize: 11, letterSpacing: '0.2em', textTransform: 'uppercase',
-              fontWeight: 300, cursor: 'pointer',
-            }}
-          >
-            Ver {filtered.length} resultados
-          </button>
-        </div>
-      </div>
+      {drawerOpen&&createPortal(<>
+        <div className="kf-filter-shade" aria-hidden="true" onClick={()=>setDrawerOpen(false)}/>
+        <section className="kf-filter-sheet" ref={filterDrawerRef} role="dialog" aria-modal="true" aria-labelledby="kf-filter-sheet-title">
+          <div className="kf-filter-sheet-handle" aria-hidden="true"/>
+          <header className="kf-filter-sheet-heading"><div><h2 id="kf-filter-sheet-title">Filtros</h2><p>{activeFilterCount?activeFilterCount+' seleccionados':'Personaliza tu búsqueda'}</p></div><button type="button" className="kf-filter-close" aria-label="Cerrar filtros" onClick={()=>setDrawerOpen(false)}><CatalogIcon name="close" size={21}/></button></header>
+          <div className="kf-filter-sheet-scroll"><CatalogFilterPanel {...panelProps} mobile/></div>
+          <footer className="kf-filter-sheet-footer">
+            <button type="button" className="kf-filter-reset" disabled={!hasFilters} onClick={clearFilters}>Limpiar todo</button>
+            <button type="button" className="kf-filter-show-results" onClick={()=>setDrawerOpen(false)}>Ver {filtered.length} {filtered.length===1?'fragancia':'fragancias'}</button>
+          </footer>
+        </section>
+      </>,document.body)}
     </>
   )
 }

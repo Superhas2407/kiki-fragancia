@@ -24,7 +24,7 @@ export function DiscoveryFilters({ pool, filters, onToggle }) {
   </section>
 }
 
-export function DiscoverySelection({ filters, onToggle, session, onApply }) {
+export function DiscoverySelection({ filters, onToggle, session, onApply, showChips=true }) {
   const [status,setStatus] = useState('')
   const [busy,setBusy] = useState(false)
   const active = Object.entries(filters).flatMap(([key,values])=>values.map(value=>({key,value,label:key==='familia'?(FAMILIES.find(f=>f[0]===value)?.[1]||value):value})))
@@ -40,8 +40,9 @@ export function DiscoverySelection({ filters, onToggle, session, onApply }) {
     } catch { setStatus('No pudimos guardar tus preferencias. Inténtalo de nuevo.') }
     finally { setBusy(false) }
   }
+  if (!session && (!showChips || !active.length)) return null
   return <div className="kf-discovery-selection">
-    {active.length > 0 && <div className="kf-discovery-chips" aria-label="Filtros de descubrimiento activos">{active.map(({key,value,label})=><button type="button" key={key+':'+value} aria-label={'Quitar filtro '+value} onClick={()=>onToggle(key,value)}>{label}{key==='volumen'?' ml':''} ×</button>)}</div>}
+    {showChips && active.length > 0 && <div className="kf-discovery-chips" aria-label="Filtros de descubrimiento activos">{active.map(({key,value,label})=><button type="button" key={key+':'+value} aria-label={'Quitar filtro '+value} onClick={()=>onToggle(key,value)}>{label}{key==='volumen'?' ml':''} ×</button>)}</div>}
     {session && <div className="kf-discovery-profile">
       <strong>Mi selección olfativa</strong>
       <div>
