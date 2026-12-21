@@ -259,15 +259,16 @@ export default function KikiDeskPage() {
   }
 
   return (
-    <div style={styles.page}>
-      <div style={styles.card}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 4 }}>
-          <p style={styles.eyebrow}>kiki fragancia</p>
-          <button onClick={handleLogout} style={{ background: 'none', border: 'none', color: 'var(--ink-faint)', fontSize: 10, letterSpacing: '0.15em', textTransform: 'uppercase', cursor: 'pointer', padding: 0 }}>
-            Cerrar sesión
-          </button>
-        </div>
-        <h1 style={styles.title}>Resumen</h1>
+    <div className="kd-shell">
+      <header className="kd-topbar">
+        <div className="kd-brand"><img src="/logo vector letras.svg" alt="Kiki Fragancia" /><span>Desk</span></div>
+        <button type="button" className="kd-logout" onClick={handleLogout}>Cerrar sesión ↗</button>
+      </header>
+      <div className="kd-workspace">
+        <aside className="kd-sidebar"><nav aria-label="Módulos de Kiki Desk"><a href="#kd-resumen">Resumen</a><a href="#kd-tasa">Tasa de cambio</a><a href="#kd-oferta">Oferta del día</a><a href="#kd-productos">Productos</a></nav></aside>
+        <main className="kd-main">
+          <section id="kd-resumen" className="kd-overview"><h1>Kiki Desk</h1><p>Resumen del catálogo y gestión comercial</p>
+        
 
         <div style={styles.statsGrid}>
           <div style={styles.statTile}>
@@ -288,9 +289,10 @@ export default function KikiDeskPage() {
           </div>
         </div>
 
-        <div style={styles.divider} />
-
-        <h1 style={styles.title}>Tasa de cambio</h1>
+          </section>
+          <div className="kd-modules">
+          <section id="kd-tasa" className="kd-module">
+          <h2 style={styles.title}>Tasa de cambio</h2>
 
         <div style={styles.statusBox}>
           {info ? (
@@ -343,9 +345,9 @@ export default function KikiDeskPage() {
           </p>
         )}
 
-        <div style={styles.divider} />
-
-        <h1 style={styles.title}>Oferta del día</h1>
+          </section>
+          <section id="kd-oferta" className="kd-module">
+          <h2 style={styles.title}>Oferta del día</h2>
 
         <div style={styles.statusBox}>
           {ofertaInfo && ofertaProduct && !ofertaExpired ? (
@@ -379,7 +381,7 @@ export default function KikiDeskPage() {
                   <button
                     onClick={handleClearPrecioPromo}
                     disabled={ofertaSaving}
-                    style={{ background: 'none', border: 'none', color: 'var(--ink-faint)', fontSize: 10, letterSpacing: '0.08em', textTransform: 'uppercase', cursor: 'pointer', padding: 0, marginTop: 8 }}
+                    style={{ background: 'none', border: 'none', color: 'var(--ink-faint)', fontSize: 12, letterSpacing: '0.08em', textTransform: 'none', cursor: 'pointer', padding: 0, marginTop: 8 }}
                   >
                     Quitar precio promo (volver al normal)
                   </button>
@@ -464,9 +466,9 @@ export default function KikiDeskPage() {
           </div>
         )}
 
-        <div style={styles.divider} />
-
-        <h1 style={styles.title}>Gestión de productos</h1>
+          </section>
+          <section id="kd-productos" className="kd-module kd-module-products">
+          <h2 style={styles.title}>Gestión de productos</h2>
 
         <label style={styles.label}>Buscar producto (casa o nombre)</label>
         <input
@@ -527,6 +529,9 @@ export default function KikiDeskPage() {
             {prodMsg.text}
           </p>
         )}
+          </section>
+          </div>
+        </main>
       </div>
     </div>
   )
@@ -546,50 +551,51 @@ const styles = {
     height: 'fit-content',
     background: 'var(--raised)',
     border: '1px solid var(--line)',
-    borderRadius: 4,
+    borderRadius: 9,
     padding: '40px 36px',
     boxShadow: 'var(--shadow)',
   },
   eyebrow: {
-    fontFamily: 'var(--font-s, sans-serif)',
-    fontSize: 10,
+    fontFamily: 'var(--kf-retail-font)',
+    fontSize: 12,
     letterSpacing: '0.22em',
-    textTransform: 'uppercase',
+    textTransform: 'none',
     color: 'var(--gold)',
     margin: '0 0 12px',
   },
   title: {
-    fontFamily: 'var(--font-d, serif)',
-    fontStyle: 'italic',
-    fontSize: 28,
-    fontWeight: 400,
+    fontFamily: 'var(--kf-retail-font)',
+    fontStyle: 'normal',
+    fontSize: 22,
+    fontWeight: 650,
     color: 'var(--ink)',
-    margin: '0 0 28px',
+    margin: '0 0 20px',
   },
   statsGrid: {
     display: 'grid',
-    gridTemplateColumns: 'repeat(4, 1fr)',
-    gap: 8,
-    marginBottom: 28,
+    gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))',
+    gap: 12,
+    marginBottom: 0,
   },
   statTile: {
     background: 'var(--chip)',
     border: '1px solid var(--line2)',
-    borderRadius: 4,
-    padding: '12px 6px',
-    textAlign: 'center',
+    borderRadius: 9,
+    padding: '20px 16px',
+    textAlign: 'left',
   },
   statTileNum: {
-    fontFamily: 'var(--font-d, serif)',
-    fontSize: 22,
+    fontFamily: 'var(--kf-retail-font)',
+    fontSize: 30,
+    fontWeight: 650,
     color: 'var(--gold)',
     margin: '0 0 2px',
   },
   statTileLabel: {
-    fontFamily: 'var(--font-s, sans-serif)',
-    fontSize: 9,
+    fontFamily: 'var(--kf-retail-font)',
+    fontSize: 12,
     letterSpacing: '0.06em',
-    textTransform: 'uppercase',
+    textTransform: 'none',
     color: 'var(--ink-faint)',
     margin: 0,
   },
@@ -599,7 +605,7 @@ const styles = {
     gap: 12,
     background: 'var(--chip)',
     border: '1px solid var(--line2)',
-    borderRadius: 4,
+    borderRadius: 9,
     padding: '16px 18px',
     marginBottom: 28,
   },
@@ -612,15 +618,15 @@ const styles = {
     flexShrink: 0,
   }),
   statusLabel: {
-    fontFamily: 'var(--font-s, sans-serif)',
-    fontSize: 10,
-    letterSpacing: '0.15em',
-    textTransform: 'uppercase',
+    fontFamily: 'var(--kf-retail-font)',
+    fontSize: 12,
+    letterSpacing: '0',
+    textTransform: 'none',
     color: 'var(--ink-faint)',
     margin: '0 0 4px',
   },
   statusValue: {
-    fontFamily: 'var(--font-d, serif)',
+    fontFamily: 'var(--kf-retail-font)',
     fontSize: 22,
     color: 'var(--ink)',
     margin: '0 0 2px',
@@ -630,8 +636,8 @@ const styles = {
     color: 'var(--ink-faint)',
   },
   statusMeta: {
-    fontFamily: 'var(--font-s, sans-serif)',
-    fontSize: 11,
+    fontFamily: 'var(--kf-retail-font)',
+    fontSize: 12,
     color: 'var(--ink-faint)',
     margin: 0,
   },
@@ -640,10 +646,10 @@ const styles = {
   },
   label: {
     display: 'block',
-    fontFamily: 'var(--font-s, sans-serif)',
-    fontSize: 10,
-    letterSpacing: '0.15em',
-    textTransform: 'uppercase',
+    fontFamily: 'var(--kf-retail-font)',
+    fontSize: 12,
+    letterSpacing: '0',
+    textTransform: 'none',
     color: 'var(--ink-faint)',
     marginBottom: 8,
   },
@@ -653,11 +659,12 @@ const styles = {
   },
   input: {
     flex: 1,
+    minWidth: 0,
     background: 'var(--chip)',
     border: '1px solid var(--line)',
-    borderRadius: 3,
+    borderRadius: 7,
     padding: '10px 14px',
-    fontFamily: 'var(--font-s, sans-serif)',
+    fontFamily: 'var(--kf-retail-font)',
     fontSize: 15,
     color: 'var(--ink)',
     outline: 'none',
@@ -666,12 +673,12 @@ const styles = {
     background: 'var(--gold)',
     color: 'var(--gold-fill-ink)',
     border: 'none',
-    borderRadius: 3,
-    padding: '10px 20px',
-    fontFamily: 'var(--font-s, sans-serif)',
-    fontSize: 10,
-    letterSpacing: '0.15em',
-    textTransform: 'uppercase',
+    borderRadius: 7,
+    padding: '12px 16px',
+    fontFamily: 'var(--kf-retail-font)',
+    fontSize: 12,
+    letterSpacing: '0',
+    textTransform: 'none',
     cursor: 'pointer',
     fontWeight: 600,
   },
@@ -679,19 +686,19 @@ const styles = {
     width: '100%',
     background: 'transparent',
     border: '1px solid var(--line2)',
-    borderRadius: 3,
+    borderRadius: 7,
     padding: '10px 20px',
-    fontFamily: 'var(--font-s, sans-serif)',
-    fontSize: 10,
-    letterSpacing: '0.15em',
-    textTransform: 'uppercase',
+    fontFamily: 'var(--kf-retail-font)',
+    fontSize: 12,
+    letterSpacing: '0',
+    textTransform: 'none',
     color: 'var(--ink-faint)',
     cursor: 'pointer',
     marginBottom: 12,
   },
   msg: {
-    fontFamily: 'var(--font-s, sans-serif)',
-    fontSize: 11,
+    fontFamily: 'var(--kf-retail-font)',
+    fontSize: 12,
     letterSpacing: '0.1em',
     marginTop: 12,
     textAlign: 'center',
@@ -703,7 +710,7 @@ const styles = {
   },
   resultsBox: {
     border: '1px solid var(--line)',
-    borderRadius: 3,
+    borderRadius: 7,
     overflow: 'hidden',
     marginBottom: 12,
   },
@@ -717,7 +724,7 @@ const styles = {
     border: 'none',
     borderBottom: '1px solid var(--line2)',
     padding: '10px 14px',
-    fontFamily: 'var(--font-s, sans-serif)',
+    fontFamily: 'var(--kf-retail-font)',
     fontSize: 13,
     color: 'var(--ink)',
     cursor: 'pointer',
@@ -725,12 +732,12 @@ const styles = {
   },
   resultMeta: {
     flexShrink: 0,
-    fontSize: 10,
+    fontSize: 12,
     color: 'var(--ink-faint)',
   },
   historyBox: {
     border: '1px solid var(--line2)',
-    borderRadius: 3,
+    borderRadius: 7,
     overflow: 'hidden',
   },
   historyItem: {
@@ -739,7 +746,7 @@ const styles = {
     gap: 8,
     padding: '8px 12px',
     borderBottom: '1px solid var(--line2)',
-    fontFamily: 'var(--font-s, sans-serif)',
+    fontFamily: 'var(--kf-retail-font)',
     fontSize: 12,
   },
   historyName: {
@@ -751,6 +758,6 @@ const styles = {
   historyDate: {
     flexShrink: 0,
     color: 'var(--ink-faint)',
-    fontSize: 10,
+    fontSize: 12,
   },
 }

@@ -137,6 +137,7 @@ export default function Header() {
   const [activeSuggestion, setActiveSuggestion] = useState(-1)
   const [megaOpen, setMegaOpen] = useState(false)
   const [authOpen, setAuthOpen] = useState(false)
+  const [authInitialTab, setAuthInitialTab] = useState('login')
   const [userMenuOpen, setUserMenuOpen] = useState(false)
   const searchInputRef = useRef(null)
   const megaTimer = useRef(null)
@@ -310,7 +311,7 @@ export default function Header() {
             <span className="header-mobile-hide"><WishlistButton /></span>
             <span className="header-mobile-hide" style={{ position: 'relative' }}>
               <button
-                onClick={() => session ? setUserMenuOpen(v => !v) : setAuthOpen(true)}
+                onClick={() => session ? setUserMenuOpen(v => !v) : (setAuthInitialTab('login'), setAuthOpen(true))}
                 aria-label={session ? 'Mi cuenta' : 'Iniciar sesión'}
                 className="header-icon-btn"
                 style={{ background: 'none', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '4px', minHeight: 44, transition: 'color .2s' }}
@@ -323,22 +324,9 @@ export default function Header() {
                 </svg>
               </button>
               {userMenuOpen && session && (
-                <div style={{
-                  position: 'absolute', top: '100%', right: 0, marginTop: 8,
-                  background: '#0F0D0A', border: '1px solid rgba(var(--gold-rgb),0.15)',
-                  padding: '8px 0', minWidth: 180, zIndex: 50,
-                }}>
-                  <p style={{ padding: '8px 16px', color: 'rgba(247,242,234,0.45)', fontSize: 10, letterSpacing: '0.1em' }}>
-                    {session.user.email}
-                  </p>
-                  <div style={{ height: 1, background: 'rgba(var(--gold-rgb),0.1)', margin: '4px 0' }} />
-                  <button onClick={async () => { await (await getSupabase()).auth.signOut(); setUserMenuOpen(false) }} style={{
-                    width: '100%', padding: '8px 16px', background: 'none', border: 'none',
-                    color: '#F7F2EA', fontSize: 11, textAlign: 'left', cursor: 'pointer',
-                    letterSpacing: '0.05em',
-                  }}>
-                    Cerrar sesión
-                  </button>
+                <div className="kf-account-popover">
+                  <strong>Mi cuenta</strong><p>{session.user.email}</p>
+                  <button onClick={async () => { await (await getSupabase()).auth.signOut(); setUserMenuOpen(false) }}>Cerrar sesión</button>
                 </div>
               )}
             </span>
@@ -392,13 +380,13 @@ export default function Header() {
       {menuOpen && <div className="mobile-account-backdrop" onClick={() => setMenuOpen(false)}>
         <section ref={accountSheetRef} className="mobile-account-sheet" role="dialog" aria-modal="true" aria-label="Cuenta y preferencias" onClick={e => e.stopPropagation()}>
           <div className="mobile-account-heading">
-            <h2>Cuenta y preferencias</h2>
+            <h2>Mi cuenta</h2>
             <button type="button" onClick={() => setMenuOpen(false)} className="mobile-account-close" aria-label="Cerrar"><CloseIcon /></button>
           </div>
           {session ? <>
             <p className="mobile-account-email">{session.user.email}</p>
             <button className="mobile-account-primary" onClick={async () => { await (await getSupabase()).auth.signOut(); setMenuOpen(false) }}>Cerrar sesión</button>
-          </> : <button className="mobile-account-primary" onClick={() => { setMenuOpen(false); setAuthOpen(true) }}>Iniciar sesión</button>}
+          </> : <div className="kf-account-guest"><p>Guarda tus favoritos y accede a ellos desde cualquier dispositivo.</p><button className="mobile-account-primary" onClick={() => { setMenuOpen(false); setAuthInitialTab('login'); setAuthOpen(true) }}>Iniciar sesión</button><button className="kf-account-register" onClick={() => { setMenuOpen(false); setAuthInitialTab('register'); setAuthOpen(true) }}>Crear cuenta</button></div>}
           <div className="mobile-account-setting">
             <span>Apariencia</span>
             <button className="mobile-account-theme" onClick={toggle}>{theme === 'dark' ? '☀ Modo claro' : '☾ Modo oscuro'}</button>
@@ -509,7 +497,7 @@ export default function Header() {
         </div>
         </>
       )}
-      {(authOpen || authModalOpen) && <Suspense fallback={null}><AuthModal open onClose={() => { setAuthOpen(false); setAuthModalOpen(false) }} /></Suspense>}
+      {(authOpen || authModalOpen) && <Suspense fallback={null}><AuthModal open initialTab={authOpen ? authInitialTab : 'login'} onClose={() => { setAuthOpen(false); setAuthModalOpen(false) }} /></Suspense>}
     </>
   )
 }
