@@ -44,7 +44,7 @@ function MetaPixel() {
     b.head.appendChild(t)
     window.fbq('init', '1276910773324685')
     window.fbq('track', 'PageView')
-  }, [consent]
+  }, [consent])
   return null
 }
 
