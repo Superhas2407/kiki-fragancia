@@ -11,10 +11,11 @@ import {toSlug} from '../lib/slugs'
 import {writeDiscovery} from '../lib/discovery'
 import {cleanPreferences} from '../lib/customer-discovery'
 import Footer from '../components/Footer'
+import CustomerCollection from '../components/CustomerCollection'
 import './MyAccount.css'
 
 function AccountIcon({name}){
-  const paths={heart:<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>,bookmark:<path d="M6 4h12v17l-6-4-6 4z"/>,profile:<><circle cx="12" cy="8" r="3"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></>,arrow:<path d="M4 12h15m-6-6 6 6-6 6"/>,search:<><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></>}
+  const paths={bottle:<><path d="M9 3h6v4H9zM10 7v2m4-2v2M7 9h10a3 3 0 0 1 3 3v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a3 3 0 0 1 3-3z"/><path d="M9 14h6v3H9z"/></>,heart:<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>,bookmark:<path d="M6 4h12v17l-6-4-6 4z"/>,profile:<><circle cx="12" cy="8" r="3"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></>,arrow:<path d="M4 12h15m-6-6 6 6-6 6"/>,search:<><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></>}
   return <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>
 }
 function ProductTile({product,detail,onRemove,disabled}){
@@ -59,6 +60,7 @@ function CustomerPanel({session}){
       <Link className="kf-account-text-link" to="/tienda">Explorar fragancias <AccountIcon name="arrow"/></Link>
     </header>
     <nav className="kf-account-shortcuts" aria-label="Mi cuenta">
+      <a href="#coleccion"><AccountIcon name="bottle"/><span>Colección</span></a>
       <a href="#preferencias"><AccountIcon name="profile"/><span>Mi perfil</span></a>
       <a href="#favoritos"><AccountIcon name="heart"/><span>Favoritos</span>{wish.status==='ready'&&wish.ids.length>0&&<small>{wish.ids.length}</small>}</a>
       <a href="#busquedas"><AccountIcon name="bookmark"/><span>Búsquedas</span>{saved.length>0&&<small>{saved.length}</small>}</a>
@@ -77,6 +79,7 @@ function CustomerPanel({session}){
         {status&&<p role="status">{status}</p>}
       </section>
     </div>
+    <CustomerCollection session={session} products={products}/>
     <section className="kf-account-section" id="favoritos"><div className="kf-account-section-head"><h2>Mis favoritos</h2>{wish.status==='ready'&&wish.ids.length>0&&<span>{wish.ids.length} guardados</span>}</div>
       {wish.status==='loading'?<p>Cargando tus favoritos…</p>:wish.status==='error'?<button className="kf-account-link" type="button" onClick={wish.retry}>Reintentar carga</button>:null}
       {wish.error&&<p role="alert">{wish.error}</p>}

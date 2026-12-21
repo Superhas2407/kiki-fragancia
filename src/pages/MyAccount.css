@@ -16,7 +16,7 @@
 .kf-account-text-link svg,.kf-account-link svg{flex:0 0 auto;width:17px;height:17px}
 .kf-account-text-link:hover{text-decoration:underline;text-underline-offset:4px}
 .kf-account-page a:focus-visible,.kf-account-page button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.kf-account-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.kf-account-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:22px}
 .kf-account-shortcuts a{display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--line2);background:var(--account-surface);border-radius:9px;min-height:53px;padding:10px;color:var(--ink);font-size:13px;font-weight:500;text-decoration:none}
 .kf-account-shortcuts a:hover{border-color:var(--gold)}
 .kf-account-shortcuts svg{color:var(--gold);flex:0 0 auto}
@@ -69,7 +69,7 @@
 @media(max-width:620px){
 .kf-account-page{padding-left:16px;padding-right:16px;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .kf-account-head{align-items:center;margin-bottom:18px;gap:8px}.kf-account-identity{gap:10px;flex:1}.kf-account-avatar{width:46px;height:46px;font-size:19px}.kf-account-head h1{font-size:24px}.kf-account-identity p{font-size:10px}.kf-account-head>.kf-account-text-link{font-size:0;flex:0 0 40px;height:40px;border:1px solid var(--line2);border-radius:50%;justify-content:center}.kf-account-head>.kf-account-text-link svg{width:20px;height:20px}
-.kf-account-shortcuts{gap:7px;margin-bottom:16px}.kf-account-shortcuts a{min-height:58px;gap:4px;flex-direction:column;font-size:11px;padding:7px 4px;position:relative}.kf-account-shortcuts small{position:absolute;top:5px;right:8px}.kf-account-shortcuts svg{width:20px;height:20px}
+.kf-account-shortcuts{gap:7px;margin-bottom:16px}.kf-account-shortcuts a{min-height:58px;gap:4px;flex-direction:column;font-size:10px;padding:7px 4px;position:relative}.kf-account-shortcuts small{position:absolute;top:5px;right:8px}.kf-account-shortcuts svg{width:20px;height:20px}
 .kf-account-overview{gap:12px}.kf-account-profile{grid-template-columns:1.25fr 1fr;min-height:190px;border-radius:12px}.kf-account-profile-content{padding:18px 14px}.kf-account-profile h2{font-size:23px}.kf-account-profile p{font-size:12px;margin:9px 0 12px}.kf-account-profile .kf-account-link{font-size:11px;padding:9px 10px;gap:5px;min-height:40px}.kf-account-profile .kf-account-link svg{width:15px;height:15px}
 .kf-account-panel{padding:16px;border-radius:12px}.kf-account-panel-heading h2{font-size:18px}.kf-account-panel p{font-size:12px;margin:8px 0 2px}.kf-account-section{margin-top:25px}.kf-account-section-head h2{font-size:20px}.kf-account-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kf-account-product-copy{padding:10px}.kf-account-product-copy>a{font-size:13px}.kf-account-empty{padding:11px;gap:8px}.kf-account-empty p{font-size:12px}.kf-account-empty .kf-account-text-link{font-size:11px}
 .kf-account-guest-page{grid-template-columns:1fr;margin:0}.kf-account-guest-photo{min-height:195px}.kf-account-guest-content{padding:22px}
