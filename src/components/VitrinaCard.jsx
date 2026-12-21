@@ -140,15 +140,15 @@ export default function VitrinaCard({ product, badge = null, ribbon = null, ribb
         <div className="vitrina-vignette" aria-hidden="true" />
 
         {modernPreview ? (
-          agotado ? <span className="vitrina-status-chip vitrina-status-chip--sold"><span className="vitrina-status-dot" aria-hidden="true" />Agotado</span>
+          agotado ? <span className="vitrina-status-chip vitrina-status-chip--sold"><span className="vitrina-status-dot" aria-hidden="true">−</span>Agotado</span>
           : promotion?.count >= 2 ? <button type="button" className="vitrina-status-chip vitrina-status-chip--combo"
               aria-label={'Armar combo ' + promotion.name + ': ' + promotion.label + ' en divisas'}
               onClick={e => { e.preventDefault(); e.stopPropagation(); navigate('/promociones/' + promotion.id) }}>
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 3h9l9 9-9 9-9-9z"/><circle cx="7.5" cy="7.5" r="1"/></svg>
-              <span>{promotion.label}</span>
+              <span className="vitrina-ticket-copy"><small>COMBO</small><strong>{promotion.label}</strong></span><span className="vitrina-ticket-arrow" aria-hidden="true">›</span>
             </button>
-          : promotion ? <span className="vitrina-status-chip vitrina-status-chip--combo">Precio especial</span>
-          : currency === 'usd' && effectiveDiscount ? <span className="vitrina-status-chip vitrina-status-chip--discount">−{effectiveDiscount}%</span>
+          : promotion ? <span className="vitrina-status-chip vitrina-status-chip--combo"><span className="vitrina-ticket-copy"><small>OFERTA</small><strong>Precio especial</strong></span></span>
+          : currency === 'usd' && effectiveDiscount ? <span className="vitrina-status-chip vitrina-status-chip--discount"><span className="vitrina-ticket-copy"><small>AHORRA</small><strong>−{effectiveDiscount}%</strong></span></span>
           : ribbon || badge ? <span className="vitrina-status-chip vitrina-status-chip--other">{ribbon || badge}</span>
           : null
         ) : <>

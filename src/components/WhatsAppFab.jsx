@@ -36,7 +36,7 @@ export default function WhatsAppFab() {
   const { drawerOpen } = useCartContext()
   const waUrl = useWaUrl()
   const { pathname } = useLocation()
-  const isCombo = pathname.startsWith('/promociones/')
+  const isCombo = pathname.startsWith('/promociones/') || pathname.startsWith('/tienda/')
 
   if (drawerOpen) return null
 

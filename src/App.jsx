@@ -1,4 +1,5 @@
 import { Component, lazy, Suspense, useEffect } from 'react'
+import './retail-polish.css'
 import { BrowserRouter, Routes, Route, useLocation, Navigate } from 'react-router-dom'
 import { HelmetProvider } from 'react-helmet-async'
 import { CartProvider } from './context/CartContext'

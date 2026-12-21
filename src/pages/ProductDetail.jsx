@@ -13,7 +13,7 @@ import { norm } from '../lib/search'
 import { promotionForProduct } from '../data/store-promotions'
 import { usePromotions } from '../context/PromotionsContext'
 import { NOTES_IMAGES } from '../data/notes-images'
-import Header from '../components/Header'
+import { useWishlist } from '../context/WishlistContext'
 import Footer from '../components/Footer'
 
 // SVG icons per note family — no emoji, consistent with luxury aesthetic
@@ -1085,18 +1085,21 @@ const WhatsAppIcon = ({ size = 15 }) => (
 )
 
 function RelatedProducts({ product }) {
+  const catalog = useIndexProducts()
+  const { currency } = useCurrency()
+  const tasa = useTasaCambio()
   const related = useMemo(() => {
     const excludeIds = new Set([product.id, ...(product.variantIds ?? [])])
     const isValid = p => !excludeIds.has(p.id) && !(p.ml === 200 && p.variantIds)
 
-    const byFamilia = products.filter(p => isValid(p) && p.familia === product.familia)
-    const byHouse   = products.filter(p => isValid(p) && p.house === product.house && p.familia !== product.familia)
+    const byFamilia = catalog.filter(p => isValid(p) && !p.agotado && p.familia === product.familia)
+    const byHouse   = catalog.filter(p => isValid(p) && !p.agotado && p.house === product.house && p.familia !== product.familia)
 
     const pool = [...byFamilia, ...byHouse]
     const seen = new Set()
     const deduped = pool.filter(p => { if (seen.has(p.id)) return false; seen.add(p.id); return true })
     return deduped.slice(0, 8)
-  }, [product.id, product.familia, product.house])
+  }, [catalog, product.id, product.familia, product.house])
 
   if (!related.length) return null
 
@@ -1120,7 +1123,7 @@ function RelatedProducts({ product }) {
                 <p className="pd-related-house">{p.house}</p>
                 <p className="pd-related-name">{cleanName}{p.ml ? ` ${p.ml}ml` : ''}</p>
                 {p.familia && <p className="pd-related-familia">{p.familia}</p>}
-                {p.precioUSD > 0 && <p className="pd-related-price">${p.precioUSD}</p>}
+                {p.precioUSD > 0 && <p className="pd-related-price">{currency === "bs" ? (tasa ? "Bs. " + Math.round(p.precioUSD * tasa).toLocaleString("es-VE") : "Bs. a confirmar") : "REF: " + p.precioUSD}</p>}
               </Link>
             )
           })}
@@ -1134,6 +1137,7 @@ export default function ProductDetail() {
   const { id } = useParams()
   const navigate = useNavigate()
   const { addItem } = useCartContext()
+  const { toggle: toggleWishlist, isWishlisted } = useWishlist()
   const { theme } = useTheme()
   const { currency } = useCurrency()
   const promotions = usePromotions()
@@ -1177,6 +1181,7 @@ export default function ProductDetail() {
   const [added,        setAdded]        = useState(false)
 
   const [imgHover,     setImgHover]     = useState(false)
+  const [failedImage, setFailedImage] = useState(null)
   const [waHover,      setWaHover]      = useState(false)
   const [descExpanded, setDescExpanded] = useState(false)
   const [qty,          setQty]          = useState(1)
@@ -1187,6 +1192,7 @@ export default function ProductDetail() {
     setMounted(false)
     setDescExpanded(false)
     setQty(1)
+    setAdded(false)
     const raf = requestAnimationFrame(() => setMounted(true))
     const t2 = setTimeout(() => setBarsReady(true), 500)
     return () => { cancelAnimationFrame(raf); clearTimeout(t2) }
@@ -1310,6 +1316,7 @@ export default function ProductDetail() {
   const cuando = product._sanityWhen || CUANDO_POR_PRODUCTO[product.id] || DEFAULT_CUANDO
 
   function handleAdd() {
+    if (product.agotado) return
     addItem(product, qty)
     setAdded(true)
     setTimeout(() => setAdded(false), 1800)
@@ -1323,7 +1330,10 @@ export default function ProductDetail() {
   const metaDesc = descripcion
     ? descripcion.slice(0, 155).replace(/\s\S+$/, '…')
     : `${product.house} ${product.name} ${product.ml}ml ${product.tipo}. Fragancia 100% original en Venezuela.`
-  const resolvedImg = resolveProductImage(product)
+  const resolvedImg = resolveProductImage(product, 960)
+  const hasPhoto = resolvedImg && failedImage !== resolvedImg
+  const referencePrice = storePromotion?.count === 1 ? Math.min(product.precioUSD, storePromotion.price) : product.precioUSD
+  const priceLabel = currency === 'bs' ? (tasa ? 'Bs. ' + Math.round((rawProduct?.precioUSD || product.precioUSD) * tasa).toLocaleString('es-VE') : 'Bs. a confirmar') : `REF: ${referencePrice}`
   const productImage = resolvedImg
     ? (resolvedImg.startsWith('/') ? `https://kikifragancia.com${resolvedImg}` : resolvedImg)
     : 'https://kikifragancia.com/khamrah-hero.jpg'
@@ -1357,16 +1367,14 @@ export default function ProductDetail() {
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Helmet>
 
-      <Header />
-
-      <div className="pd-page">
+      <div className="pd-page pd-page--retail">
 
         {/* ── Main section ── */}
         <div className="pd-main">
           <div className="kiki-container">
 
             <div style={rv(0)}>
-              <Link to="/tienda" className="pd-back">← Catálogo</Link>
+              <Link to="/tienda" className="pd-back">← Volver a la tienda</Link>
             </div>
 
             <div className="pd-layout">
@@ -1379,10 +1387,11 @@ export default function ProductDetail() {
                     : (imgHover ? '0 32px 64px rgba(0,0,0,.5)' : '0 8px 32px rgba(0,0,0,.3)'),
                   transition: 'box-shadow .5s ease',
                 }}>
-                  {resolvedImg ? (
+                  {hasPhoto ? (
                     <img
                       className="pd-img-photo"
                       src={resolvedImg}
+                      onError={() => setFailedImage(resolvedImg)}
                       alt={`${product.house} ${product.name}`}
                       style={{
                         transform: imgHover ? 'scale(1.04)' : 'scale(1)',
@@ -1391,28 +1400,13 @@ export default function ProductDetail() {
                     />
                   ) : (
                     <div className="pd-img-placeholder" style={{ transform: imgHover ? 'scale(1.04)' : 'scale(1)' }}>
-                      <span className="pd-img-label">{product.house}<br />{product.name}<br />product photo</span>
+                      <span className="pd-img-label">{product.house}<br />{product.name}<br />Imagen no disponible</span>
                     </div>
                   )}
 
-                  <div className="pd-img-badge">
-                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                      <polyline points="9 12 11 14 15 10" />
-                    </svg>
-                    <span className="pd-img-badge-text">Original Verificado</span>
-                  </div>
-
-                  {product.agotado ? (
-                    <div className="vitrina-ribbon vitrina-ribbon--agotado" aria-hidden="true">
-                      <span>Agotado</span>
-                    </div>
-                  ) : currency === 'usd' && product.descuento ? (
-                    <div className="vitrina-ribbon" aria-hidden="true">
-                      <span>{product.descuento}% DESCUENTO</span>
-                    </div>
-                  ) : false}
-
+                  <button type="button" className="pd-favorite" aria-pressed={isWishlisted(product.id)} aria-label={isWishlisted(product.id) ? 'Quitar de favoritos' : 'Guardar en favoritos'} onClick={() => toggleWishlist(product.id)}>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill={isWishlisted(product.id) ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 000-7.78z"/></svg>
+                  </button>
                   <div className="pd-img-familia" style={{
                     opacity: imgHover ? 1 : 0,
                     transform: imgHover ? 'translateY(0)' : 'translateY(6px)',
@@ -1425,107 +1419,32 @@ export default function ProductDetail() {
                 </div>
               </div>
 
-              {/* Franja descuento — solo móvil, entre imagen e info */}
-              {!product.agotado && currency === 'usd' && product._ofertaDelDiaActiva && (
-                <div className="pd-ddp-strip pd-ddp-strip--ofertadia">
-                  🔥 OFERTA DEL DÍA
-                </div>
-              )}
-              {!product.agotado && currency === 'usd' && !product._ofertaDelDiaActiva && product.descuento && (
-                <div className="pd-ddp-strip">
-                  {product.descuento}% DESCUENTO
-                </div>
-              )}
               {/* Info */}
               <div className="pd-info">
                 <p className="pd-house" style={rv(140)}>{product.house}</p>
-                <h1 className="pd-title" style={rv(200)}>{product.name}</h1>
+                <h1 className="pd-title" style={rv(200)}>{pdCleanName}</h1>
                 <p className="pd-meta" style={rv(260)}>
                   {[product.ml && `${product.ml} ml`, product.tipo, product.genero].filter(Boolean).join(' · ')}
                 </p>
+                <div className="pd-stock" data-sold={!!product.agotado}><span aria-hidden="true" />{product.agotado ? "Agotado" : "Disponible · Original verificado"}</div>
                 <div className="pd-divider" style={rv(300)}></div>
 
-                {product.precioUSD > 0 && (() => {
-                  const showBs = currency === 'bs' && tasa
-                  if (showBs) {
-                    const bsFmt = 'Bs. ' + (() => { try { return Math.round(product.precioUSD * tasa).toLocaleString('es-VE') } catch { return Math.round(product.precioUSD * tasa).toLocaleString() } })()
-                    return (
-                      <div className="pd-price" style={rv(350)}>
-                        <span className="pd-price-amount">{bsFmt}</span>
-                      </div>
-                    )
-                  }
-                  const discPct = product.descuento
-                  // El badge no depende de que haya un precio promo cargado — marcar el
-                  // checkbox en Studio ya alcanza para previsualizarlo (ver SanityProductsContext).
-
-                  const badgeStyle = {
-                    fontFamily: 'var(--font-s)', fontSize: 11, fontWeight: 700,
-                    letterSpacing: '0.10em', textTransform: 'uppercase',
-                    color: '#1A1208',
-                    background: 'linear-gradient(90deg, var(--gold), var(--gold-shine) 55%, var(--gold))',
-                    padding: '4px 12px', display: 'inline-block',
-                  }
-
-                  return (
-                    <div className="pd-price" style={rv(350)}>
-                      {product._ofertaDelDiaActiva ? (
-                        <>
-                          <div style={{ marginBottom: 8 }}>
-                            <span style={badgeStyle}>🔥 OFERTA DEL DÍA</span>
-                          </div>
-                          <span className="pd-price-amount">
-                            REF: {product.precioUSD}
-                          </span>
-                          <span style={{ fontFamily: 'var(--font-s)', fontSize: 13, fontWeight: 300, color: 'var(--ink-faint)', textDecoration: 'line-through', marginLeft: 8 }}>
-                            REF: {product.precioOriginalUSD}
-                          </span>
-                        </>
-                      ) : storePromotion?.count === 1 && storePromotion.price < product.precioUSD ? (
-                        <>
-                          <div style={{ marginBottom: 8 }}>
-                            <span style={{ ...badgeStyle, background: '#873F50', color: '#FFFFFF' }}>PRECIO ESPECIAL · DIVISAS</span>
-                          </div>
-                          <span className="pd-price-amount">REF: {storePromotion.price}</span>
-                          <span style={{ fontFamily: 'var(--font-s)', fontSize: 13, color: 'var(--ink-faint)', textDecoration: 'line-through', marginLeft: 8 }}>
-                            REF: {product.precioUSD}
-                          </span>
-                        </>
-                      ) : discPct ? (
-                        <>
-                          <div style={{ marginBottom: 8 }}>
-                            <span style={badgeStyle}>
-                              {discPct}% DESCUENTO
-                            </span>
-                          </div>
-                          <span className="pd-price-amount">
-                            REF: {product.precioUSD}
-                          </span>
-                          <span style={{ fontFamily: 'var(--font-s)', fontSize: 11, fontWeight: 300, color: 'var(--ink-faint)', marginLeft: 6 }}>
-                            · Solo en divisa
-                          </span>
-                        </>
-                      ) : <>
-                          <div style={{ marginBottom: 8 }}>
-                            <span style={badgeStyle}>PROMO DIVISA</span>
-                          </div>
-                          <span className="pd-price-amount">
-                            REF: {product.precioUSD}
-                          </span>
-                          <span style={{ fontFamily: 'var(--font-s)', fontSize: 11, fontWeight: 300, color: 'var(--ink-faint)', marginLeft: 6 }}>
-                            · Solo en divisa
-                          </span>
-                        </>}
-                    </div>
-                  )
-                })()}
+                {product.precioUSD > 0 && (
+                  <div className="pd-price" style={rv(350)}>
+                    <div className="pd-price-label">{currency === 'bs' ? 'Precio en bolívares' : 'Precio individual'}</div>
+                    <span className="pd-price-amount">{priceLabel}</span>
+                    {currency === 'usd' && !product.agotado && (
+                      <>
+                        {(product._ofertaDelDiaActiva || storePromotion?.count === 1) && (product.precioOriginalUSD || product.precioUSD) > referencePrice && <del className="pd-price-before">REF: {product.precioOriginalUSD || product.precioUSD}</del>}
+                        {(product._ofertaDelDiaActiva || product.descuento || storePromotion?.count === 1) && <div className="pd-offer-note">{product._ofertaDelDiaActiva ? 'Oferta del día' : product.descuento ? '−' + product.descuento + '% descuento' : 'Precio especial'} · Solo en divisas</div>}
+                      </>
+                    )}
+                  </div>
+                )}
 
                 {!product.agotado && storePromotion?.count >= 2 && (
-                  <Link
-                    to={`/promociones/${storePromotion.id}`}
-                    style={{ display: 'inline-block', background: '#873F50', color: '#FFFFFF', textDecoration: 'none', padding: '12px 18px', fontFamily: 'var(--font-s)', fontSize: 12, letterSpacing: '.08em', marginTop: 14, marginBottom: 14 }}
-                  >
-                    ARMA TU COMBO {storePromotion.label} · DIVISAS
+                  <Link to={`/promociones/${storePromotion.id}`} className="pd-combo-link">
+                    <span><small>También en combo · Divisas</small><strong>{storePromotion.label}</strong></span><span>Armar combo →</span>
                   </Link>
                 )}
 
@@ -1561,7 +1480,7 @@ export default function ProductDetail() {
                                 {v.ml} ml{showTipo ? ` · ${tipoAbbrMap[v.tipo] ?? v.tipo}` : ''}
                               </span>
                               <span className="pd-size-btn-sub">
-                                {v.agotado ? 'Agotado' : v.precioUSD > 0 ? `REF: ${v.precioUSD}` : ''}
+                                {v.agotado ? 'Agotado' : v.precioUSD > 0 ? (currency === 'bs' ? (tasa ? 'Bs. ' + Math.round(v.precioUSD * tasa).toLocaleString('es-VE') : 'Bs. a confirmar') : `REF: ${v.precioUSD}`) : ''}
                               </span>
                             </button>
                           )
@@ -1572,13 +1491,14 @@ export default function ProductDetail() {
                 })()}
 
                 <div className="pd-actions" style={rv(380)}>
-                  <div className="pd-qty-row">
+                  <div className="pd-qty-row" aria-label="Cantidad" hidden={product.agotado}>
                     <button className="pd-qty-btn" onClick={() => setQty(q => Math.max(1, q - 1))} aria-label="Restar">−</button>
                     <span className="pd-qty-val">{qty}</span>
                     <button className="pd-qty-btn" onClick={() => setQty(q => q + 1)} aria-label="Sumar">+</button>
                   </div>
 
                   <button
+                    className="pd-add-main"
                     onClick={product.agotado ? undefined : handleAdd}
                     disabled={product.agotado}
                     style={{
@@ -1637,7 +1557,7 @@ export default function ProductDetail() {
                     )}
                   </button>
 
-                  <p className="pd-trust">100% original verificado</p>
+                  <p className="pd-trust">Envíos a toda Venezuela · Disponibilidad a confirmar</p>
                 </div>
 
                 {descripcion && (
@@ -1733,7 +1653,7 @@ export default function ProductDetail() {
                     <div className="pd-acorde-track">
                       <div className="pd-acorde-bar" style={{
                         width: barsReady ? `${pct}%` : '0%',
-                        background: 'linear-gradient(90deg, var(--line), var(--gold-ink))',
+                        background: color,
                       }}></div>
                     </div>
                   </div>
@@ -1788,6 +1708,7 @@ export default function ProductDetail() {
         {/* Barra sticky móvil — precio + agregar al carrito */}
         {product.precioUSD > 0 && (
           <div className="pd-sticky-bar">
+            <div className="pd-sticky-price"><small>{qty > 1 ? qty + ' unidades · Precio c/u' : 'Precio individual'}</small><strong>{priceLabel}</strong></div>
             <button
               className="pd-sticky-btn"
               onClick={product.agotado ? undefined : handleAdd}
