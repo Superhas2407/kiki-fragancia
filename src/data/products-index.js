@@ -4825,7 +4825,8 @@ export const products = [
     "genero": "Masculino",
     "ml": 100,
     "precioUSD": 25,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "agotado": true
   },
   {
     "id": 384,
