@@ -118,6 +118,7 @@ const indexProducts = raw.map(p => {
     precioUSD: p.precioUSD ?? null,
     categoria: p.categoria ?? null,
   }
+  if (Array.isArray(p.acordes) && p.acordes.length) obj.acordes = p.acordes.map(a => ({ label: a.label, pct: a.pct }))
   if (p.variantIds?.length) obj.variantIds  = p.variantIds
   if (p.descuento)          obj.descuento   = p.descuento
   if (p.agotado)            obj.agotado     = true

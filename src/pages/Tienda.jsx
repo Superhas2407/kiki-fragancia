@@ -11,6 +11,8 @@ import { norm, productMatchesQuery, scoreProduct } from '../lib/search'
 import { excludeVariantDuplicates } from '../lib/variants'
 import { promotionForProduct } from '../data/store-promotions'
 import { usePromotions } from '../context/PromotionsContext'
+import { readDiscovery, writeDiscovery, matchesDiscovery, FACETS, normalizeDiscovery } from '../lib/discovery'
+import { DiscoveryFilters, DiscoverySelection } from '../components/DiscoveryFilters'
 
 const PAGE_SIZE = 48
 
@@ -194,7 +196,7 @@ function PriceRangeSlider({ min, max, value, onChange, step = 5 }) {
   )
 }
 
-function DesktopSidebar({ urlGenero, urlTipo, urlColeccion, navigate, selectedMarcas, toggleMarca, selectedTipos, toggleTipo, hasFilters, clearFilters, basePool, priceRange, setPriceRange, priceBounds, isAdmin, soloAgotados, setSoloAgotados }) {
+function DesktopSidebar({ discoveryProps, urlGenero, urlTipo, urlColeccion, navigate, selectedMarcas, toggleMarca, selectedTipos, toggleTipo, hasFilters, clearFilters, basePool, priceRange, setPriceRange, priceBounds, isAdmin, soloAgotados, setSoloAgotados }) {
   const [open, setOpen] = useState({ genero: true, categoria: true, concentracion: false, precio: true, marca: false, ocasion: false, estado: true })
   const toggle = k => setOpen(s => ({ ...s, [k]: !s[k] }))
 
@@ -328,6 +330,8 @@ function DesktopSidebar({ urlGenero, urlTipo, urlColeccion, navigate, selectedMa
         </SidebarSection>
       )}
 
+      <DiscoveryFilters {...discoveryProps} />
+
       {/* Marca */}
       <SidebarSection title="Marca" open={open.marca} onToggle={() => toggle('marca')}>
         {marcas.map(m => (
@@ -344,7 +348,7 @@ function DesktopSidebar({ urlGenero, urlTipo, urlColeccion, navigate, selectedMa
   )
 }
 
-function FilterPanel({ sortBy, setSortBy, selectedMarcas, toggleMarca, selectedTipos, toggleTipo, hasFilters, clearFilters, productPool, urlTipo, urlGenero, navigate, urlColeccion, priceRange, setPriceRange, priceBounds, isAdmin, soloAgotados, setSoloAgotados }) {
+function FilterPanel({ discoveryProps, sortBy, setSortBy, selectedMarcas, toggleMarca, selectedTipos, toggleTipo, hasFilters, clearFilters, productPool, urlTipo, urlGenero, navigate, urlColeccion, priceRange, setPriceRange, priceBounds, isAdmin, soloAgotados, setSoloAgotados }) {
   const marcas = useMemo(() => {
     const set = new Set(productPool.map(p => p.house))
     return [...set].sort()
@@ -550,6 +554,7 @@ function FilterPanel({ sortBy, setSortBy, selectedMarcas, toggleMarca, selectedT
         </div>
       )}
 
+      <DiscoveryFilters {...discoveryProps} />
       <div style={{ paddingTop: 24, marginTop: 24, borderTop: '1px solid var(--line2)' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16 }}>
           <span style={{ width: 18, height: 1, background: 'var(--gold)', flexShrink: 0 }}/>
@@ -598,6 +603,16 @@ export default function Tienda() {
   const C = TIENDA_PALETTES[theme] ?? TIENDA_PALETTES.warm
   const [searchParams, setSearchParams] = useSearchParams()
   const navigate = useNavigate()
+  const discovery = useMemo(() => readDiscovery(searchParams), [searchParams])
+  const discoveryCount = Object.values(discovery).reduce((n, v) => n + v.length, 0)
+  function applyDiscovery(values) {
+    const safe = Object.fromEntries(Object.keys(FACETS).map(key => [key, Array.isArray(values?.[key]) ? [...new Set(values[key].filter(v => typeof v === 'string').map(normalizeDiscovery).filter(Boolean))].slice(0, 30) : []]))
+    setSearchParams(writeDiscovery(searchParams, safe), { replace: false })
+  }
+  function toggleDiscovery(key, value) {
+    const current = discovery[key]
+    applyDiscovery({...discovery, [key]:current.includes(value) ? current.filter(v => v !== value) : [...current, value]})
+  }
   const [, startTransition] = useTransition()
   const [sortBy, setSortBy]           = useState('featured')
   const [selectedMarcas, setSelectedMarcas] = useState([])
@@ -642,15 +657,15 @@ export default function Tienda() {
   const toggleMarca = v => startTransition(() => setSelectedMarcas(p => p.includes(v) ? p.filter(x => x !== v) : [...p, v]))
   const toggleTipo  = v => startTransition(() => setSelectedTipos(p  => p.filter(x => x !== v).concat(p.includes(v) ? [] : [v])))
 
-  const basePool = useMemo(() => {
-    // Regular listings collapse alternate bottle sizes. Promotions must show
-    // each specifically eligible presentation, including 200 ml variants.
-    let pool = soloPromociones ? products : excludeVariantDuplicates(products)
+  const discoveryPool = useMemo(() => {
+    let pool = products
     if (urlGenero)     pool = pool.filter(p => p.genero === urlGenero)
     if (urlTipo)       pool = pool.filter(p => p.categoria === urlTipo)
     if (coleccionData) pool = pool.filter(p => coleccionData.ids.includes(p.id))
     return pool
-  }, [products, urlGenero, urlTipo, coleccionData, soloPromociones])
+  }, [products, urlGenero, urlTipo, coleccionData])
+  // Selecting a volume must expose the actual matching presentation.
+  const basePool = useMemo(() => soloPromociones || discovery.volumen.length ? discoveryPool : excludeVariantDuplicates(discoveryPool), [discoveryPool, soloPromociones, discovery.volumen.length])
 
   const priceBounds = useMemo(() => {
     const prices = basePool.map(p => p.precioUSD).filter(v => v > 0)
@@ -682,18 +697,19 @@ export default function Tienda() {
   }
 
   const isPriceFiltered = priceRange[0] > priceBounds[0] || priceRange[1] < priceBounds[1]
-  const hasFilters = selectedMarcas.length > 0 || selectedTipos.length > 0 || sortBy !== 'featured' || isPriceFiltered || soloAgotados || soloPromociones
+  const hasFilters = discoveryCount > 0 || selectedMarcas.length > 0 || selectedTipos.length > 0 || sortBy !== 'featured' || isPriceFiltered || soloAgotados || soloPromociones
   const clearFilters = () => {
     setSortBy('featured'); setSelectedMarcas([]); setSelectedTipos([]); setSoloAgotados(false); setSoloPromociones(false)
     setPriceRange(priceBounds)
     const params = new URLSearchParams(searchParams)
     params.delete('precioMin'); params.delete('precioMax'); params.delete('promos'); params.delete('promo')
+    Object.keys(FACETS).forEach(key => params.delete(key))
     setSearchParams(params, { replace: true })
   }
-  const activeFilterCount = selectedMarcas.length + selectedTipos.length + (sortBy !== 'featured' ? 1 : 0) + (urlTipo ? 1 : 0) + (urlColeccion ? 1 : 0) + (soloAgotados ? 1 : 0) + (soloPromociones ? 1 : 0)
+  const activeFilterCount = discoveryCount + selectedMarcas.length + selectedTipos.length + (sortBy !== 'featured' ? 1 : 0) + (urlTipo ? 1 : 0) + (urlColeccion ? 1 : 0) + (soloAgotados ? 1 : 0) + (soloPromociones ? 1 : 0)
 
   const filtered = useMemo(() => {
-    let result = [...basePool]
+    let result = basePool.filter(p => matchesDiscovery(p, discovery, notesLookup[p.id]))
     if (selectedMarcas.length) result = result.filter(p => selectedMarcas.includes(p.house))
     if (selectedTipos.length)  result = result.filter(p => selectedTipos.includes(p.tipo))
     if (isAdmin && soloAgotados) result = result.filter(p => p.agotado)
@@ -708,7 +724,9 @@ export default function Tienda() {
         norm(p.name),
         norm(p.house),
         norm(p.familia),
+        norm(p.notasSalida), norm(p.notasCorazon), norm(p.notasFondo),
         norm(notesLookup[p.id]),
+        norm(Array.isArray(p.acordes) ? p.acordes.map(a => a?.label || a).join(' ') : ''),
       ]))
       if (sortBy === 'featured') {
         result.sort((a, b) => scoreProduct(terms, b.name, b.house) - scoreProduct(terms, a.name, a.house))
@@ -719,7 +737,7 @@ export default function Tienda() {
     if (sortBy === 'price-asc')  result.sort((a, b) => (a.precioUSD || 9999) - (b.precioUSD || 9999))
     if (sortBy === 'price-desc') result.sort((a, b) => (b.precioUSD || 0) - (a.precioUSD || 0))
     return result
-  }, [basePool, selectedMarcas, selectedTipos, soloAgotados, soloPromociones, requestedPromotion, promotions, isAdmin, searchQuery, sortBy, priceRange, priceBounds])
+  }, [basePool, discovery, selectedMarcas, selectedTipos, soloAgotados, soloPromociones, requestedPromotion, promotions, isAdmin, searchQuery, sortBy, priceRange, priceBounds])
 
   useEffect(() => {
     setVisibleCount(PAGE_SIZE)
@@ -752,8 +770,9 @@ export default function Tienda() {
     urlGenero ? LABEL_MAP[urlGenero]  : null,
   ].filter(Boolean).join(' · ') || 'Fragancias'
 
-  const filterProps = { sortBy, setSortBy, selectedMarcas, toggleMarca, selectedTipos, toggleTipo, hasFilters, clearFilters, productPool: basePool, urlTipo, urlGenero, navigate, urlColeccion, priceRange, setPriceRange: handlePriceChange, priceBounds, isAdmin, soloAgotados, setSoloAgotados }
-  const sidebarProps = { urlGenero, urlTipo, urlColeccion, navigate, selectedMarcas, toggleMarca, selectedTipos, toggleTipo, hasFilters, clearFilters, basePool, priceRange, setPriceRange: handlePriceChange, priceBounds, isAdmin, soloAgotados, setSoloAgotados }
+  const discoveryProps = { pool: discoveryPool, filters: discovery, onToggle: toggleDiscovery }
+  const filterProps = { discoveryProps, sortBy, setSortBy, selectedMarcas, toggleMarca, selectedTipos, toggleTipo, hasFilters, clearFilters, productPool: basePool, urlTipo, urlGenero, navigate, urlColeccion, priceRange, setPriceRange: handlePriceChange, priceBounds, isAdmin, soloAgotados, setSoloAgotados }
+  const sidebarProps = { discoveryProps, urlGenero, urlTipo, urlColeccion, navigate, selectedMarcas, toggleMarca, selectedTipos, toggleTipo, hasFilters, clearFilters, basePool, priceRange, setPriceRange: handlePriceChange, priceBounds, isAdmin, soloAgotados, setSoloAgotados }
 
   const visibleProducts = filtered.slice(0, visibleCount)
   const hasMore = visibleCount < filtered.length
@@ -939,7 +958,7 @@ export default function Tienda() {
                   </span>
                   <input
                     type="text"
-                    placeholder="Buscar por nombre o marca..."
+                    placeholder="Buscar por perfume, marca o nota…"
                     value={searchQuery}
                     onChange={e => setSearchQuery(e.target.value)}
                     onFocus={() => setSearchFocused(true)}
@@ -961,6 +980,8 @@ export default function Tienda() {
                   )}
                 </div>
               </div>
+
+              <div className="tienda-main-pad"><DiscoverySelection key={session?.user?.id || 'guest'} filters={discovery} onToggle={toggleDiscovery} onApply={applyDiscovery} session={session} /></div>
 
               {/* Grid de productos */}
               <div className="tienda-products-stage tienda-main-pad" style={{ paddingBottom: 80 }}>
@@ -1083,7 +1104,7 @@ export default function Tienda() {
               fontWeight: 300, cursor: 'pointer',
             }}
           >
-            Ver resultados
+            Ver {filtered.length} resultados
           </button>
         </div>
       </div>
