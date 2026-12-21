@@ -2,7 +2,7 @@ import React, { useState, useEffect, useMemo, useRef } from 'react'
 import { Link, useParams, useNavigate } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import { useCartContext } from '../context/CartContext'
-import { formatBs } from '../lib/retail-prices'
+import { formatBs, getRetailPrice } from '../lib/retail-prices'
 import { useTasaCambio } from '../hooks/useTasaCambio'
 import { useOfertaDelDia } from '../hooks/useOfertaDelDia'
 import { products } from '../data/products-enriched'
@@ -14,7 +14,6 @@ import { usePromotions } from '../context/PromotionsContext'
 import { NOTES_IMAGES } from '../data/notes-images'
 import { useWishlist } from '../context/WishlistContext'
 import Footer from '../components/Footer'
-import VitrinaCard from '../components/VitrinaCard'
 
 // SVG icons per note family — no emoji, consistent with luxury aesthetic
 const NOTE_ICONS = {
@@ -1084,10 +1083,9 @@ const WhatsAppIcon = ({ size = 15 }) => (
   </svg>
 )
 
-function RelatedProducts({ product }) {
+function RelatedProducts({ product, tasa, oferta }) {
   const catalog = useIndexProducts()
   const promotions = usePromotions()
-  const stripRef = useRef(null)
   const related = useMemo(() => {
     const excludeIds = new Set([product.id, ...(product.variantIds ?? [])])
     const hub = catalog.find(p => p.variantIds?.includes(product.id))
@@ -1098,43 +1096,51 @@ function RelatedProducts({ product }) {
     const hidden = new Set(catalog.flatMap(p => p.variantIds || []))
     return catalog.filter(p => !excludeIds.has(p.id) && !hidden.has(p.id) && !p.agotado &&
       ((p.familia && p.familia === product.familia) || p.house === product.house))
-      .sort((a,b) => score(b) - score(a) || a.name.localeCompare(b.name,'es')).slice(0,8)
+      .sort((a,b) => score(b) - score(a) || a.name.localeCompare(b.name,'es')).slice(0,6)
   }, [catalog, product])
-  const [edges, setEdges] = useState({prev: false, next: false})
-  function updateEdges() {
-    const strip = stripRef.current
-    if (strip) setEdges({prev: strip.scrollLeft > 4, next: strip.scrollLeft + strip.clientWidth < strip.scrollWidth - 4})
-  }
-  useEffect(() => {
-    const strip = stripRef.current
-    if (!strip) return
-    strip.scrollLeft = 0
-    updateEdges()
-    const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(updateEdges) : null
-    observer?.observe(strip)
-    return () => observer?.disconnect()
-  }, [product.id, related.length])
-  function slide(dir) {
-    const strip = stripRef.current
-    if (!strip) return
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    strip.scrollBy({left: dir * Math.max(180, strip.clientWidth * .8), behavior: reducedMotion ? 'auto' : 'smooth'})
-  }
+
+  const [expanded, setExpanded] = useState(false)
+  useEffect(() => setExpanded(false), [product.id])
   if (!related.length) return null
   return (
-    <section className="pd-related pd-related--retail" aria-labelledby="pd-related-heading">
+    <section className="pd-related pd-related--retail pd-discovery" aria-labelledby="pd-related-heading">
       <div className="pd-related-inner">
-        <div className="pd-related-head">
-          <div><h2 className="pd-related-title" id="pd-related-heading">También te puede gustar</h2><p>Fragancias con una familia olfativa o marca similar.</p></div>
-          <div className="pd-related-nav">
-            <button type="button" aria-label="Ver perfumes anteriores" disabled={!edges.prev} onClick={() => slide(-1)}>←</button>
-            <button type="button" aria-label="Ver más perfumes" disabled={!edges.next} onClick={() => slide(1)}>→</button>
+        <div className="pd-discovery-heading">
+          <div>
+            <h2 id="pd-related-heading">También te puede gustar</h2>
+            <p>Descubre fragancias con afinidades a tu elección.</p>
           </div>
         </div>
-        <div className="pd-related-strip vitrina-grid--mobile-preview" ref={stripRef} onScroll={updateEdges} tabIndex={0} aria-label="Fragancias recomendadas">
-          {related.map(p => <VitrinaCard key={p.id} product={p} modernPreview promotion={promotionForProduct(p, promotions)} />)}
+        <div className="pd-discovery-grid">
+          {(expanded ? related : related.slice(0,3)).map(p => {
+            const promo = promotionForProduct(p, promotions)
+            const price = getRetailPrice(p, promo, tasa)
+            const dayPrice = oferta?.id === p.id && oferta.precio > 0 && oferta.precio < price.usd ? oferta.precio : null
+            const img = resolveProductImage(p, 480)
+            const name = p.name.toLowerCase().startsWith((p.house || '').toLowerCase() + ' ') ? p.name.slice(p.house.length + 1) : p.name
+            return (
+              <Link key={p.id} to={'/tienda/' + toSlug(p.house,p.name,p.ml)} className="pd-discovery-card">
+                <div className="pd-discovery-image">
+                  {img ? <img src={img} alt="" loading="lazy" onError={e => { e.currentTarget.hidden = true }} /> : null}
+                </div>
+                <div className="pd-discovery-info">
+                  <span className="pd-discovery-brand">{p.house}{p.ml ? ' · ' + p.ml + ' ml' : ''}</span>
+                  <h3>{name}</h3>
+                  {dayPrice || price.special ? <span className="pd-discovery-promo">Oferta en divisas</span> : promo?.count >= 2 ? <span className="pd-discovery-promo">Participa en combo</span> : null}
+                  <div className="pd-discovery-price">
+                    <strong>{price.usd > 0 ? 'REF: ' + (dayPrice || price.usd) : 'Consultar precio'}</strong>
+                    {price.base > 0 && <span>{price.bs}</span>}
+                  </div>
+                </div>
+                <span className="pd-discovery-arrow" aria-hidden="true">↗</span>
+              </Link>
+            )
+          })}
         </div>
-        <Link className="pd-related-all" to="/tienda">Explorar todas las fragancias →</Link>
+        <div className="pd-discovery-actions">
+          {related.length > 3 && <button type="button" onClick={() => setExpanded(v => !v)} aria-expanded={expanded}>{expanded ? 'Ver menos' : 'Ver más recomendaciones'} <span aria-hidden="true">{expanded ? '−' : '+'}</span></button>}
+          <Link to="/tienda">Explorar la tienda <span aria-hidden="true">→</span></Link>
+        </div>
       </div>
     </section>
   )
@@ -1181,6 +1187,18 @@ export default function ProductDetail() {
   }, [id, indexProducts])
   const resolvedNumericId = localProduct?.id ?? (isNaN(numericId) ? null : numericId)
   const liveData = useSanityProduct(resolvedNumericId)
+  const endRef = useRef(null)
+  const [endVisible, setEndVisible] = useState(false)
+  useEffect(() => {
+    setEndVisible(false)
+    const element = endRef.current
+    if (!element || typeof IntersectionObserver !== 'function') return
+    const observer = new IntersectionObserver(entries => {
+      setEndVisible(entries[0]?.isIntersecting ?? false)
+    }, { rootMargin: '0px 0px -120px 0px' })
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [id, !!localProduct || !!liveData])
   const [mounted,      setMounted]      = useState(false)
   const [added,        setAdded]        = useState(false)
 
@@ -1621,7 +1639,7 @@ export default function ProductDetail() {
 
         {/* Barra sticky móvil — precio + agregar al carrito */}
         {product.precioUSD > 0 && (
-          <div className="pd-sticky-bar">
+          <div className={'pd-sticky-bar' + (endVisible ? ' pd-sticky-bar--quiet' : '')}>
             <div className="pd-sticky-price"><small>{qty > 1 ? qty + ' unidades · Precio c/u' : 'Precio individual'}</small><strong>{priceLabel}</strong><span className="pd-sticky-bs">{bsLabel}</span></div>
             <button
               className="pd-sticky-btn"
@@ -1643,9 +1661,10 @@ export default function ProductDetail() {
 
       </div>
 
-      <RelatedProducts product={product} />
-
-      <Footer />
+      <div ref={endRef} className="pd-page-end">
+        <RelatedProducts product={product} tasa={tasa} oferta={oferta} />
+        <Footer />
+      </div>
     </>
   )
 }
