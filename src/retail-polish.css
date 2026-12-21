@@ -239,3 +239,125 @@
   .vitrina-card--modern-preview .vitrina-ticket-copy strong { font-size: 13px; }
   .vitrina-card--modern-preview .vitrina-status-chip--combo svg { display: none; }
 }
+
+/* Detail refinement: photo-first frame, editorial olfactory profile and shop cards. */
+.pd-page--retail .pd-gallery {
+  display:flex; align-items:center; justify-content:center; width:100%; min-width:0;
+}
+.pd-page--retail .pd-gallery .pd-img-wrap {
+  display:flex; justify-content:center; align-items:center; width:fit-content; max-width:100%;
+  height:auto; max-height:none; aspect-ratio:auto; padding:7px; border-radius:14px;
+  border:1px solid #bda779; background:#292622 !important;
+  box-shadow:0 8px 24px rgba(44,33,21,.10) !important;
+}
+.pd-page--retail .pd-gallery .pd-img-photo {
+  display:block; width:auto; height:auto; max-width:100%; max-height:min(70vh,610px);
+  object-fit:contain; padding:0; background:#171614; border-radius:8px;
+}
+.pd-page--retail .pd-gallery .pd-img-placeholder { min-height:300px; min-width:min(260px,72vw); border-radius:8px; padding:24px; }
+.pd-page--retail .pd-gallery .pd-favorite {
+  top:16px; right:16px; width:42px; height:42px; border:1px solid #e6ddcc;
+  background:#fffcf6; color:#25211f; box-shadow:0 2px 9px #0003;
+}
+.pd-page--retail .pd-gallery .pd-favorite[aria-pressed=true] { color:#873f50; }
+.pd-photo-ticket {
+  position:absolute; top:17px; left:7px; max-width:calc(100% - 66px); z-index:2;
+  border-radius:0 7px 7px 0; border-left:3px solid #e1c48b;
+  background:#29231b; color:#f9e9c8; padding:8px 11px; font:700 11px/1.15 var(--kf-retail-font);
+  text-transform:uppercase; letter-spacing:.065em; box-shadow:0 2px 7px #0004;
+}
+.pd-photo-ticket--combo { background:#783443; color:#fff7ee; }
+.pd-photo-ticket--sold { background:#363330; color:#fff; border-left-color:#9d9587; }
+.pd-page--retail .pd-notes-teaser {
+  display:block; color:var(--kf-ink); text-decoration:none; border:1px solid var(--kf-border); background:var(--kf-surface);
+  padding:14px; border-radius:10px;
+}
+.pd-page--retail .pd-notes-teaser .pd-notes-label { justify-content:space-between; margin:0 0 11px; }
+.pd-page--retail .pd-notes-teaser .pd-notes-more { color:var(--kf-wine); font:600 11px/1.2 var(--kf-retail-font); }
+.pd-page--retail .pd-notes-teaser .pd-note-chip { background:var(--kf-paper) !important; color:var(--kf-ink) !important; border-color:var(--kf-border) !important; font:500 12px/1.25 var(--kf-retail-font); padding:4px 8px 4px 4px; }
+.pd-olfactory { scroll-margin-top:calc(var(--bar-h,0px) + var(--kiki-header-h,76px) + 18px); }
+.pd-page--retail .pd-olfactory { background:var(--kf-paper) !important; }
+.pd-page--retail .pd-olfactory .pd-dark-inner { max-width:1160px; padding:clamp(30px,4vw,55px) 0 !important; }
+.pd-olfactory-heading { display:flex; justify-content:space-between; align-items:center; gap:12px; padding-bottom:16px; margin-bottom:18px; border-bottom:1px solid var(--kf-border); }
+.pd-olfactory-heading h2 { font:750 clamp(28px,4vw,39px)/1.1 var(--kf-display-font); color:var(--kf-ink); letter-spacing:-.05em; margin:0; }
+.pd-olfactory-heading > span { border:1px solid var(--kf-border); border-radius:20px; padding:6px 10px; font:600 12px/1.3 var(--kf-retail-font); color:var(--kf-muted); text-align:center; }
+.pd-olfactory-grid { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr); gap:16px; align-items:start; }
+.pd-olfactory-grid > :only-child { grid-column:1/-1; }
+.pd-olfactory-card { background:var(--kf-surface); color:var(--kf-ink); border:1px solid var(--kf-border); border-radius:12px; padding:clamp(16px,2.5vw,25px); }
+.pd-olfactory-card > h3 { font:700 clamp(20px,2.5vw,26px)/1.2 var(--kf-display-font); letter-spacing:-.035em; margin:0 0 17px; color:var(--kf-ink); }
+.pd-note-layers { display:flex; flex-direction:column; gap:9px; }
+.pd-note-layer { --tier-accent:#a9a66a; display:grid; grid-template-columns:105px minmax(0,1fr); gap:12px; align-items:center; padding:12px 11px; background:var(--kf-paper); border:1px solid var(--kf-border); border-left:3px solid var(--tier-accent); border-radius:8px; }
+.pd-note-layer--1 { --tier-accent:#a86776; }
+.pd-note-layer--2 { --tier-accent:#b2915a; }
+.pd-note-layer-heading { display:flex; flex-direction:column; gap:4px; min-width:0; }
+.pd-note-layer-heading strong { font:700 14px/1.25 var(--kf-display-font); color:var(--kf-ink); }
+.pd-note-layer-heading span { font:400 11px/1.35 var(--kf-retail-font); color:var(--kf-muted); }
+.pd-note-visuals { display:grid; grid-template-columns:repeat(auto-fit,minmax(69px,1fr)); align-items:start; gap:12px 8px; }
+.pd-note-visual { display:flex; flex-direction:column; align-items:center; text-align:center; gap:7px; min-width:0; }
+.pd-note-visual > span:first-child { border-radius:10px !important; box-shadow:0 2px 8px #0001; border-color:var(--kf-border) !important; color:var(--kf-wine) !important; }
+.pd-note-visual > span:last-child { font:500 11px/1.25 var(--kf-retail-font); color:var(--kf-ink); overflow-wrap:anywhere; text-transform:capitalize; }
+.pd-accord-caption { color:var(--kf-muted); font:400 12px/1.45 var(--kf-retail-font); margin:-9px 0 18px; }
+.pd-accord-list { display:flex; flex-direction:column; gap:15px; }
+.pd-accord-row > div:first-child { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:5px; color:var(--kf-ink); font:600 13px/1.25 var(--kf-retail-font); text-transform:capitalize; }
+.pd-accord-row strong { font:500 11px/1.25 var(--kf-retail-font); color:var(--kf-muted); }
+.pd-accord-meter { height:11px; width:100%; background:var(--kf-paper); border:1px solid var(--kf-border); border-radius:12px; overflow:hidden; }
+.pd-accord-meter span { height:100%; display:block; border-radius:10px; }
+.pd-wear-card { margin-top:16px; }
+.pd-wear-groups { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+.pd-wear-group h4 { margin:0 0 10px; font:600 13px/1.3 var(--kf-retail-font); color:var(--kf-muted); }
+.pd-wear-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+.pd-wear-option { border:1px solid var(--kf-border); border-radius:9px; padding:13px 9px; display:flex; flex-direction:column; align-items:center; gap:6px; background:var(--kf-paper); color:var(--kf-muted); text-align:center; }
+.pd-wear-option--active { border-color:#b99b62; color:var(--kf-ink); background:rgba(183,155,98,.10); }
+.pd-wear-icon { width:44px; height:44px; border-radius:50%; display:grid; place-items:center; color:var(--kf-muted); border:1px solid var(--kf-border); }
+.pd-wear-option--active .pd-wear-icon { background:#e4ce98; border-color:#b49b62; color:#403019; }
+.pd-wear-option strong { font:650 13px/1.2 var(--kf-retail-font); }
+.pd-wear-option small { font:500 10px/1.2 var(--kf-retail-font); text-wrap:balance; }
+.pd-wear-option--active small { color:var(--kf-wine); }
+.pd-related--retail { padding:32px 0 44px; background:var(--kf-paper); border-top:1px solid var(--kf-border); }
+.pd-related--retail .pd-related-inner { max-width:1160px; padding:0 18px; }
+.pd-related--retail .pd-related-head { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:17px; }
+.pd-related--retail .pd-related-title { font:750 clamp(24px,3vw,32px)/1.15 var(--kf-display-font); margin:0; -webkit-text-stroke:0; }
+.pd-related-head p { color:var(--kf-muted); font:400 12px/1.4 var(--kf-retail-font); margin:5px 0 0; }
+.pd-related-nav { display:flex; gap:6px; flex-shrink:0; }
+.pd-related-nav button { width:40px; height:40px; border:1px solid var(--kf-border); border-radius:50%; color:var(--kf-ink); background:var(--kf-surface); font:600 19px/1 var(--kf-retail-font); cursor:pointer; }
+.pd-related-nav button:disabled { opacity:.35; cursor:default; }
+.pd-related--retail .pd-related-strip { display:flex !important; gap:12px !important; overflow-x:auto; scroll-snap-type:x mandatory; padding:2px 0 8px; scrollbar-width:thin; }
+.pd-related--retail .pd-related-strip::-webkit-scrollbar { display:block; height:5px; }
+.pd-related--retail .pd-related-strip > .vitrina-card { flex:0 0 calc((100% - 36px)/4); min-width:0; scroll-snap-align:start; align-self:stretch; }
+.pd-related--retail .pd-related-all { display:inline-flex; margin-top:14px; color:var(--kf-wine); font:600 13px/1.4 var(--kf-retail-font); text-decoration:none; }
+.vitrina-card--modern-preview .vitrina-status-chip--divisa {
+  top:9px; left:0; background:#2b251c; color:#f6e3b9; border:0; border-left:3px solid #ccad70;
+  border-radius:0 7px 7px 0; padding:7px 9px 7px 6px; font:700 10px/1.2 var(--kf-retail-font);
+  letter-spacing:.045em; box-shadow:0 2px 8px #0002; max-width:calc(100% - 44px);
+}
+.vitrina-status-divisa-mark { display:grid; place-items:center; width:15px; height:15px; flex:0 0 15px; border-radius:50%; background:#d7b77b; color:#2b251c; font:750 11px/1 var(--kf-retail-font); }
+@media(max-width:1023px) {
+  .pd-olfactory-grid { grid-template-columns:minmax(0,1fr); }
+  .pd-related--retail .pd-related-strip > .vitrina-card { flex-basis:calc((100% - 24px)/3); }
+}
+@media(max-width:767px) {
+  .pd-page--retail .pd-gallery .pd-img-wrap { max-height:none; padding:5px; border-radius:12px; }
+  .pd-page--retail .pd-gallery .pd-img-photo { max-height:46vh; border-radius:7px; }
+  .pd-photo-ticket { left:5px; top:12px; font-size:9px; padding:7px 8px; }
+  .pd-page--retail .pd-gallery .pd-favorite { top:12px; right:12px; width:39px; height:39px; }
+  .pd-page--retail .pd-olfactory .pd-dark-inner { padding:28px 16px !important; }
+  .pd-olfactory-heading { gap:6px; padding-bottom:12px; }
+  .pd-olfactory-heading h2 { font-size:27px; }
+  .pd-olfactory-heading > span { font-size:10px; max-width:120px; }
+  .pd-olfactory-grid { gap:12px; }
+  .pd-olfactory-card { padding:14px; }
+  .pd-note-layer { grid-template-columns:1fr; gap:10px; padding:10px; }
+  .pd-note-layer-heading { flex-direction:row; justify-content:space-between; align-items:baseline; gap:6px; }
+  .pd-note-layer-heading span { text-align:right; }
+  .pd-note-visuals { grid-template-columns:repeat(auto-fit,minmax(64px,1fr)); gap:11px 6px; }
+  .pd-wear-groups { grid-template-columns:1fr; gap:15px; }
+  .pd-related--retail .pd-related-strip > .vitrina-card { flex-basis:calc((100% - 20px)/2.05); }
+  .pd-related-head p { font-size:11px; }
+  .pd-related-nav button { width:35px; height:35px; }
+}
+@media(max-width:420px) {
+  .vitrina-card--modern-preview .vitrina-status-chip--divisa { font-size:8px; padding:6px; gap:4px; }
+  .vitrina-status-divisa-mark { width:12px; height:12px; flex-basis:12px; font-size:9px; }
+}
+
+@media(min-width:768px) { .pd-note-layer--0 {width:88%;align-self:center} .pd-note-layer--1 {width:94%;align-self:center} .pd-note-layer--2 {width:100%} }

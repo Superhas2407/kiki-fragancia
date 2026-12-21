@@ -149,6 +149,7 @@ export default function VitrinaCard({ product, badge = null, ribbon = null, ribb
           : promotion ? <span className="vitrina-status-chip vitrina-status-chip--special"><span className="vitrina-ticket-copy"><small>PROMO DIVISAS</small><strong>{promotion.label}</strong></span></span>
           : effectiveDiscount ? <span className="vitrina-status-chip vitrina-status-chip--discount"><span className="vitrina-ticket-copy"><small>DESCUENTO · DIVISAS</small><strong>−{effectiveDiscount}%</strong></span></span>
           : ribbon || badge ? <span className="vitrina-status-chip vitrina-status-chip--other">{ribbon || badge}</span>
+          : product.precioUSD > 0 ? <span className="vitrina-status-chip vitrina-status-chip--divisa"><span className="vitrina-status-divisa-mark" aria-hidden="true">$</span><span>PROMO DIVISA</span></span>
           : null
         ) : <>
         {badge && (
