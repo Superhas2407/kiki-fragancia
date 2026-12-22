@@ -1,0 +1,106 @@
+/* Shared retail system for the customer journey. Scoped to the redesigned screens.
+   The repository contains Gotham Bold/Black, not a licensed regular webfont.
+   Use the existing retail system sans for long text, Gotham Bold for hierarchy. */
+:root {
+ --kf-experience-body:var(--kf-retail-font,'Avenir Next','Segoe UI',system-ui,sans-serif);
+ --kf-experience-display:'KikiGotham',var(--kf-experience-body);
+ --kf-experience-ink:var(--kf-ink);
+ --kf-experience-muted:var(--kf-muted);
+ --kf-experience-paper:var(--kf-paper);
+ --kf-experience-surface:var(--kf-surface);
+ --kf-experience-border:var(--kf-border);
+ --kf-experience-primary:var(--kf-action);
+ --kf-experience-primary-ink:var(--kf-action-ink);
+ --kf-experience-radius:12px;
+ --kf-experience-control:8px;
+}
+:root :is(.kf-account-page,.kfg-page,.kfg-entry,.kcmp-page,.kcmp-catalog,.kfp-section,.kfp-affinity,.kfpo-section,.kfr-panel,.kfr-action,.kf-filter-panel,.kf-filter-sheet,.kf-catalog-toolbar,.kiki-install-inline){
+ font-family:var(--kf-experience-body);font-weight:400;line-height:1.45;-webkit-text-stroke:0;
+}
+:root :is(.kf-account-page,.kfg-page,.kcmp-page,.kcmp-catalog,.kfp-section,.kfp-affinity,.kfpo-section,.kfr-panel,.kfr-action){
+ --ink:var(--kf-experience-ink);--ink-mute:var(--kf-experience-muted);
+ --bg:var(--kf-experience-paper);--raised:var(--kf-experience-surface);--line2:var(--kf-experience-border);
+ --kfg-surface:var(--kf-experience-surface);--kfg-line:var(--kf-experience-border);
+ --kcmp-surface:var(--kf-experience-surface);--kcmp-line:var(--kf-experience-border);
+ --kfp-surface:var(--kf-experience-surface);--kfp-ink:var(--kf-experience-ink);--kfp-muted:var(--kf-experience-muted);--kfp-line:var(--kf-experience-border);
+ --account-surface:var(--kf-experience-surface);
+ --offer-surface:var(--kf-experience-surface);--offer-line:var(--kf-experience-border);
+ color:var(--kf-experience-ink);
+}
+:root :is(.kf-account-page,.kfg-page,.kcmp-page,.kfp-section,.kfp-affinity,.kfpo-section,.kfr-panel,.kf-filter-panel,.kf-filter-sheet) :is(h1,h2,h3){
+ font-family:var(--kf-experience-display);font-weight:700;letter-spacing:-.035em;line-height:1.22;overflow-wrap:anywhere;
+}
+:root :is(.kfp-section,.kfpo-section,.kfr-panel) >header{gap:12px;align-items:flex-start;flex-wrap:wrap}
+:root :is(.kf-account-page,.kfg-page,.kcmp-page,.kfp-section,.kfp-affinity,.kfpo-section,.kfr-panel) :is(.kfp-name,.kfg-product-name,.kc-product-name,.kcmp-showcase-content h2,.kf-account-product-copy>a,.kfpo-card h3,.kfr-info>a){
+ font-family:var(--kf-experience-body);font-weight:650;line-height:1.35;
+}
+:root :is(.kf-account-page,.kfg-page,.kcmp-page,.kfp-section,.kfp-affinity,.kfpo-section,.kfr-panel) :is(.kfp-price strong,.kfg-price strong,.kcmp-price strong,.kfpo-price strong){font-family:var(--kf-experience-display);font-weight:700;font-variant-numeric:tabular-nums}
+:root :is(.kfg-primary,.kcmp-primary,.kcmp-detail-cta,.kfp-primary,.kfpo-cta,.kfr-button,.kf-account-link,.kf-filter-show-results){
+ background:var(--kf-experience-primary);color:var(--kf-experience-primary-ink);border:1px solid transparent;
+ border-radius:var(--kf-experience-control);min-height:44px;font-family:var(--kf-experience-body);font-size:13px;font-weight:650;
+}
+:root :is(.kf-account-profile,.kc-empty) .kf-account-link{background:#efe5cf;color:#211d16}
+:root :is(.kfg-primary,.kcmp-primary,.kf-filter-show-results):disabled{opacity:.6}
+:root :is(.kfg-secondary,.kcmp-card-toggle,.kfp-secondary,.kfg-result-compare,.kfr-refresh,.kfr-remove,.kf-filter-pill,.kf-filter-close){min-height:44px;border-radius:var(--kf-experience-control);font-family:var(--kf-experience-body);font-size:13px;font-weight:600}
+:root :is(.kfg-result-compare,.kcmp-card-toggle).selected{background:var(--kf-experience-primary);color:var(--kf-experience-primary-ink);border-color:transparent}
+:root :is(.kfp-card,.kfpo-card,.kcmp-showcase,.kcmp-info-card,.kfg-result-card,.kc-card,.kf-account-product,.kfr-panel,.kf-account-panel,.kfg-panel,.kcmp-picker,.kcmp-pair-picker,.kc-picker,.kc-insights){border-radius:var(--kf-experience-radius)}
+:root :is(.kfp-copy>small,.kfp-price small,.kfp-reason,.kfpo-reason,.kfpo-match,.kfpo-note,.kfg-result-body>small,.kfg-price span,.kfg-result-body li,.kcmp-brand,.kcmp-price span,.kcmp-chips span,.kc-card-body>small,.kf-account-product-copy small,.kfr-info small){
+ font-size:12px;font-weight:450;line-height:1.45;color:var(--kf-experience-muted);
+}
+:root :is(.kfp-detail,.kfg-detail,.kcmp-text-button,.kf-account-text-link,.kfpo-section>header>a){min-height:44px;display:inline-flex;align-items:center;font-size:13px;font-weight:600}
+:root :is(.kfp-photo,.kfg-photo,.kcmp-photo,.kc-photo,.kf-account-product-photo,.kfpo-photo){background:#f1ece3}
+:root:not([data-theme='warm']) :is(.kfp-photo,.kfg-photo,.kcmp-photo,.kcmp-photo-wrap,.kc-photo,.kf-account-product-photo,.kfpo-photo){background:#2b2723}
+:root :is(.kfp-photo img,.kfg-photo img,.kcmp-photo img,.kc-photo img,.kf-account-product-photo img,.kfpo-photo img){object-fit:contain;object-position:center}
+:root :is(.kfp-affinity-main,.kcmp-personal-cta,.kfg-panel,.kfpo-card,.kfr-panel){min-width:0}
+:root :is(.kfg-result-head,.kcmp-heading)>div{min-width:0}
+:root :is(.kfg-back,.kcmp-back){font-size:13px;font-weight:500}
+:root .kcmp-remove{width:40px;height:40px}
+:root .kcmp-pair-options button{min-height:44px;font-size:12px}
+:root .kcmp-page .kcmp-stock-pill{font-size:11px}
+:root .kf-filter-panel .kf-filter-pill{min-height:38px;font-size:12px}
+:root .kf-filter-panel-mobile .kf-filter-pill{min-height:44px;font-size:13px}
+:root .kf-filter-choice-label{font-size:13px}
+:root .kf-filter-search input{font-size:16px}
+:root .kf-filter-heading>button,.kf-filter-more,.kf-filter-reset{min-height:44px}
+:root .kf-account-shortcuts{grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}
+:root .kf-account-shortcuts a{min-height:64px;flex-wrap:wrap;gap:6px;line-height:1.25;text-align:center;overflow-wrap:anywhere;font-size:13px;font-weight:600}
+:root .kf-account-shortcuts small{font-size:11px}
+:root .kf-account-page .kf-account-text-link{white-space:normal}
+:root .kf-account-page :is(#reposiciones,#recomendaciones,#promociones-para-ti){scroll-margin-top:calc(var(--account-offset) + 16px)}
+.pd-page--retail .pd-actions .kfr-action{grid-column:1/-1;margin:0}
+.pd-page--retail .kfr-action p{font-size:13px;color:var(--kf-experience-muted);line-height:1.4}
+:root .tienda-page .tienda-hero-title{font-family:var(--kf-experience-display)!important;font-style:normal!important;font-weight:700!important;letter-spacing:-.04em!important}
+:root .tienda-page .tienda-hero-count{font-family:var(--kf-experience-body)!important;font-size:12px!important;font-weight:500!important;color:#f7f2ea!important;letter-spacing:.05em!important}
+.kf-catalog-help{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.kf-catalog-help a{min-height:44px;display:inline-flex;align-items:center;gap:6px;color:var(--kf-experience-ink);font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+body:has(.cookie-banner--retail) .kf-wa-fab{display:none!important}
+@media(max-width:900px){:root .kf-account-shortcuts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){
+ :root .kf-wa-fab{width:44px!important;height:44px!important;right:12px!important;box-shadow:0 3px 10px #0002!important;animation:none!important}
+ :root .kf-wa-fab svg{width:22px;height:22px}
+ :root :is(.kfp-detail,.kfg-detail,.kcmp-detail-cta,.kfg-result-compare,.kcmp-card-toggle){min-height:44px;font-size:12px}
+ :root .kcmp-heading{align-items:start;flex-wrap:wrap}
+ :root .kcmp-heading .kcmp-text-button{margin-left:auto}
+ :root .kfg-result-head{flex-wrap:wrap;align-items:start}
+ :root .kfg-result-head .kfg-secondary{max-width:none}
+ :root .kfg-compare-bar{flex-wrap:wrap}
+ :root .kf-account-head>.kf-account-text-link{font-size:0;min-height:44px}
+ :root .kf-account-shortcuts a{min-height:66px;font-size:12px}
+ :root .kf-account-empty{flex-wrap:wrap}
+ :root .kfp-affinity-actions{grid-template-columns:1fr}
+}
+@media(max-width:380px){
+ :root .kfpo-card{grid-template-columns:minmax(82px,30%) minmax(0,1fr)}
+ :root .kfpo-body{padding:10px}
+ :root .kf-filter-panel-mobile .kf-filter-price-form{grid-template-columns:repeat(2,minmax(0,1fr))}
+ :root .kf-filter-panel-mobile .kf-filter-price-apply{grid-column:1/-1;min-height:44px}
+ :root .kcmp-showcase-content,.kfg-result-body,.kfp-copy{padding:9px}
+ :root .kcmp-product-meta span{overflow-wrap:anywhere}
+ :root .kfr-heading h2{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){.kf-wa-fab{animation:none!important}}
+
+:root .kiki-install-action{min-height:44px;font-size:13px;font-weight:650;border-radius:var(--kf-experience-control)}
+:root .kiki-install-dismiss{min-height:44px;width:40px}
+@media(max-width:520px){:root .kiki-install-row{grid-template-columns:38px minmax(0,1fr) 40px}}
+.kf-promo-help{display:flex;justify-content:flex-end;margin:12px 0 0}.kf-promo-help a{display:inline-flex;align-items:center;min-height:44px;color:var(--kf-experience-ink);font:600 13px/1.4 var(--kf-experience-body);text-decoration:underline;text-underline-offset:4px}

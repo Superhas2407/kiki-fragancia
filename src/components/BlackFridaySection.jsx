@@ -107,6 +107,7 @@ export default function BlackFridaySection({ full = false }) {
           <p className="promo-showcase-note">Promociones en divisas. Solo modelos participantes. Sujeto a disponibilidad.</p>
           {full && <CustomBanner />}
         </>}
+        {full&&<div className="kf-promo-help"><a href="https://wa.me/584149112002?text=Hola%2C%20me%20gustar%C3%ADa%20consultar%20las%20promociones" target="_blank" rel="noopener noreferrer">Consultar promociones por WhatsApp →</a></div>}
       </div>
     </section>
   )

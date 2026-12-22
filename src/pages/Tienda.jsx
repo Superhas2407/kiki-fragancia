@@ -330,7 +330,7 @@ export default function Tienda() {
 
               <div className="tienda-main-pad">
                 <CatalogToolbar query={searchQuery} setQuery={setSearchQuery} sort={sortBy} setSort={setSortBy} count={filtered.length} activeCount={activeFilterCount} onOpen={()=>setDrawerOpen(true)} stock={stock} setStock={setStock} promos={soloPromociones} togglePromos={togglePromos} discovery={discovery} onToggleDiscovery={toggleDiscovery}/>
-                <div className="kf-catalog-promo-caption"><span>{soloPromociones?'Combos seleccionados · Pago en divisas':''}</span><Link to="/promociones">Ver promociones</Link></div>
+                <div className="kf-catalog-help">{soloPromociones&&<span>Combos seleccionados · Pago en divisas</span>}<Link to="/promociones">Ver promociones →</Link><a href="https://wa.me/584149112002?text=Hola%2C%20me%20gustar%C3%ADa%20asesor%C3%ADa%20para%20elegir%20una%20fragancia" target="_blank" rel="noopener noreferrer">Asesoría por WhatsApp →</a></div>
               </div>
 
               {/* Banner colección activa */}

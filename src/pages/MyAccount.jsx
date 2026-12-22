@@ -16,7 +16,7 @@ import CustomerCollection from '../components/CustomerCollection'
 import './MyAccount.css'
 
 function AccountIcon({name}){
-  const paths={bottle:<><path d="M9 3h6v4H9zM10 7v2m4-2v2M7 9h10a3 3 0 0 1 3 3v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a3 3 0 0 1 3-3z"/><path d="M9 14h6v3H9z"/></>,heart:<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>,bookmark:<path d="M6 4h12v17l-6-4-6 4z"/>,profile:<><circle cx="12" cy="8" r="3"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></>,arrow:<path d="M4 12h15m-6-6 6 6-6 6"/>,search:<><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></>}
+  const paths={bell:<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0"/>,tag:<><path d="M20 13 13 20 3 10V3h7z"/><circle cx="7.5" cy="7.5" r="1"/></>,bottle:<><path d="M9 3h6v4H9zM10 7v2m4-2v2M7 9h10a3 3 0 0 1 3 3v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a3 3 0 0 1 3-3z"/><path d="M9 14h6v3H9z"/></>,heart:<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>,bookmark:<path d="M6 4h12v17l-6-4-6 4z"/>,profile:<><circle cx="12" cy="8" r="3"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></>,arrow:<path d="M4 12h15m-6-6 6 6-6 6"/>,search:<><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></>}
   return <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>
 }
 function ProductTile({product,detail,onRemove,disabled}){
@@ -64,6 +64,8 @@ function CustomerPanel({session}){
       <a href="#preferencias"><AccountIcon name="profile"/><span>Mi perfil</span></a>
       <a href="#favoritos"><AccountIcon name="heart"/><span>Favoritos</span>{wish.status==='ready'&&wish.ids.length>0&&<small>{wish.ids.length}</small>}</a>
       <a href="#busquedas"><AccountIcon name="bookmark"/><span>Búsquedas</span>{saved.length>0&&<small>{saved.length}</small>}</a>
+      <a href="#reposiciones"><AccountIcon name="bell"/><span>Reposiciones</span></a>
+      <Link to="/promociones"><AccountIcon name="tag"/><span>Promociones</span></Link>
     </nav>
     <div className="kf-account-overview">
       <section className="kf-account-profile" id="preferencias">
