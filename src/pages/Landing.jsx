@@ -9,6 +9,8 @@ import QuickGenero from '../components/QuickGenero'
 import { useIndexProducts } from '../context/SanityProductsContext'
 import { toSlug } from '../lib/slugs'
 
+const PersonalDiscovery = lazy(() => import('../components/PersonalDiscovery').then(m=>({default:m.PersonalDiscovery})))
+const RecentlyViewed = lazy(() => import('../components/PersonalDiscovery').then(m=>({default:m.RecentlyViewed})))
 const MustHaveMen   = lazy(() => import('../components/MustHaveMen'))
 const QuickOcasion  = lazy(() => import('../components/QuickOcasion'))
 const MustHaveWomen = lazy(() => import('../components/MustHaveWomen'))
@@ -52,6 +54,7 @@ export default function Landing() {
       <main className="kf-landing">
         <Hero />
         <BlackFridaySection />
+        <Suspense fallback={null}><div className="kfp-wide"><PersonalDiscovery/><RecentlyViewed/></div></Suspense>
         <QuickGenero />
         <BestsellerRow />
         <NewLaunchBanner />

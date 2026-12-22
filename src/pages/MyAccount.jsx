@@ -3,14 +3,13 @@ import {Link} from 'react-router-dom'
 import {useAuth} from '../context/AuthContext'
 import {useWishlist} from '../context/WishlistContext'
 import {useIndexProducts,resolveProductImage} from '../context/SanityProductsContext'
-import {cleanSavedSearches,profileLabels,rankRecommendations} from '../lib/customer-discovery'
+import {cleanSavedSearches,profileLabels} from '../lib/customer-discovery'
 import {updateCustomerMetadata} from '../lib/customer-metadata'
-import {notesLookup} from '../data/notes-lookup'
-import {acordesByProduct} from '../data/acordes-index'
 import {toSlug} from '../lib/slugs'
 import {writeDiscovery} from '../lib/discovery'
 import {cleanPreferences} from '../lib/customer-discovery'
 import Footer from '../components/Footer'
+import {PersonalDiscovery,RecentlyViewed} from '../components/PersonalDiscovery'
 import CustomerCollection from '../components/CustomerCollection'
 import './MyAccount.css'
 
@@ -35,7 +34,6 @@ function CustomerPanel({session}){
   const tags=profileLabels(profile)
   const saved=cleanSavedSearches(meta.kiki_saved_searches_v1)
   const favorites=products.filter(p=>wish.ids.includes(p.id))
-  const recommended=useMemo(()=>rankRecommendations(products.map(p=>Array.isArray(p.acordes)?p:{...p,acordes:acordesByProduct[p.id]||[]}),profile,notesLookup,wish.ids,6),[products,profile,wish.ids])
   async function removeSearch(query){
     if(busy)return
     setBusy(true);setStatus('')
@@ -87,7 +85,8 @@ function CustomerPanel({session}){
       {favorites.length?<div className="kf-account-grid">{favorites.map(product=><ProductTile key={product.id} product={product} disabled={wish.busy} onRemove={()=>wish.toggle(product.id)}/>)}</div>:wish.status==='ready'&&<div className="kf-account-empty"><AccountIcon name="heart"/><p>Guarda los perfumes que te gustan para tenerlos siempre a mano.</p><Link to="/tienda" className="kf-account-text-link">Explorar <AccountIcon name="arrow"/></Link></div>}
     </section>
     {!tags.length&&wish.status==='ready'&&!favorites.length&&discover.length>0&&<section className="kf-account-section"><div className="kf-account-section-head"><h2>Descubre fragancias</h2><Link className="kf-account-text-link" to="/tienda">Ver tienda <AccountIcon name="arrow"/></Link></div><div className="kf-account-grid">{discover.map(product=><ProductTile key={product.id} product={product}/>)}</div></section>}
-    {tags.length>0&&<section className="kf-account-section" id="recomendaciones"><div className="kf-account-section-head"><h2>Fragancias para ti</h2><span>Según tus preferencias</span></div>{recommended.length?<div className="kf-account-grid">{recommended.map(({product,matched})=><ProductTile key={product.id} product={product} detail={matched.slice(0,3).map(m=>m.label).join(' · ')}/>)}</div>:<p>No hay coincidencias disponibles. Prueba otras preferencias.</p>}</section>}
+    <PersonalDiscovery account/>
+    <RecentlyViewed/>
   </>
 }
 export default function MyAccount(){

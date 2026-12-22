@@ -14,6 +14,8 @@ import { usePromotions } from '../context/PromotionsContext'
 import { NOTES_IMAGES } from '../data/notes-images'
 import { useWishlist } from '../context/WishlistContext'
 import Footer from '../components/Footer'
+import {ProductAffinity,RecentlyViewed} from '../components/PersonalDiscovery'
+import {useRecentViews} from '../context/RecentViewsContext'
 import {productWear} from '../data/wear-index'
 
 // SVG icons per note family — no emoji, consistent with luxury aesthetic
@@ -714,6 +716,7 @@ export default function ProductDetail() {
   const oferta = useOfertaDelDia() // { id, setAt, precio } del producto activo en /kiki-desk, o null
 
   const indexProducts = useIndexProducts()
+  const {record:recordView}=useRecentViews()
 
   // Slug fallback: si ningún producto matchea el slug exacto (típicamente porque
   // el nombre cambió en Sanity y el slug quedó viejo), busca por casa + ml —
@@ -807,6 +810,8 @@ export default function ProductDetail() {
     _ofertaDelDiaActiva: true,
   } : rawProduct
   const storePromotion = promotionForProduct(product, promotions)
+  const viewedId=product?.id
+  useEffect(()=>{if(viewedId!=null)recordView(viewedId)},[viewedId,recordView])
 
   // Si el producto se resolvió por un slug viejo (nombre cambiado en Sanity), corrige
   // silenciosamente la URL a la canónica actual — sin recargar ni mostrar "no encontrado".
@@ -1131,6 +1136,7 @@ export default function ProductDetail() {
           </div>
         </div>
 
+        <ProductAffinity product={liveData?{...product,...liveData}:product}/>
         {(showNotes || accords.length > 0 || cuando) ? <section className="pd-dark pd-olfactory" id="perfil-olfativo" aria-labelledby="pd-olfactory-heading">
           <div className="kiki-container pd-dark-inner">
             <header className="pd-olfactory-heading">
@@ -1188,6 +1194,7 @@ export default function ProductDetail() {
 
       <div className="pd-page-end">
         <RelatedProducts product={product} tasa={tasa} oferta={oferta} />
+        <div className="kfp-wide"><RecentlyViewed excludeId={product.id}/></div>
         <Footer />
       </div>
     </>

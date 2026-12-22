@@ -21,6 +21,7 @@ import WhatsAppFab from './components/WhatsAppFab'
 import AnnouncementBar from './components/AnnouncementBar'
 import ConsentBanner from './components/ConsentBanner'
 import {InstallProvider} from './components/InstallBanner'
+import {RecentViewsProvider} from './context/RecentViewsContext'
 import OfertaDelDia from './components/OfertaDelDia'
 const WishlistDrawer  = lazy(() => import('./components/WishlistDrawer'))
 const Tienda          = lazy(() => import('./pages/Tienda'))
@@ -150,7 +151,7 @@ export default function App() {
                 } />
                 <Route path="*" element={
                   <SanityProductsProvider><PromotionsProvider><WishlistProvider><CurrencyProvider><ThemeProvider>
-                    <InstallProvider><AppShell /></InstallProvider>
+                    <InstallProvider><RecentViewsProvider><AppShell /></RecentViewsProvider></InstallProvider>
                   </ThemeProvider></CurrencyProvider></WishlistProvider></PromotionsProvider></SanityProductsProvider>
                 } />
               </Routes>

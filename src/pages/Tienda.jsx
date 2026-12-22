@@ -4,6 +4,7 @@ import { Link, useSearchParams, useNavigate } from 'react-router-dom'
 import Footer from '../components/Footer'
 import { useIndexProducts } from '../context/SanityProductsContext'
 import VitrinaCard from '../components/VitrinaCard'
+import {PersonalDiscovery} from '../components/PersonalDiscovery'
 import './FragranceGuide.css'
 import {CompareToolbar,CompareToggle} from '../components/CompareSelector'
 import {cleanCompareIds,toggleCompare,COMPARE_LIMIT} from '../lib/product-compare'
@@ -354,6 +355,7 @@ export default function Tienda() {
 
               <div className="tienda-main-pad" style={compareActive?{position:"sticky",top:"calc(var(--bar-h,0px) + var(--kiki-header-h,76px))",zIndex:15,background:C.bg}:undefined}><CompareToolbar active={compareActive} setActive={setCompareActive} ids={compareIds} products={products} clear={()=>setCompareIds([])} onRemove={toggleComparison}/></div>
 
+              {!hasFilters&&!compareActive&&!searchQuery&&!urlGenero&&!urlTipo&&!urlColeccion&&<div className="tienda-main-pad"><PersonalDiscovery limit={4}/></div>}
               {/* Grid de productos */}
               <div className="tienda-products-stage tienda-main-pad" style={{ paddingBottom: 80 }}>
                 {filtered.length === 0 ? (
