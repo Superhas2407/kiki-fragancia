@@ -1,7 +1,7 @@
 import {useMemo,useRef,useState} from 'react'
 import {Link} from 'react-router-dom'
 import {resolveProductImage} from '../context/SanityProductsContext'
-import {updateCustomerMetadata} from '../lib/customer-metadata'
+import {mutateCustomerCollection} from '../lib/customer-collection-write'
 import {acordesByProduct} from '../data/acordes-index'
 import {toSlug} from '../lib/slugs'
 import {COLLECTION_LIMIT,cleanCollection,addToCollection,rateCollection,searchCollectionProducts,collectionInsights,collectionComplements} from '../lib/customer-collection'
@@ -26,10 +26,10 @@ export default function CustomerCollection({session,products}){
   const insight=collectionInsights(collection,products,acordesByProduct)
   const complements=collectionComplements(collection,products,acordesByProduct)
   const full=collection.length>=COLLECTION_LIMIT
-  async function save(next,message){
+  async function save(transform,message){
     if(lock.current)return false
     lock.current=true;setBusy(true);setStatus('');setError(false)
-    try{await updateCustomerMetadata(session.user.id,{kiki_collection_v1:cleanCollection(next)});setStatus(message);return true}
+    try{const result=await mutateCustomerCollection(session.user.id,transform);setStatus(result.changed?message:'No hay cambios que guardar.');return result.changed}
     catch{setError(true);setStatus('No pudimos guardar el cambio. Inténtalo de nuevo.');return false}
     finally{lock.current=false;setBusy(false)}
   }
@@ -37,7 +37,7 @@ export default function CustomerCollection({session,products}){
     if(full)return
     const next=addToCollection(collection,product)
     if(next.length===collection.length){setError(true);setStatus('Este perfume ya está en tu colección.');return}
-    if(await save(next,'Perfume agregado a tu colección.')){setQuery('');setHouse('');setName('');setManual(false);setAdding(false)}
+    if(await save(current=>addToCollection(current,product),'Perfume agregado a tu colección.')){setQuery('');setHouse('');setName('');setManual(false);setAdding(false)}
   }
   return <section className="kf-account-section kc-collection" id="coleccion">
     <div className="kf-account-section-head"><div><h2>Mi colección</h2>{collection.length>0&&<p className="kc-count">{collection.length} {collection.length===1?'fragancia':'fragancias'}</p>}</div><button className="kf-account-link" type="button" aria-expanded={adding} disabled={full||busy} onClick={()=>{setAdding(!adding);setManual(false);setStatus('')}}>{adding?'Cerrar':'+ Agregar perfume'}</button></div>
@@ -54,8 +54,8 @@ export default function CustomerCollection({session,products}){
     {collection.length>0&&<div className="kc-grid">{collection.map(item=>{const p=byId.get(item.id);return <article className="kc-card" key={item.key}>
       {p?<Link to={productUrl(p)}><Photo product={p}/></Link>:<Photo/>}
       <div className="kc-card-body"><small>{p?.house||item.house}{(p?.ml||item.ml)?' · '+(p?.ml||item.ml)+' ml':''}</small>{p?<Link to={productUrl(p)} className="kc-product-name">{p.name}</Link>:<strong className="kc-product-name">{item.name}</strong>}
-      <label className="kc-rating">Mi valoración<select aria-label={'Valoración de '+item.name} value={item.rating} disabled={busy} onChange={e=>save(rateCollection(collection,item.key,Number(e.target.value)),'Valoración guardada.')}><option value={0}>Sin valorar</option>{[5,4,3,2,1].map(n=><option key={n} value={n}>{n} de 5 {'★'.repeat(n)}</option>)}</select></label>
-      <button className="kc-inline-button" type="button" disabled={busy} onClick={()=>save(collection.filter(x=>x.key!==item.key),'Perfume eliminado de tu colección.')}>Quitar</button></div>
+      <label className="kc-rating">Mi valoración<select aria-label={'Valoración de '+item.name} value={item.rating} disabled={busy} onChange={e=>{const rating=Number(e.target.value);save(current=>rateCollection(current,item.key,rating),'Valoración guardada.')}}><option value={0}>Sin valorar</option>{[5,4,3,2,1].map(n=><option key={n} value={n}>{n} de 5 {'★'.repeat(n)}</option>)}</select></label>
+      <button className="kc-inline-button" type="button" disabled={busy} onClick={()=>save(current=>current.filter(x=>x.key!==item.key),'Perfume eliminado de tu colección.')}>Quitar</button></div>
     </article>})}</div>}
     {collection.length>0&&<div className="kc-insights"><div className="kc-insights-title"><h3>Tu estilo olfativo</h3><p>Basado en las fragancias de tu colección con datos registrados.</p></div>
       {insight.families.covered||insight.accords.covered?<><div className="kc-traits-grid"><TraitList title="Familias olfativas" data={insight.families}/><TraitList title="Acordes predominantes" data={insight.accords}/></div><p className="kc-explanation">Los valores indican cuántos perfumes comparten cada característica; una fragancia puede tener varias.</p></>:<p>Añade perfumes del catálogo con información olfativa para descubrir los rasgos que más se repiten.</p>}

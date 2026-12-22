@@ -21,7 +21,7 @@ export default function RewardsCard({session}){
  async function join(){
   if(busy||!data?.enabled||member)return
   setBusy(true);setFeedback('')
-  try{setState({kind:'ready',data:await rpc('kiki_rewards_join')})}catch{setFeedback('No pudimos activar tu membresía. Inténtalo de nuevo.')}finally{setBusy(false)}
+  try{setState({kind:'ready',data:await rpc('kiki_rewards_join')});window.dispatchEvent(new Event('kiki-rewards-joined'))}catch{setFeedback('No pudimos activar tu membresía. Inténtalo de nuevo.')}finally{setBusy(false)}
  }
  async function copy(){
   try{await navigator.clipboard.writeText(member.code);setFeedback('Código copiado.')}catch{setFeedback('Puedes seleccionar y copiar tu código.')}
