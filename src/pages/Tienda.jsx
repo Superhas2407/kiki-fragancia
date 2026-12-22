@@ -71,7 +71,7 @@ export default function Tienda() {
   const TIENDA_PALETTES = {
     dark: {
       bg: '#0A0A0A', bg2: '#0E0C08', ink: '#F7F2EA',
-      inkMute: 'rgba(247,242,234,0.5)', inkFaint: 'rgba(247,242,234,0.3)',
+      inkMute: 'rgba(247,242,234,0.78)', inkFaint: 'rgba(247,242,234,0.66)',
       line: 'rgba(var(--gold-rgb),0.18)', line2: 'rgba(247,242,234,0.07)',
       gold: '#C9A84C', goldInk: '#E8C96A', chip: 'rgba(247,242,234,0.05)',
     },

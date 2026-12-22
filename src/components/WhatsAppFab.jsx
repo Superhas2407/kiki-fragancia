@@ -39,7 +39,7 @@ export default function WhatsAppFab() {
   const isCombo = pathname.startsWith('/promociones/') || pathname.startsWith('/tienda/')
 
   // The comparison page needs its entire width; the footer still offers WhatsApp help.
-  if (drawerOpen || pathname === '/comparar') return null
+  if (drawerOpen || pathname === '/comparar' || pathname === '/descubre') return null
 
   return (
     <a

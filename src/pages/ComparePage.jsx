@@ -9,6 +9,7 @@ import {useTasaCambio} from '../hooks/useTasaCambio'
 import {getRetailPrice} from '../lib/retail-prices'
 import {notesLookup} from '../data/notes-lookup'
 import {acordesByProduct} from '../data/acordes-index'
+import {productWear} from '../data/wear-index'
 import {toSlug} from '../lib/slugs'
 import {cleanCompareIds,toggleCompare,selectedProducts,compareUrl,compareSearch,compareTraits,preferenceMatches,collectionOverlap,comparisonView,comparePairKey,COMPARE_LIMIT} from '../lib/product-compare'
 import {CompareIcon} from '../components/CompareSelector'
@@ -27,7 +28,7 @@ function Notes({p}){
   return groups.length?<div className="kcmp-notes">{groups.map(([title,v])=><div key={title}><small>{title}</small><span>{v.join(', ')}</span></div>)}</div>:<Chips items={traits(p,'nota')}/>
 }
 function Wear({p}){
-  const options=[['Día',p.cuandoDia],['Noche',p.cuandoNoche],['Época seca',p.cuandoEpocaSeca],['Época lluviosa',p.cuandoLluviosa]].filter(([,v])=>typeof v==='boolean')
+  const wear=productWear(p),options=[['Día',wear.day],['Noche',wear.night],['Época seca',wear.dry],['Época lluviosa',wear.rain]].filter(([,v])=>typeof v==='boolean')
   return options.length?<div className="kcmp-notes">{options.map(([label,v])=><div key={label}><small>{label}</small><span>{v?'Recomendado':'Menos destacado'}</span></div>)}</div>:<span className="kcmp-missing">{notAvailable}</span>
 }
 function Personal({p,profile,collection,products}){
