@@ -4,6 +4,8 @@ import { Link, useSearchParams, useNavigate } from 'react-router-dom'
 import Footer from '../components/Footer'
 import { useIndexProducts } from '../context/SanityProductsContext'
 import VitrinaCard from '../components/VitrinaCard'
+import {CompareToolbar,CompareToggle} from '../components/CompareSelector'
+import {cleanCompareIds,toggleCompare,COMPARE_LIMIT} from '../lib/product-compare'
 import { useTheme } from '../context/ThemeContext'
 import { useAuth } from '../context/AuthContext'
 import { coleccionById } from '../data/colecciones'
@@ -82,6 +84,9 @@ export default function Tienda() {
   const C = TIENDA_PALETTES[theme] ?? TIENDA_PALETTES.warm
   const [searchParams, setSearchParams] = useSearchParams()
   const navigate = useNavigate()
+  const [compareIds,setCompareIds]=useState(()=>cleanCompareIds(searchParams.getAll('comparar')))
+  const [compareActive,setCompareActive]=useState(()=>searchParams.has('comparar'))
+  const toggleComparison=id=>setCompareIds(prev=>toggleCompare(prev,id))
   const discovery = useMemo(() => readDiscovery(searchParams), [searchParams])
   const discoveryCount = Object.values(discovery).reduce((n, v) => n + v.length, 0)
   function applyDiscovery(values) {
@@ -345,6 +350,8 @@ export default function Tienda() {
                 <SaveSearch key={session?.user?.id || 'guest'} session={session} query={searchParams.toString()} />
               </div>
 
+              <div className="tienda-main-pad" style={compareActive?{position:"sticky",top:"calc(var(--bar-h,0px) + var(--kiki-header-h,76px))",zIndex:15,background:C.bg}:undefined}><CompareToolbar active={compareActive} setActive={setCompareActive} ids={compareIds} products={products} clear={()=>setCompareIds([])} onRemove={toggleComparison}/></div>
+
               {/* Grid de productos */}
               <div className="tienda-products-stage tienda-main-pad" style={{ paddingBottom: 80 }}>
                 {filtered.length === 0 ? (
@@ -388,6 +395,7 @@ export default function Tienda() {
                                 null
                               }
                             />
+                            {compareActive&&<CompareToggle product={product} selected={compareIds.includes(String(product.id))} disabled={compareIds.length>=COMPARE_LIMIT} onToggle={toggleComparison}/>}
                           </div>
                         ))}
                       </div>
