@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import InstallBanner from './InstallBanner'
 
 const IGIcon = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -25,6 +26,7 @@ export default function Footer() {
   return (
     <footer id="contacto" className="kiki-footer kf-editorial-footer">
       <div className="kf-editorial-inner">
+        <InstallBanner />
         <div className="kf-editorial-contact">
           <div>
             <h2>¿Buscas tu próxima fragancia?</h2>
@@ -46,6 +48,7 @@ export default function Footer() {
             <h3>Explora</h3>
             <nav aria-label="Catálogo">
               <Link to="/tienda">Todas las fragancias</Link>
+              <Link to="/descubre">Descubre tu fragancia</Link>
               <Link className="kf-editorial-promo" to="/promociones">Promociones <span aria-hidden="true">↗</span></Link>
               <Link to="/tienda?genero=Masculino">Hombre</Link>
               <Link to="/tienda?genero=Femenino">Mujer</Link>

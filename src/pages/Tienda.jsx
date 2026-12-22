@@ -4,6 +4,7 @@ import { Link, useSearchParams, useNavigate } from 'react-router-dom'
 import Footer from '../components/Footer'
 import { useIndexProducts } from '../context/SanityProductsContext'
 import VitrinaCard from '../components/VitrinaCard'
+import './FragranceGuide.css'
 import {CompareToolbar,CompareToggle} from '../components/CompareSelector'
 import {cleanCompareIds,toggleCompare,COMPARE_LIMIT} from '../lib/product-compare'
 import { useTheme } from '../context/ThemeContext'
@@ -348,6 +349,7 @@ export default function Tienda() {
                 </div>}
                 <DiscoverySelection showChips={false} key={session?.user?.id || 'guest'} filters={discovery} onToggle={toggleDiscovery} onApply={applyDiscovery} session={session} />
                 <SaveSearch key={session?.user?.id || 'guest'} session={session} query={searchParams.toString()} />
+                <Link to="/descubre" className="kfg-entry"><img src="/hero/ocasion-diario-mobile.webp" alt="" loading="lazy"/><span><strong>Descubre tu próxima fragancia</strong><small>Recomendaciones según tus gustos y presupuesto</small></span><b aria-hidden="true">›</b></Link>
               </div>
 
               <div className="tienda-main-pad" style={compareActive?{position:"sticky",top:"calc(var(--bar-h,0px) + var(--kiki-header-h,76px))",zIndex:15,background:C.bg}:undefined}><CompareToolbar active={compareActive} setActive={setCompareActive} ids={compareIds} products={products} clear={()=>setCompareIds([])} onRemove={toggleComparison}/></div>
