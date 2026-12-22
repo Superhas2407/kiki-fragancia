@@ -10,6 +10,7 @@ import {writeDiscovery} from '../lib/discovery'
 import {cleanPreferences} from '../lib/customer-discovery'
 import Footer from '../components/Footer'
 import {PersonalDiscovery,RecentlyViewed} from '../components/PersonalDiscovery'
+import RewardsCard from '../components/RewardsCard'
 import PersonalOffers from '../components/PersonalOffers'
 import {RestockPanel} from '../components/RestockWatch'
 import CustomerCollection from '../components/CustomerCollection'
@@ -67,6 +68,7 @@ function CustomerPanel({session}){
       <a href="#reposiciones"><AccountIcon name="bell"/><span>Reposiciones</span></a>
       <Link to="/promociones"><AccountIcon name="tag"/><span>Promociones</span></Link>
     </nav>
+    <RewardsCard session={session}/>
     <div className="kf-account-overview">
       <section className="kf-account-profile" id="preferencias">
         <div className="kf-account-profile-content"><h2>Mi perfil olfativo</h2>

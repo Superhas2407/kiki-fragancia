@@ -1,0 +1,33 @@
+import {useEffect,useState} from 'react'
+import {validateSale,receiptRef} from '../lib/rewards'
+import {useAuth} from '../context/AuthContext'
+import './Rewards.css'
+const initial={code:'',receipt:'',channel:'store',amount:'',verified:false}
+async function rpc(name,args){const {supabase}=await import('../lib/supabaseClient');const {data,error}=await supabase.rpc(name,args);if(error)throw error;return data}
+export default function RewardsDesk(){
+ const {session}=useAuth()
+ return session?.user?.id?<StaffPanel key={session.user.id} id={session.user.id}/>:null
+}
+function StaffPanel({id}){
+ const [access,setAccess]=useState(null),[input,setInput]=useState(initial),[rev,setRev]=useState({receipt:'',reason:'',confirmed:false}),[busy,setBusy]=useState(false),[message,setMessage]=useState('')
+ useEffect(()=>{let live=true;rpc('kiki_rewards_staff_status').then(r=>{if(live)setAccess(r?.authorized===true?r:null)}).catch(()=>{if(live)setAccess(null)});return()=>{live=false}},[id])
+ const active=access?.authorized===true&&access?.enabled===true&&Number.isInteger(access.pointsPerUsd)&&access.pointsPerUsd>=1&&access.pointsPerUsd<=100
+ function field(k,v){setInput(old=>({...old,[k]:v}))}
+ async function record(e){
+  e.preventDefault();const payload=validateSale(input);if(!active||busy||!payload)return
+  setBusy(true);setMessage('')
+  try{const result=await rpc('kiki_rewards_record_sale',payload);if(typeof result?.recorded!=='boolean'||!Number.isSafeInteger(result.points)||result.points<0)throw Error('Respuesta inválida');setMessage(result.recorded?'Compra registrada: '+result.points+' puntos.':'Esta compra ya estaba registrada. No se duplicaron puntos.');setInput(initial)}catch{setMessage('No se registró la compra. Comprueba el código, la referencia y los permisos.')}finally{setBusy(false)}
+ }
+ async function reverse(e){
+  e.preventDefault();const receipt=receiptRef(rev.receipt),reason=rev.reason.trim()
+  if(!access?.authorized||busy||!receipt||reason.length<3||reason.length>180||!rev.confirmed)return
+  setBusy(true);setMessage('')
+  try{const result=await rpc('kiki_rewards_reverse_sale',{p_receipt:receipt,p_reason:reason});if(typeof result!=='boolean')throw Error('Respuesta inválida');setMessage(result?'Compra anulada. Se descontaron sus puntos.':'No se encontró una compra pendiente de anulación.');setRev({receipt:'',reason:'',confirmed:false})}catch{setMessage('No se pudo anular la compra.')}finally{setBusy(false)}
+ }
+ // Never show privileged data or controls based on route access or user metadata.
+ return <section className="kd-module kfrw-desk" id="kd-rewards"><h2>Kiki Rewards</h2>{!access?.authorized?<p>La gestión de membresías requiere habilitar el módulo y asignar permisos específicos.</p>:<>
+ <p>{active?'Registra únicamente compras pagadas y verificadas en el sistema de ventas.':'Acumulación desactivada. No se pueden registrar compras nuevas.'}</p>
+ {active&&<form className="kfrw-form" onSubmit={record}><label>Código de membresía<input required value={input.code} onChange={e=>field('code',e.target.value)} placeholder="KF-…" autoComplete="off"/></label><label>Referencia única de factura o pedido<input required maxLength={80} value={input.receipt} onChange={e=>field('receipt',e.target.value)} placeholder="Identificador del comprobante" autoComplete="off"/></label><label>Canal<select value={input.channel} onChange={e=>field('channel',e.target.value)}><option value="store">Tienda física</option><option value="web">Pedido web</option></select></label><label>Monto equivalente en USD<input required inputMode="decimal" value={input.amount} onChange={e=>field('amount',e.target.value)} placeholder="0,00"/></label><label className="kfrw-check"><input type="checkbox" checked={input.verified} onChange={e=>field('verified',e.target.checked)}/>Confirmo que comprobé el pago, el importe y la pertenencia del código al cliente.</label><button type="submit" disabled={busy||!validateSale(input)}>Registrar compra verificada</button></form>}
+ <details className="kfrw-reverse"><summary>Anular compra completa</summary><form className="kfrw-form" onSubmit={reverse}><label>Referencia de la compra<input required maxLength={80} value={rev.receipt} onChange={e=>setRev(x=>({...x,receipt:e.target.value}))}/></label><label>Motivo de anulación<input required maxLength={180} value={rev.reason} onChange={e=>setRev(x=>({...x,reason:e.target.value}))}/></label><label className="kfrw-check"><input type="checkbox" checked={rev.confirmed} onChange={e=>setRev(x=>({...x,confirmed:e.target.checked}))}/>Confirmo que se anuló o reembolsó por completo la compra.</label><button type="submit" disabled={busy||!rev.confirmed||!receiptRef(rev.receipt)||rev.reason.trim().length<3}>Anular registro de puntos</button></form></details>
+ {message&&<p role="status">{message}</p>}</>}</section>
+}

@@ -8,6 +8,7 @@ import { setAgotadoSanity, setPrecioSanity } from '../hooks/useProductAdmin'
 import { sanityClient } from '../lib/sanityClient'
 import { supabase } from '../lib/supabaseClient'
 import { useIndexProducts } from '../context/SanityProductsContext'
+import RewardsDesk from '../components/RewardsDesk'
 import { norm } from '../lib/search'
 
 function fmt(ts) {
@@ -265,7 +266,7 @@ export default function KikiDeskPage() {
         <button type="button" className="kd-logout" onClick={handleLogout}>Cerrar sesión ↗</button>
       </header>
       <div className="kd-workspace">
-        <aside className="kd-sidebar"><nav aria-label="Módulos de Kiki Desk"><a href="#kd-resumen">Resumen</a><a href="#kd-tasa">Tasa de cambio</a><a href="#kd-oferta">Oferta del día</a><a href="#kd-productos">Productos</a></nav></aside>
+        <aside className="kd-sidebar"><nav aria-label="Módulos de Kiki Desk"><a href="#kd-resumen">Resumen</a><a href="#kd-tasa">Tasa de cambio</a><a href="#kd-oferta">Oferta del día</a><a href="#kd-productos">Productos</a><a href="#kd-rewards">Rewards</a></nav></aside>
         <main className="kd-main">
           <section id="kd-resumen" className="kd-overview"><h1>Kiki Desk</h1><p>Resumen del catálogo y gestión comercial</p>
         
@@ -291,6 +292,7 @@ export default function KikiDeskPage() {
 
           </section>
           <div className="kd-modules">
+          <RewardsDesk/>
           <section id="kd-tasa" className="kd-module">
           <h2 style={styles.title}>Tasa de cambio</h2>
 
