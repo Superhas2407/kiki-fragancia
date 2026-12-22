@@ -1,11 +1,14 @@
-import { useMemo, useState } from 'react'
+import { lazy, Suspense, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import { usePromotions, usePromotionsStatus } from '../context/PromotionsContext'
 import { useIndexProducts, resolveProductImage, productImageSrcSet } from '../context/SanityProductsContext'
+import {useAuth} from '../context/AuthContext'
 import { buildPromotionCards } from '../data/store-promotions'
 import { toSlug } from '../lib/slugs'
 import { usePromotionBanner, DEFAULT_PROMOTION_BANNER } from '../hooks/usePromotionBanner'
+
+const PersonalOffers=lazy(()=>import('./PersonalOffers'))
 
 function CampaignCard({ campaign }) {
   const { products, name, count, price, id, conditions } = campaign
@@ -56,6 +59,7 @@ function CustomBanner() {
 }
 
 export default function BlackFridaySection({ full = false }) {
+  const {session}=useAuth()
   const promotions = usePromotions()
   const status = usePromotionsStatus()
   const products = useIndexProducts()
@@ -87,6 +91,7 @@ export default function BlackFridaySection({ full = false }) {
             <Link to="/tienda">Explorar fragancias</Link>
           </div>
         ) : <>
+          {session&&<Suspense fallback={null}><PersonalOffers limit={full?3:2}/></Suspense>}
           <div className="promo-toolbar">
             {hasCombos && hasSpecials ? <div className="promo-filters" aria-label="Filtrar promociones">
               {[['all', 'Todas'], ['combos', 'Combos'], ['specials', 'Precio especial']].map(([value, label]) =>

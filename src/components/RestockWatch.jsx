@@ -4,13 +4,13 @@ import {useAuth} from '../context/AuthContext'
 import {useWishlist} from '../context/WishlistContext'
 import {useIndexProducts,resolveProductImage} from '../context/SanityProductsContext'
 import {updateCustomerMetadata} from '../lib/customer-metadata'
-import {sanityClient} from '../lib/sanityClient'
+import {fetchCatalogStock} from '../lib/catalog-stock'
 import {RESTOCK_KEY,cleanRestock,changeRestock,restockStates} from '../lib/restock'
 import './RestockWatch.css'
 
 function Bell(){return <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0"/></svg>}
 async function checkStock(ids){
-  return sanityClient.withConfig({useCdn:false,perspective:'published'}).fetch('*[_type == "product" && id in $ids]{id,agotado}',{ids})
+  return fetchCatalogStock(ids)
 }
 // Re-read current metadata before editing, to preserve other watch entries.
 async function saveWatch(userId,id,enable){
