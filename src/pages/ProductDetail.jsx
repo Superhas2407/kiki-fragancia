@@ -15,6 +15,7 @@ import { NOTES_IMAGES } from '../data/notes-images'
 import { useWishlist } from '../context/WishlistContext'
 import Footer from '../components/Footer'
 import {ProductAffinity,RecentlyViewed} from '../components/PersonalDiscovery'
+import {RestockButton} from '../components/RestockWatch'
 import {useRecentViews} from '../context/RecentViewsContext'
 import {productWear} from '../data/wear-index'
 
@@ -1066,6 +1067,7 @@ export default function ProductDetail() {
                       : ('Agregar al carrito')}
                   </button>
 
+                  <RestockButton product={product}/>
                   <a
                     href={waUrl}
                     target="_blank"

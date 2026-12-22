@@ -10,6 +10,7 @@ import {writeDiscovery} from '../lib/discovery'
 import {cleanPreferences} from '../lib/customer-discovery'
 import Footer from '../components/Footer'
 import {PersonalDiscovery,RecentlyViewed} from '../components/PersonalDiscovery'
+import {RestockPanel} from '../components/RestockWatch'
 import CustomerCollection from '../components/CustomerCollection'
 import './MyAccount.css'
 
@@ -77,6 +78,7 @@ function CustomerPanel({session}){
         {status&&<p role="status">{status}</p>}
       </section>
     </div>
+    <RestockPanel session={session}/>
     <CustomerCollection session={session} products={products}/>
     <section className="kf-account-section" id="favoritos"><div className="kf-account-section-head"><h2>Mis favoritos</h2>{wish.status==='ready'&&wish.ids.length>0&&<span>{wish.ids.length} guardados</span>}</div>
       {wish.status==='loading'?<p>Cargando tus favoritos…</p>:wish.status==='error'?<button className="kf-account-link" type="button" onClick={wish.retry}>Reintentar carga</button>:null}
