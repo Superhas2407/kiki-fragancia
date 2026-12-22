@@ -70,3 +70,12 @@ export function pairwiseAccords(products,accords={}){
   }
   return pairs
 }
+
+export const comparePairKey=(a,b)=>[String(a.id),String(b.id)].sort().join(':')
+export function comparisonView(selected,compact,pairKey,accords={}){
+  const allPairs=pairwiseAccords(selected,accords)
+  const activePair=allPairs.find(p=>comparePairKey(p.a,p.b)===pairKey)||allPairs[0]
+  const paired=compact&&selected.length===3&&!!activePair
+  const visible=paired?[activePair.a,activePair.b]:selected
+  return {allPairs,activePair,visible,differences:paired?[activePair]:allPairs,hidden:paired?selected.find(p=>!visible.some(v=>String(v.id)===String(p.id))):null}
+}

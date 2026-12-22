@@ -1,4 +1,4 @@
-import {useState} from 'react'
+import {useEffect,useState} from 'react'
 import {Link,useSearchParams} from 'react-router-dom'
 import {Helmet} from 'react-helmet-async'
 import {useIndexProducts,resolveProductImage} from '../context/SanityProductsContext'
@@ -10,7 +10,7 @@ import {getRetailPrice} from '../lib/retail-prices'
 import {notesLookup} from '../data/notes-lookup'
 import {acordesByProduct} from '../data/acordes-index'
 import {toSlug} from '../lib/slugs'
-import {cleanCompareIds,toggleCompare,selectedProducts,compareUrl,compareSearch,compareTraits,preferenceMatches,collectionOverlap,pairwiseAccords,COMPARE_LIMIT} from '../lib/product-compare'
+import {cleanCompareIds,toggleCompare,selectedProducts,compareUrl,compareSearch,compareTraits,preferenceMatches,collectionOverlap,comparisonView,comparePairKey,COMPARE_LIMIT} from '../lib/product-compare'
 import {CompareIcon} from '../components/CompareSelector'
 import Footer from '../components/Footer'
 import '../components/ProductCompare.css'
@@ -38,43 +38,70 @@ function Personal({p,profile,collection,products}){
     <div><small>Tu colección</small>{overlap.owned?<strong>Ya tienes esta fragancia</strong>:overlap.closest?<><strong>En común con {overlap.closest.name}</strong><span>{labels(overlap.closest.shared)}</span></>:<span>{Array.isArray(collection)&&collection.length?'Sin acordes comunes identificados con perfumes registrados en el catálogo.':'Añade perfumes a tu colección para comparar.'}</span>}</div>
   </div>
 }
+const shortName=p=>p.name.toLowerCase().startsWith(p.house.toLowerCase()+' ')?p.name.slice(p.house.length+1):p.name
+const accents=['#B28E55','#72907F','#8B83A4']
+const pairKey=comparePairKey
+function useCompact(){
+  const [compact,setCompact]=useState(()=>typeof window!=='undefined'&&window.matchMedia('(max-width:700px)').matches)
+  useEffect(()=>{const q=window.matchMedia('(max-width:700px)'),update=()=>setCompact(q.matches);update();q.addEventListener('change',update);return ()=>q.removeEventListener('change',update)},[])
+  return compact
+}
+function ProductCard({p,accent,promotions,rate,onRemove}){
+  const price=getRetailPrice(p,promotionForProduct(p,promotions),rate)
+  return <article className="kcmp-showcase" style={{'--accent':accent}}>
+    <div className="kcmp-photo-wrap"><Link to={url(p)} aria-label={'Ver '+p.name}><Photo p={p}/></Link><button type="button" className="kcmp-remove" aria-label={'Quitar '+p.name} onClick={()=>onRemove(p.id)}>×</button></div>
+    <div className="kcmp-showcase-content"><span className="kcmp-brand">{p.house}</span><h2><Link to={url(p)}>{shortName(p)}</Link></h2>
+      <span className={'kcmp-stock-pill'+(p.agotado?' sold':'')}><i aria-hidden="true"/>{p.agotado?'Agotado':'Disponible'}</span>
+      {price.base>0?<div className="kcmp-price"><strong>REF: {price.usd}</strong><span>{price.bs}</span>{price.special&&<small>Oferta individual en divisas</small>}</div>:<span className="kcmp-missing">Consultar precio</span>}
+      <div className="kcmp-product-meta"><span>{p.tipo||'Concentración no registrada'}</span><span>{p.ml>0?p.ml+' ml':'Volumen no registrado'}</span><span>{p.genero||'Género no registrado'}</span></div>
+      <Link className="kcmp-detail-cta" to={url(p)}>Ver perfume →</Link>
+    </div>
+  </article>
+}
+function Section({title,subtitle,items,accentFor,render,kind=''}){
+  return <section className={'kcmp-section '+kind}><header><h2>{title}</h2>{subtitle&&<p>{subtitle}</p>}</header>
+    <div className="kcmp-columns" style={{'--compare-columns':items.length}}>{items.map(p=><article className="kcmp-info-card" key={p.id} style={{'--accent':accentFor(p)}}><h3><i aria-hidden="true"/>{shortName(p)}</h3>{render(p)}</article>)}</div>
+  </section>
+}
+function Difference({pair,accentFor}){
+  const {a,b,known,shared,onlyA,onlyB}=pair
+  return <article className="kcmp-diff"><div className="kcmp-versus"><span style={{'--accent':accentFor(a)}}><i/>{shortName(a)}</span><span className="kcmp-vs">vs.</span><span style={{'--accent':accentFor(b)}}><i/>{shortName(b)}</span></div>
+    {known?<><div className="kcmp-common"><span className="kcmp-diff-label">Acordes en común</span>{shared.length?<Chips items={shared}/>:<p>No tienen acordes registrados en común.</p>}</div><div className="kcmp-diff-sides">
+      <div style={{'--accent':accentFor(a)}}><strong>Solo en {shortName(a)}</strong>{onlyA.length?<Chips items={onlyA}/>:<p>Sin acordes exclusivos registrados.</p>}</div>
+      <div style={{'--accent':accentFor(b)}}><strong>Solo en {shortName(b)}</strong>{onlyB.length?<Chips items={onlyB}/>:<p>Sin acordes exclusivos registrados.</p>}</div></div></>:<p>No hay suficientes datos de acordes para distinguir estas fragancias.</p>}
+  </article>
+}
 export default function ComparePage(){
   const products=useIndexProducts(),{session}=useAuth(),promotions=usePromotions(),rate=useTasaCambio()
-  const [params,setParams]=useSearchParams(),[query,setQuery]=useState('')
-  const ids=cleanCompareIds(params.getAll('comparar'))
-  const selected=selectedProducts(ids,products)
-  const results=compareSearch(products,query,ids)
-  const differences=pairwiseAccords(selected,acordesByProduct)
-  const meta=session?.user?.user_metadata||{}
-  function update(next){setParams(new URLSearchParams(next.map(id=>['comparar',id])),{replace:true})}
-  function add(id){update(toggleCompare(ids,id));setQuery('')}
-  const rows=[
-    ['Precio individual',p=>{const price=getRetailPrice(p,promotionForProduct(p,promotions),rate);return price.base>0?<div className="kcmp-price"><strong>REF: {price.usd}</strong>{price.special&&<small>Oferta en divisas</small>}<span>{price.bs}</span></div>:<span className="kcmp-missing">Consultar precio</span>}],
-    ['Disponibilidad',p=><span className={'kcmp-stock'+(p.agotado?' sold':'')}>{p.agotado?'Agotado':'Disponible en catálogo'}</span>],
-    ['Concentración',p=>p.tipo||notAvailable],
-    ['Volumen',p=>p.ml>0?p.ml+' ml':notAvailable],
-    ['Género',p=>p.genero||notAvailable],
-    ['Familia olfativa',p=>p.familia||notAvailable],
-    ['Acordes',p=><Chips items={traits(p,'acorde')}/>],
-    ['Notas',p=><Notes p={p}/>],
-    ['Cuándo usarlo',p=><Wear p={p}/>],
-    ...(session?[['Para ti',p=><Personal p={p} profile={meta.kiki_discovery_v1} collection={meta.kiki_collection_v1} products={products}/>]]:[])
-  ]
-  return <><Helmet><title>Comparar perfumes | Kiki Fragancia</title><meta name="robots" content="noindex,follow"/></Helmet><main className="kcmp-page">
+  const [params,setParams]=useSearchParams(),[query,setQuery]=useState(''),[pickerOpen,setPickerOpen]=useState(false),[pair,setPair]=useState('')
+  const compact=useCompact(),ids=cleanCompareIds(params.getAll('comparar')),selected=selectedProducts(ids,products)
+  const {allPairs,activePair,visible,differences,hidden}=comparisonView(selected,compact,pair,acordesByProduct)
+  const accentFor=p=>accents[Math.max(0,selected.findIndex(x=>x.id===p.id))%accents.length]
+  const results=compareSearch(products,query,ids),meta=session?.user?.user_metadata||{}
+  function update(next){setParams(new URLSearchParams(next.map(id=>['comparar',id])),{replace:true});setPair('')}
+  function add(id){update(toggleCompare(ids,id));setQuery('');setPickerOpen(false)}
+  const remove=id=>update(ids.filter(x=>x!==String(id)))
+  const available=selected.filter(p=>!p.agotado).length
+  return <><Helmet><title>Comparar perfumes | Kiki Fragancia</title><meta name="robots" content="noindex,follow"/></Helmet><main className="kcmp-page kcmp-editorial">
     <Link className="kcmp-back" to={compareUrl(ids,'/tienda')}>← Volver al catálogo</Link>
-    <header className="kcmp-heading"><div><h1>Comparar fragancias</h1><p>Descubre qué las hace diferentes.</p></div>{ids.length>0&&<button type="button" className="kcmp-text-button" onClick={()=>update([])}>Limpiar comparación</button>}</header>
+    <header className="kcmp-heading"><div><h1>Comparar fragancias</h1>{selected.length>0?<p>{selected.length} {selected.length===1?'fragancia seleccionada':'fragancias seleccionadas'} · {available} {available===1?'disponible':'disponibles'}</p>:<p>Elige dos o tres perfumes para descubrir sus diferencias.</p>}</div>{ids.length>0&&<button type="button" className="kcmp-text-button" onClick={()=>{update([]);setQuery('');setPickerOpen(true)}}>Limpiar</button>}</header>
     {ids.length>selected.length&&<div className="kcmp-notice">Algunas fragancias ya no están disponibles en el catálogo. <button type="button" onClick={()=>update(selected.map(p=>String(p.id)))}>Quitar referencias no encontradas</button></div>}
-    {ids.length<COMPARE_LIMIT&&<div className="kcmp-picker"><label htmlFor="kcmp-search">{selected.length?'Añadir otra fragancia':'Selecciona tus fragancias'}</label><input id="kcmp-search" type="search" value={query} maxLength={100} placeholder="Buscar nombre o marca" onChange={e=>setQuery(e.target.value)}/>
-      {query.trim()&&<div className="kcmp-results">{results.length?results.map(p=><button type="button" key={p.id} onClick={()=>add(p.id)}><Photo p={p}/><span><strong>{p.name}</strong><small>{p.house}{p.ml?' · '+p.ml+' ml':''}</small></span><b aria-hidden="true">+</b></button>):<p>No encontramos coincidencias nuevas.</p>}</div>}
+    {ids.length<COMPARE_LIMIT&&<div className="kcmp-picker">
+      {selected.length>0&&!pickerOpen?<button type="button" className="kcmp-add-trigger" onClick={()=>setPickerOpen(true)}><span aria-hidden="true">+</span> Añadir fragancia <small>{selected.length}/{COMPARE_LIMIT}</small></button>:<>
+      <div className="kcmp-picker-title"><label htmlFor="kcmp-search">{selected.length?'Añadir otra fragancia':'Selecciona tus fragancias'}</label>{selected.length>0&&<button type="button" className="kcmp-text-button" onClick={()=>{setPickerOpen(false);setQuery('')}}>Cerrar</button>}</div><input id="kcmp-search" type="search" value={query} maxLength={100} placeholder="Buscar por nombre o marca" onChange={e=>setQuery(e.target.value)}/>
+      {query.trim()&&<div className="kcmp-results">{results.length?results.map(p=><button type="button" key={p.id} onClick={()=>add(p.id)}><Photo p={p}/><span><strong>{p.name}</strong><small>{p.house}{p.ml?' · '+p.ml+' ml':''}</small></span><b aria-hidden="true">+</b></button>):<p>No encontramos coincidencias nuevas.</p>}</div>}</>}
     </div>}
-    {!selected.length?<div className="kcmp-empty"><CompareIcon/><h2>Elige hasta tres perfumes</h2><p>Busca por marca o nombre para empezar.</p></div>:<>
-      {selected.length<2&&<p className="kcmp-notice">Añade al menos una fragancia más para comparar diferencias.</p>}
-      {selected.length===3&&<p className="kcmp-scroll-hint">Desliza la tabla para ver todas las fragancias →</p>}
-      <div className="kcmp-table-wrap" tabIndex={0} role="region" aria-label="Tabla comparativa de fragancias">
-        <table className={'kcmp-table kcmp-table--'+selected.length}><thead><tr><th scope="col" className="kcmp-row-label">Fragancia</th>{selected.map(p=><th scope="col" key={p.id}><button type="button" className="kcmp-remove" aria-label={'Quitar '+p.name} onClick={()=>update(ids.filter(x=>x!==String(p.id)))}>×</button><Link to={url(p)} className="kcmp-product"><Photo p={p}/><small>{p.house}</small><strong>{p.name}</strong></Link><Link className="kcmp-detail-link" to={url(p)}>Ver perfume →</Link></th>)}</tr></thead><tbody>{rows.map(([label,render])=><tr key={label}><th scope="row" className="kcmp-row-label">{label}</th>{selected.map(p=><td key={p.id}>{render(p)}</td>)}</tr>)}</tbody></table>
-      </div><p className="kcmp-footnote">Precios individuales del catálogo. Las ofertas del día y combos se consultan en el detalle. La disponibilidad puede variar.</p>
-      {differences.length>0&&<section className="kcmp-differences"><h2>Diferencias olfativas</h2><div className="kcmp-pairs">{differences.map(({a,b,known,shared,onlyA,onlyB})=><article key={a.id+'-'+b.id}><h3>{a.name} <span>vs.</span> {b.name}</h3>{known?<><div><small>En común</small><span>{labels(shared)||'No hay acordes registrados en común'}</span></div><div><small>Destaca en {a.name}</small><span>{labels(onlyA)||'Sin acordes exclusivos registrados'}</span></div><div><small>Destaca en {b.name}</small><span>{labels(onlyB)||'Sin acordes exclusivos registrados'}</span></div></>:<p>Faltan datos de acordes para esta comparación.</p>}</article>)}</div></section>}
-      {!session&&<div className="kcmp-personal-cta"><div><h2>¿Cuál encaja mejor contigo?</h2><p>Con tu perfil y colección tendrás coincidencias personalizadas.</p></div><Link className="kcmp-primary" to="/mi-cuenta">Mi cuenta →</Link></div>}
+    {!selected.length?<div className="kcmp-empty"><CompareIcon/><h2>Elige tus fragancias</h2><p>Busca por marca o nombre, o selecciona perfumes directamente en la tienda.</p><Link className="kcmp-primary" to="/tienda">Explorar catálogo →</Link></div>:<>
+      {selected.length===1&&<p className="kcmp-notice">Añade otra fragancia para comparar sus características.</p>}
+      {compact&&selected.length===3&&<section className="kcmp-pair-picker" aria-label="Elegir dos fragancias para comparar"><h2>¿Cuáles quieres ver juntos?</h2><div className="kcmp-pair-options">{allPairs.map(p=><button type="button" key={pairKey(p.a,p.b)} className={pairKey(p.a,p.b)===pairKey(activePair.a,activePair.b)?'active':''} aria-pressed={pairKey(p.a,p.b)===pairKey(activePair.a,activePair.b)} onClick={()=>setPair(pairKey(p.a,p.b))}><span style={{'--accent':accentFor(p.a)}}><i/>{shortName(p.a)}</span><span className="kcmp-pair-vs">vs.</span><span style={{'--accent':accentFor(p.b)}}><i/>{shortName(p.b)}</span></button>)}</div><p>Compara dos a la vez sin desplazar la pantalla.</p></section>}
+      <div className="kcmp-columns kcmp-showcase-grid" style={{'--compare-columns':visible.length}}>{visible.map(p=><ProductCard key={p.id} p={p} accent={accentFor(p)} promotions={promotions} rate={rate} onRemove={remove}/>)}</div>
+      {hidden&&<div className="kcmp-third"><span>También seleccionaste <strong>{shortName(hidden)}</strong></span><button type="button" className="kcmp-text-button" onClick={()=>remove(hidden.id)}>Quitar</button></div>}
+      <p className="kcmp-footnote">Precios individuales del catálogo. Consulta ofertas y disponibilidad en cada ficha.</p>
+      <Section title="Identidad olfativa" items={visible} accentFor={accentFor} render={p=><><div className="kcmp-family"><small>Familia olfativa</small><strong>{p.familia||notAvailable}</strong></div><div className="kcmp-accord-block"><small>Acordes principales</small><Chips items={traits(p,'acorde')}/></div></>}/>
+      {differences.length>0&&<section className="kcmp-section kcmp-differences"><header><h2>Lo que las diferencia</h2><p>Compara los acordes registrados, sin estimaciones.</p></header><div className="kcmp-pairs">{differences.map(p=><Difference key={pairKey(p.a,p.b)} pair={p} accentFor={accentFor}/>)}</div></section>}
+      <Section title="Sus notas" items={visible} accentFor={accentFor} render={p=><Notes p={p}/>}/>
+      <Section title="Cuándo llevarlas" items={visible} accentFor={accentFor} render={p=><Wear p={p}/>}/>
+      {session?<Section title="¿Cuál encaja contigo?" subtitle="Coincidencias de tu perfil y colección." items={visible} accentFor={accentFor} render={p=><Personal p={p} profile={meta.kiki_discovery_v1} collection={meta.kiki_collection_v1} products={products}/>}/>:<div className="kcmp-personal-cta"><div><h2>¿Cuál encaja mejor contigo?</h2><p>Descubre coincidencias con tu perfil y colección.</p></div><Link className="kcmp-primary" to="/mi-cuenta">Mi cuenta →</Link></div>}
     </>}
   </main><Footer/></>
 }
