@@ -1,3 +1,4 @@
+import {contactMessage,whatsappLink} from '../lib/whatsapp-messages'
 import { Link, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
 import { useCookieConsent, setCookieConsent } from '../lib/cookie-consent'
@@ -139,7 +140,7 @@ export default function TerminosPage() {
               <div className="terminos-help">
                 <h2>¿Tienes alguna duda?</h2>
                 <p>Escríbenos para aclarar cualquier consulta sobre tu compra.</p>
-                <a href={`https://wa.me/584149112002?text=${encodeURIComponent('Hola! Tengo una duda sobre los términos y condiciones de la tienda.')}`} target="_blank" rel="noopener noreferrer" className="terminos-wa-link">Hablar por WhatsApp →</a>
+                <a href={whatsappLink(contactMessage('terms'),'terminos')} target="_blank" rel="noopener noreferrer" className="terminos-wa-link">Hablar por WhatsApp →</a>
               </div>
             </div>
           </div>

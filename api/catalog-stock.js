@@ -1,6 +1,6 @@
 import {createClient} from '@sanity/client'
 const client=createClient({projectId:process.env.VITE_SANITY_PROJECT_ID||'7j25mwk7',dataset:process.env.VITE_SANITY_DATASET||'production',apiVersion:'2024-01-01',useCdn:false,perspective:'published'})
-const QUERY='*[_type == "product" && !(_id in path("drafts.**")) && !(_id in path("versions.**")) && id in $ids]{id,agotado}'
+const QUERY='*[_type == "product" && !(_id in path("drafts.**")) && !(_id in path("versions.**")) && id in $ids]{id,agotado,precioUSD}'
 const headers={'Cache-Control':'no-store, max-age=0','X-Content-Type-Options':'nosniff'}
 export default {async fetch(request){
  if(request.method!=='GET')return Response.json({error:'Method not allowed'},{status:405,headers:{...headers,Allow:'GET'}})

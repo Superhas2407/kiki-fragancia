@@ -1,3 +1,4 @@
+import {comboConsultation,whatsappLink} from '../lib/whatsapp-messages'
 import { useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
@@ -8,7 +9,7 @@ import { usePromotions, usePromotionsStatus } from '../context/PromotionsContext
 import { getComboSelection, adjustComboSelection } from '../lib/combo-selection'
 
 const priceText = price => '$' + Number(price).toLocaleString('en-US', { maximumFractionDigits: 2 })
-const WhatsAppUrl = 'https://wa.me/584149112002?text=' + encodeURIComponent('Hola! Me gustaría consultar disponibilidad de un combo de perfumes.')
+
 
 function SelectionList({ chosen, remaining, adjust }) {
   return <div className="combo-selection-list">
@@ -132,7 +133,7 @@ function ComboBuilder({ promoId }) {
               </article>
             })}
           </div>}
-          <p className="combo-note">Sujeto a disponibilidad. <a href={WhatsAppUrl} target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a></p>
+          <p className="combo-note">Sujeto a disponibilidad. <a href={whatsappLink(comboConsultation(promo,chosen),'combo_'+promo.id)} target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a></p>
         </section>
         <aside className="combo-summary">
           <h2>Tu combo</h2>

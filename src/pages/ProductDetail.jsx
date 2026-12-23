@@ -18,6 +18,8 @@ import {ProductAffinity,RecentlyViewed} from '../components/PersonalDiscovery'
 import {RestockButton} from '../components/RestockWatch'
 import {useRecentViews} from '../context/RecentViewsContext'
 import {productWear} from '../data/wear-index'
+import {useContactStock} from '../hooks/useContactStock'
+import {contactProduct,productConsultation,productShare,shareText,whatsappLink} from '../lib/whatsapp-messages'
 
 // SVG icons per note family — no emoji, consistent with luxury aesthetic
 const NOTE_ICONS = {
@@ -749,6 +751,7 @@ export default function ProductDetail() {
   }, [id, indexProducts])
   const resolvedNumericId = localProduct?.id ?? (isNaN(numericId) ? null : numericId)
   const liveData = useSanityProduct(resolvedNumericId)
+  const contactRows = useContactStock([resolvedNumericId])
   const [mounted,      setMounted]      = useState(false)
   const [added,        setAdded]        = useState(false)
 
@@ -844,30 +847,23 @@ export default function ProductDetail() {
 
   const canonicalUrl = `https://kikifragancia.com/tienda/${toSlug(product.house, product.name, product.ml)}`
 
-  const waPrecio = product.precioUSD > 0 ? ` — REF ${product.precioUSD}` : ''
-  const waMl = product.ml ? ` ${product.ml}ml` : ''
-  const waMsg = encodeURIComponent(
-    `Hola! Me interesa el *${product.house} ${product.name}*${waMl}${waPrecio ? ` (REF $${product.precioUSD})` : ''}. ¿Tienen disponibilidad?\n\n${canonicalUrl}`
-  )
-  const waUrl = `https://wa.me/584149112002?text=${waMsg}&ref=detalle_${product.id}`
-
-  function handleShare() {
-    const shareData = {
-      title: `${product.house} ${product.name}${product.ml ? ` ${product.ml}ml` : ''}`,
-      text: `${product.house} ${product.name}${product.ml ? ` ${product.ml}ml` : ''}${product.precioUSD > 0 ? ` — REF $${product.precioUSD}` : ''} · KiKi Fragancia`,
-      url: canonicalUrl,
-    }
+  const contact = contactProduct(product,contactRows)
+  const waUrl = whatsappLink(productConsultation(contact,canonicalUrl,tasa,promotions,oferta,qty),'detalle_'+product.id)
+  const shareData = productShare(contact,canonicalUrl,tasa,promotions,oferta)
+  async function handleShare() {
     if (navigator.share) {
-      navigator.share(shareData).then(() => {
+      try {
+        await navigator.share(shareData)
         setShareState('shared')
-        setTimeout(() => setShareState('idle'), 2500)
-      }).catch(() => {})
-    } else {
-      navigator.clipboard.writeText(canonicalUrl).then(() => {
-        setShareState('copied')
-        setTimeout(() => setShareState('idle'), 2500)
-      })
+        setTimeout(() => setShareState('idle'),2500)
+        return
+      } catch(error) { if(error?.name==='AbortError')return }
     }
+    try {
+      await navigator.clipboard.writeText(shareText(shareData))
+      setShareState('copied')
+    } catch { setShareState('error') }
+    setTimeout(() => setShareState('idle'),2500)
   }
 
   const descripcion = product.descripcion || (product.description ? product.description.replace(/\*\*/g, '') : null)
@@ -1079,7 +1075,7 @@ export default function ProductDetail() {
                     onClick={() => { if (window.fbq) window.fbq('track', 'Contact') }}
                   >
                     <WhatsAppIcon />
-                    Consultar por WhatsApp
+                    {['sold','soldCatalog'].includes(contact.contactState)?'Consultar reposición por WhatsApp':'Consultar por WhatsApp'}
                   </a>
 
                   <button
@@ -1090,7 +1086,7 @@ export default function ProductDetail() {
                     {shareState === 'copied' ? (
                       <>
                         <ShareCheckIcon />
-                        ¡Link copiado!
+                        ¡Mensaje copiado!
                       </>
                     ) : shareState === 'shared' ? (
                       <>
@@ -1100,11 +1096,12 @@ export default function ProductDetail() {
                     ) : (
                       <>
                         <ShareIcon />
-                        Compartir fragancia
+                        {shareState==='error'?'Intenta compartir de nuevo':'Compartir fragancia'}
                       </>
                     )}
                   </button>
 
+                  <a className="pd-btn-share" style={{textDecoration:'none'}} href={whatsappLink(shareText(shareData),'','')} target="_blank" rel="noopener noreferrer"><WhatsAppIcon/> Compartir por WhatsApp</a>
                   <p className="pd-trust">Envíos a toda Venezuela · Disponibilidad a confirmar</p>
                 </div>
 

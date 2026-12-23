@@ -1,3 +1,4 @@
+import {contactMessage,whatsappLink} from '../lib/whatsapp-messages'
 import { Link } from 'react-router-dom'
 import InstallBanner from './InstallBanner'
 
@@ -22,7 +23,7 @@ const TikTokIcon = () => (
 )
 
 export default function Footer() {
-  const wa = 'https://wa.me/584149112002?text=Hola%20Kiki%20Fragancia%2C%20tengo%20una%20consulta&ref=footer'
+  const wa = whatsappLink(contactMessage('footer'),'footer')
   return (
     <footer id="contacto" className="kiki-footer kf-editorial-footer">
       <div className="kf-editorial-inner">

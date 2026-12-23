@@ -1,3 +1,4 @@
+import {contactMessage,whatsappLink} from '../lib/whatsapp-messages'
 import { useRef, useState, useEffect } from 'react'
 import { useCurrency } from '../context/CurrencyContext'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
@@ -9,11 +10,7 @@ import { useCartContext } from '../context/CartContext'
 import GiftWrapOverlay, { useShowWraps } from '../components/GiftWrapOverlay'
 import { toSlug } from '../lib/slugs'
 
-const WA_NUMBER = '584149112002'
-const WA_MSG = encodeURIComponent(
-  'Hola! Quiero regalarle una fragancia a mi papá para el Día del Padre. ¿Cuál me recomiendan?'
-)
-const WA_HREF = `https://wa.me/${WA_NUMBER}?text=${WA_MSG}&ref=dia_del_padre`
+const WA_HREF = whatsappLink(contactMessage('gift'),'dia_del_padre')
 
 const EDITOR_PICK_ID = 412
 

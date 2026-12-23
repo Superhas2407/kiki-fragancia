@@ -1,15 +1,6 @@
+import {contactMessage,whatsappLink} from '../lib/whatsapp-messages'
 import { useLocation } from 'react-router-dom'
 import { useCartContext } from '../context/CartContext'
-
-const WA_NUMBER = '584149112002'
-
-const MESSAGES = {
-  default: encodeURIComponent('Hola! Entré a la tienda y me gustaría que me ayuden a elegir una fragancia 🙌'),
-}
-
-function buildUrl(msg, ref) {
-  return `https://wa.me/${WA_NUMBER}?text=${msg}&ref=${ref}`
-}
 
 const WhatsAppIcon = () => (
   <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -19,7 +10,7 @@ const WhatsAppIcon = () => (
 
 export default function WhatsAppFab() {
   const { drawerOpen } = useCartContext()
-  const waUrl = buildUrl(MESSAGES.default, 'fab_general')
+  const waUrl = whatsappLink(contactMessage('general'),'fab_general')
   const { pathname } = useLocation()
 
   // Keep product, account and shopping controls clear. Inline contact and the footer remain available.

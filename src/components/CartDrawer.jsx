@@ -5,10 +5,10 @@ import { useTasaCambio } from '../hooks/useTasaCambio'
 import { formatBs } from '../lib/retail-prices'
 import { toSlug } from '../lib/slugs'
 import { resolveProductImage, useIndexProducts } from '../context/SanityProductsContext'
-import { calculateCartPromotions } from '../lib/cart-promotions'
+import {useContactStock} from '../hooks/useContactStock'
+import {contactProduct,stockText,cartQuote,cartConsultation,whatsappLink} from '../lib/whatsapp-messages'
 import { usePromotions } from '../context/PromotionsContext'
 
-const WHATSAPP_NUMBER = '584149112002'
 
 const CloseIcon = () => (
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
@@ -33,22 +33,6 @@ const WAIcon = () => (
   </svg>
 )
 
-function buildMessage(items, tasa, promotions = []) {
-  const pricing = calculateCartPromotions(items, 'usd', promotions)
-  const lines = items.map(item => {
-    const ml = item.ml ? ` ${item.ml} ml` : ''
-    const link = `https://kikifragancia.com/tienda/${toSlug(item.house, item.name, item.ml)}`
-    const individual = item.precioUSD > 0 ? ` (precio individual REF ${item.precioUSD} / ${formatBs(item.precioUSD, tasa)})` : ''
-    const availability = item.agotado ? ' (verificar disponibilidad)' : ''
-    return `• *${item.house} ${item.name}*${ml} ×${item.quantity}${individual}${availability}\n  ${link}`
-  })
-  const offers = pricing.applied.length
-    ? `\n*Promociones aplicadas (divisas):*\n${pricing.applied.map(p => `• ${p.label}: ${p.count} por ${p.price}${p.conditions ? ` · ${p.conditions}` : ''}`).join('\n')}\n*Ahorro total: $${pricing.savings}*\n`
-    : ''
-  const total = `\n*Total estimado en divisas: REF ${pricing.total}*\n*Total estimado en bolívares: ${formatBs(pricing.subtotal, tasa)}*\nLas promociones en divisas no aplican al total en Bs.\n`
-  return `Hola! Quiero hacer el siguiente pedido:\n\n${lines.join('\n\n')}\n${offers}${total}\n¿Me confirman disponibilidad?`
-}
-
 export default function CartDrawer() {
   const { items, removeItem, updateQuantity, totalItems, drawerOpen, setDrawerOpen } = useCartContext()
   const tasa = useTasaCambio()
@@ -56,10 +40,12 @@ export default function CartDrawer() {
   const catalog = useIndexProducts()
   const liveItems = items.map(item => {
     const product = catalog.find(p => Number(p.id) === Number(item.id))
-    return product ? { ...item, ...product, quantity: item.quantity } : { ...item, agotado: true }
+    return product ? { ...item, ...product, quantity: item.quantity } : { ...item }
   })
-  const pricing = calculateCartPromotions(liveItems, 'usd', promotions)
-  const unavailable = liveItems.some(item => item.agotado)
+  const contactRows = useContactStock(liveItems.map(p=>p.id),drawerOpen)
+  const contactItems = liveItems.map(p=>contactProduct(p,contactRows))
+  const pricing = cartQuote(contactItems,promotions)
+  const unavailable = pricing.excluded>0
   const closeRef = useRef(null)
   const dialogRef = useRef(null)
   useEffect(() => {
@@ -87,8 +73,8 @@ export default function CartDrawer() {
 
   function handleWhatsApp() {
     if (window.fbq) window.fbq('track', 'Contact')
-    const message = buildMessage(liveItems, tasa, promotions)
-    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}&ref=carrito`
+    const message = cartConsultation(contactItems,tasa,promotions,p=>'https://kikifragancia.com/tienda/'+toSlug(p.house,p.name,p.ml))
+    const url = whatsappLink(message,'carrito')
     window.open(url, '_blank', 'noopener,noreferrer')
   }
 
@@ -108,10 +94,10 @@ export default function CartDrawer() {
           <Link to="/tienda" className="kf-cart-primary" onClick={close}>Explorar fragancias →</Link>
           <Link to="/promociones" className="kf-cart-textlink" onClick={close}>Ver promociones</Link>
         </div> : <>
-          {unavailable && <p className="kf-cart-warning">Hay fragancias cuya disponibilidad debes confirmar con la tienda.</p>}
+          {unavailable && <p className="kf-cart-warning">Hay fragancias agotadas o pendientes de verificar. No se incluyen en los importes estimados.</p>}
           <ul className="kf-cart-list">
-            {liveItems.map(item => {
-              const unit = item.precioUSD || 0
+            {contactItems.map(item => {
+              const unit = item.contactPrice || 0
               const imgSrc = resolveProductImage(item, 320)
               const slug = toSlug(item.house, item.name, item.ml)
               return <li className="kf-cart-line" key={item.id}>
@@ -123,14 +109,14 @@ export default function CartDrawer() {
                     <div><small>{item.house}{item.ml ? ' · ' + item.ml + ' ml' : ''}</small><Link to={`/tienda/${slug}`} onClick={close}>{item.name}</Link></div>
                     <button className="kf-cart-icon kf-cart-trash" onClick={() => removeItem(item.id)} aria-label={'Eliminar ' + item.name}><TrashIcon /></button>
                   </div>
-                  {item.agotado && <span className="kf-cart-status">Disponibilidad a confirmar</span>}
+                  {item.contactState!=='available' && <span className="kf-cart-status">{stockText(item)}</span>}
                   <div className="kf-cart-item-bottom">
                     <div className="kf-cart-quantity">
                       <button onClick={() => updateQuantity(item.id, item.quantity - 1)} aria-label={'Restar ' + item.name}>−</button>
                       <span aria-live="polite">{item.quantity}</span>
-                      <button disabled={item.agotado} onClick={() => updateQuantity(item.id, item.quantity + 1)} aria-label={'Sumar ' + item.name}>+</button>
+                      <button disabled={['sold','soldCatalog'].includes(item.contactState)} onClick={() => updateQuantity(item.id, item.quantity + 1)} aria-label={'Sumar ' + item.name}>+</button>
                     </div>
-                    <div className="kf-cart-lineprice"><strong>REF {unit * item.quantity}</strong><small>{formatBs(unit * item.quantity, tasa)}</small></div>
+                    <div className="kf-cart-lineprice">{item.contactState==='available'&&unit>0?<><strong>REF {unit * item.quantity}</strong><small>{formatBs(unit * item.quantity, tasa)}</small></>:<small>Precio a confirmar</small>}</div>
                   </div>
                 </div>
               </li>
@@ -145,10 +131,10 @@ export default function CartDrawer() {
           <ul>{pricing.applied.map((p,i) => <li key={p.id + '-' + i}>{p.label} · {p.count} por ${p.price}</li>)}</ul>
         </div>}
         {pricing.savings > 0 && <div className="kf-cart-subtotal"><span>Subtotal individual</span><span>REF {pricing.subtotal}</span></div>}
-        <div className="kf-cart-totals">
-          <div className="kf-cart-total"><span>Total en divisas</span><strong>REF {pricing.total}</strong></div>
-          <div className="kf-cart-total kf-cart-total-bs"><span>Total en bolívares</span><strong>{formatBs(pricing.subtotal, tasa)}</strong></div>
-        </div>
+        {pricing.eligible.length>0&&<div className="kf-cart-totals">
+          <div className="kf-cart-total"><span>{unavailable?'Subtotal disponible en divisas':'Total en divisas'}</span><strong>REF {pricing.total}</strong></div>
+          <div className="kf-cart-total kf-cart-total-bs"><span>{unavailable?'Subtotal disponible en bolívares':'Total en bolívares'}</span><strong>{formatBs(pricing.subtotal, tasa)}</strong></div>
+        </div>}
         <button className="kf-cart-primary" onClick={handleWhatsApp}><WAIcon /> Consultar pedido por WhatsApp</button>
         <p className="kf-cart-footnote">Precios estimados. Las promociones en divisas no aplican al total en Bs. Confirmamos disponibilidad por WhatsApp.</p>
       </footer>}

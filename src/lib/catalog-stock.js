@@ -17,7 +17,7 @@ export async function fetchCatalogStock(ids){
  const results=await Promise.all(batches.map(async batch=>{
   if(import.meta.env.DEV){
    const {sanityClient}=await import('./sanityClient')
-   return sanityClient.withConfig({useCdn:false,perspective:'published'}).fetch('*[_type == "product" && !(_id in path("drafts.**")) && !(_id in path("versions.**")) && id in $ids]{id,agotado}',{ids:batch})
+   return sanityClient.withConfig({useCdn:false,perspective:'published'}).fetch('*[_type == "product" && !(_id in path("drafts.**")) && !(_id in path("versions.**")) && id in $ids]{id,agotado,precioUSD}',{ids:batch})
   }
   const res=await fetch('/api/catalog-stock?ids='+batch.join(','),{cache:'no-store',headers:{Accept:'application/json'}})
   if(!res.ok)throw Error('Stock no verificado')
