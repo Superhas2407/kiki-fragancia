@@ -65,3 +65,132 @@
  .kf-editorial-all{margin-top:10px}
 }
 @media(prefers-reduced-motion:reduce){.kf-rome-campaign-cta,.kf-editorial-offer-arrow{transition:none}}
+
+/* Refined editorial finish — restrained champagne detailing, responsive offer cards. */
+.promo-showcase--editorial .promo-showcase-heading{
+  padding-bottom:clamp(16px,2vw,28px);
+}
+.promo-showcase--editorial .promo-showcase-heading h2{
+  font-size:clamp(30px,3vw,50px);
+}
+.promo-showcase--editorial .promo-see-all{
+  border:1px solid color-mix(in srgb,var(--promo-wine) 42%,transparent);
+  border-radius:5px;padding:11px 17px;min-height:44px;
+  transition:background .2s,border-color .2s;
+}
+.promo-showcase--editorial .promo-see-all:hover{
+  background:color-mix(in srgb,var(--promo-wine) 7%,transparent);
+  border-color:var(--promo-wine);
+}
+.kf-promo-editorial-layout{
+  margin-inline:var(--kf-promo-gutter);
+  gap:clamp(16px,1.65vw,30px);
+  grid-template-columns:minmax(0,1fr);
+}
+.kf-rome-campaign{
+  border-radius:10px;
+  border:1px solid #a4875b;
+  box-shadow:0 9px 25px #2b1a1115;
+}
+.kf-rome-campaign::after{
+  content:"";position:absolute;inset:10px;border:1px solid #e9d2a651;
+  border-radius:5px;pointer-events:none;z-index:2;
+}
+.kf-rome-campaign-copy{
+  padding:clamp(24px,3.3vw,62px);
+}
+.kf-rome-campaign-copy h3{
+  text-wrap:balance;
+}
+.kf-rome-campaign-offer{
+  position:relative;padding-top:15px;
+}
+.kf-rome-campaign-offer::before{
+  content:"";position:absolute;top:0;left:0;width:42px;height:1px;background:#e8cb92;
+}
+.kf-rome-campaign-currency{
+  padding:5px 9px;border:1px solid #e8cb9259;border-radius:3px;
+}
+.kf-rome-campaign-cta{
+  border-radius:4px;padding:10px 12px 10px 17px;gap:18px;
+}
+.kf-rome-campaign-cta span{
+  display:grid;place-items:center;border-left:1px solid #20140e32;
+  width:37px;min-height:28px;font-size:21px;
+}
+.kf-promo-editorial-rail{
+  justify-content:center;gap:10px;
+  padding:clamp(16px,1.8vw,30px);
+  border:1px solid color-mix(in srgb,var(--promo-ink) 14%,transparent);
+  border-radius:10px;
+  background:color-mix(in srgb,var(--promo-ink) 3%,transparent);
+}
+.kf-promo-editorial-rail>h3{
+  display:flex;align-items:center;gap:13px;
+  font-size:clamp(20px,1.5vw,27px);margin:0 0 5px;
+}
+.kf-promo-editorial-rail>h3::after{
+  content:"";height:1px;flex:1;background:color-mix(in srgb,var(--promo-wine) 35%,transparent);
+}
+.kf-editorial-offer{
+  grid-template-columns:clamp(60px,5vw,90px) minmax(0,1fr) 34px;
+  border:1px solid color-mix(in srgb,var(--promo-ink) 13%,transparent);
+  border-radius:7px;padding:9px;gap:11px;
+  background:color-mix(in srgb,var(--promo-ink) 2%,transparent);
+  transition:border-color .18s,background .18s,box-shadow .18s;
+}
+.kf-editorial-offer:hover,.kf-editorial-offer:focus-visible{
+  border-color:color-mix(in srgb,var(--promo-wine) 58%,transparent);
+  background:color-mix(in srgb,var(--promo-wine) 5%,transparent);
+  box-shadow:0 4px 12px #20140e0d;
+}
+.kf-editorial-offer:focus-visible{outline:2px solid var(--promo-wine);outline-offset:2px}
+.kf-editorial-offer-photo{
+  border-radius:4px;border:1px solid color-mix(in srgb,var(--promo-ink) 15%,transparent);
+  aspect-ratio:4/5;
+}
+.kf-editorial-offer-info{gap:5px}
+.kf-editorial-offer-info h3{font-size:clamp(14px,1.1vw,18px);font-weight:650}
+.kf-editorial-offer-info p{font-size:13px}
+.kf-editorial-offer-info>span{font-size:12px}
+.kf-editorial-offer-arrow{
+  display:grid;place-items:center;width:33px;height:33px;
+  font-size:18px;line-height:1;
+  border:1px solid color-mix(in srgb,var(--promo-wine) 38%,transparent);
+  border-radius:50%;
+}
+.kf-editorial-offer:hover .kf-editorial-offer-arrow{
+  transform:none;background:var(--promo-wine);color:#fff;
+}
+.promo-showcase--editorial .promo-showcase-note{
+  margin-inline:var(--kf-promo-gutter);padding:12px 0 0;
+  border-top:1px solid color-mix(in srgb,var(--promo-ink) 12%,transparent);
+  font-size:12px;line-height:1.5;
+}
+@media(min-width:1200px){
+  .kf-promo-editorial-layout{grid-template-columns:minmax(0,2.15fr) minmax(0,1fr)}
+  .kf-promo-editorial-layout--single{grid-template-columns:minmax(0,1fr)}
+  .kf-rome-campaign-copy{padding-inline:clamp(28px,3.1vw,58px) 12px;width:48%}
+  .kf-rome-campaign{--rome-height:clamp(430px,33vw,570px)}
+}
+@media(min-width:768px) and (max-width:1199px){
+  .kf-promo-editorial-rail{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr))}
+  .kf-promo-editorial-rail>h3{grid-column:1/-1}
+  .kf-rome-campaign-copy{width:47%}
+}
+@media(max-width:767px){
+  .promo-showcase--editorial .promo-see-all{font-size:12px;padding:8px 11px;gap:10px}
+  .kf-promo-editorial-layout{margin-inline:12px;gap:14px}
+  .kf-rome-campaign{border-radius:8px}
+  .kf-rome-campaign::after{inset:6px}
+  .kf-rome-campaign-copy{width:auto;padding:0 19px 22px;gap:7px}
+  .kf-rome-campaign-offer{padding-top:9px}
+  .kf-rome-campaign-offer::before{width:30px}
+  .kf-rome-campaign-currency{font-size:11px;padding:3px 7px}
+  .kf-promo-editorial-rail{padding:13px;gap:9px;border-radius:8px}
+  .kf-editorial-offer{grid-template-columns:62px minmax(0,1fr) 32px;gap:10px;padding:8px}
+  .kf-editorial-offer-info>span{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+  .promo-showcase--editorial .promo-see-all,.kf-editorial-offer{transition:none}
+}
