@@ -7,6 +7,7 @@ import {useAuth} from '../context/AuthContext'
 import { buildPromotionCards } from '../data/store-promotions'
 import { toSlug } from '../lib/slugs'
 import { usePromotionBanner, DEFAULT_PROMOTION_BANNER } from '../hooks/usePromotionBanner'
+import { RomeCampaign, isRomeCampaignReady } from './RomeCampaign'
 
 const PersonalOffers=lazy(()=>import('./PersonalOffers'))
 
@@ -69,7 +70,9 @@ export default function BlackFridaySection({ full = false }) {
   const hasSpecials = campaigns.some(p => p.count === 1)
   const activeFilter = filter === 'combos' && hasCombos || filter === 'specials' && hasSpecials ? filter : 'all'
   const filtered = campaigns.filter(p => activeFilter === 'all' || (activeFilter === 'combos' ? p.count > 1 : p.count === 1))
-  const shown = full ? filtered : filtered.slice(0, 3)
+  const spotlight = !full ? filtered.find(isRomeCampaignReady) : null
+  const otherCampaigns = spotlight ? filtered.filter(p => p.id !== spotlight.id) : filtered
+  const shown = full ? filtered : otherCampaigns.slice(0, spotlight ? 2 : 3)
   const Heading = full ? 'h1' : 'h2'
   if (!campaigns.length && !full) return null
 
@@ -100,10 +103,11 @@ export default function BlackFridaySection({ full = false }) {
             </div> : <span className="promo-toolbar-label">{hasCombos ? 'Combos disponibles' : 'Precios especiales'}</span>}
             <span className="promo-payment-label">Exclusivo en divisas</span>
           </div>
-          <div className="promo-campaign-grid">
+          {spotlight && <RomeCampaign campaign={spotlight} />}
+          {!!shown.length && <div className={'promo-campaign-grid' + (spotlight ? ' promo-campaign-grid--after-rome' : '')}>
             {shown.map(campaign => <CampaignCard campaign={campaign} key={campaign.id} />)}
-          </div>
-          {!full && filtered.length > shown.length && <Link className="promo-all-bottom" to="/promociones">Ver todas las promociones</Link>}
+          </div>}
+          {!full && filtered.length > shown.length + (spotlight ? 1 : 0) && <Link className="promo-all-bottom" to="/promociones">Ver todas las promociones</Link>}
           <p className="promo-showcase-note">Promociones en divisas. Solo modelos participantes. Sujeto a disponibilidad.</p>
           {full && <CustomBanner />}
         </>}
