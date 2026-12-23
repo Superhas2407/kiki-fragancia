@@ -1701,7 +1701,8 @@ export const products = [
     ],
     "ml": 100,
     "precioUSD": 40,
-    "categoria": "arabes"
+    "categoria": "arabes",
+    "agotado": true
   },
   {
     "id": 58,
@@ -3231,7 +3232,7 @@ export const products = [
     "name": "Guess for Women",
     "image": "guess-guess-for-women-75ml-f.webp",
     "familia": "Floral Frutal",
-    "tipo": "Eau de Toilette",
+    "tipo": "Eau de Parfum",
     "genero": "Femenino",
     "descripcion": "Fragancia floral frutal para la mujer, fresca, luminosa y coqueta, con un estilo juvenil y elegante que resulta fácil de llevar a diario. Se inspira en el universo de los florales frutales de diseñador, con un aire limpio y femenino que recuerda a un clásico comercial moderno.",
     "description": "Fragancia floral frutal para la mujer, fresca, luminosa y coqueta, con un estilo juvenil y elegante que resulta fácil de llevar a diario. Se inspira en el universo de los florales frutales de diseñador, con un aire limpio y femenino que recuerda a un clásico comercial moderno.",
@@ -7826,7 +7827,8 @@ export const products = [
     ],
     "ml": 100,
     "precioUSD": 70,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "agotado": true
   },
   {
     "id": 272,
@@ -10641,7 +10643,8 @@ export const products = [
     ],
     "ml": 100,
     "precioUSD": 15,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "agotado": true
   },
   {
     "id": 370,
@@ -14056,7 +14059,7 @@ export const products = [
       "abeto"
     ],
     "ml": 100,
-    "precioUSD": 45,
+    "precioUSD": 50,
     "categoria": "disenador",
     "variantIds": [
       521
@@ -15012,7 +15015,8 @@ export const products = [
     ],
     "ml": 100,
     "precioUSD": 45,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "agotado": true
   },
   {
     "id": 524,
@@ -15153,7 +15157,8 @@ export const products = [
     ],
     "ml": 125,
     "precioUSD": 30,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "agotado": true
   },
   {
     "id": 529,
@@ -15546,7 +15551,8 @@ export const products = [
     ],
     "ml": 100,
     "precioUSD": 40,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "agotado": true
   },
   {
     "id": 543,
@@ -17632,7 +17638,8 @@ export const products = [
     ],
     "ml": 75,
     "precioUSD": 40,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "agotado": true
   },
   {
     "id": 618,
