@@ -47,17 +47,30 @@ function CampaignCard({ campaign }) {
   )
 }
 
-function EditorialOffer({campaign}){
- const {products,name,id,count,price}=campaign
- const model=products.find(p=>p.image||p.sanityImage?.asset)
- const target=count>1?'/promociones/'+encodeURIComponent(id):products.length===1
-  ?'/tienda/'+toSlug(products[0].house,products[0].name,products[0].ml)
-  :'/tienda?promos=1&promo='+encodeURIComponent(id)
- return <Link to={target} className="kf-editorial-offer">
-   {model?<img className="kf-editorial-offer-photo" src={resolveProductImage(model,320)} alt="" loading="lazy" decoding="async"/>:<span className="kf-editorial-offer-photo kf-editorial-offer-no-photo" aria-hidden="true">Ver modelos</span>}
-   <div className="kf-editorial-offer-info">
-    <h3>{name}</h3>
-    <p>{count>1?count+' perfumes por ':'Precio especial ' }<strong>{'
+function EditorialOffer({ campaign }) {
+  const { products, name, id, count, price } = campaign
+  const model = products.find(p => p.image || p.sanityImage?.asset)
+  const target = count > 1 ? '/promociones/' + encodeURIComponent(id) : products.length === 1
+    ? '/tienda/' + toSlug(products[0].house, products[0].name, products[0].ml)
+    : '/tienda?promos=1&promo=' + encodeURIComponent(id)
+  const priceText = '$' + Number(price).toLocaleString('en-US', { maximumFractionDigits: 2 })
+  const availabilityText = products.length + (products.length === 1 ? ' modelo disponible' : ' modelos disponibles')
+  return (
+    <Link to={target} className="kf-editorial-offer">
+      {model
+        ? <img className="kf-editorial-offer-photo" src={resolveProductImage(model, 320)} alt="" loading="lazy" decoding="async" />
+        : <span className="kf-editorial-offer-photo kf-editorial-offer-no-photo" aria-hidden="true">Ver modelos</span>}
+      <div className="kf-editorial-offer-info">
+        <h3>{name}</h3>
+        <p>{count > 1 ? count + ' perfumes por ' : 'Precio especial '}<strong>{priceText}</strong></p>
+        <span>{availabilityText}</span>
+      </div>
+      <span className="kf-editorial-offer-arrow" aria-hidden="true">↗</span>
+    </Link>
+  )
+}
+
+function CustomBanner() {
   const banner = usePromotionBanner()
   // Preserve explicitly configured Sanity artwork without resurrecting the legacy fallback.
   if (!banner || banner.desktopUrl === DEFAULT_PROMOTION_BANNER.desktopUrl) return null
