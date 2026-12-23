@@ -9,6 +9,7 @@ import { sanityClient } from '../lib/sanityClient'
 import { supabase } from '../lib/supabaseClient'
 import { useIndexProducts } from '../context/SanityProductsContext'
 import RewardsDesk from '../components/RewardsDesk'
+import {ReviewsDesk} from '../components/ProductReviews'
 import { norm } from '../lib/search'
 
 function fmt(ts) {
@@ -293,6 +294,7 @@ export default function KikiDeskPage() {
           </section>
           <div className="kd-modules">
           <RewardsDesk/>
+          <ReviewsDesk/>
           <section id="kd-tasa" className="kd-module">
           <h2 style={styles.title}>Tasa de cambio</h2>
 

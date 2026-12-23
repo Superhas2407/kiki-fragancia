@@ -14,6 +14,7 @@ import { usePromotions } from '../context/PromotionsContext'
 import { NOTES_IMAGES } from '../data/notes-images'
 import { useWishlist } from '../context/WishlistContext'
 import Footer from '../components/Footer'
+import {ProductReviews} from '../components/ProductReviews'
 import {ProductAffinity,RecentlyViewed} from '../components/PersonalDiscovery'
 import {RestockButton} from '../components/RestockWatch'
 import {useRecentViews} from '../context/RecentViewsContext'
@@ -1192,6 +1193,7 @@ export default function ProductDetail() {
       </div>
 
       <div className="pd-page-end">
+        <ProductReviews product={product}/>
         <RelatedProducts product={product} tasa={tasa} oferta={oferta} />
         <div className="kfp-wide"><RecentlyViewed excludeId={product.id}/></div>
         <Footer />

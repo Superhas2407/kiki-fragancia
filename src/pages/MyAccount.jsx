@@ -11,6 +11,7 @@ import {cleanPreferences} from '../lib/customer-discovery'
 import Footer from '../components/Footer'
 import {PersonalDiscovery,RecentlyViewed} from '../components/PersonalDiscovery'
 import PurchaseHistory from '../components/PurchaseHistory'
+import {AccountReviews} from '../components/ProductReviews'
 import RewardsCard from '../components/RewardsCard'
 import PersonalOffers from '../components/PersonalOffers'
 import {RestockPanel} from '../components/RestockWatch'
@@ -18,7 +19,7 @@ import CustomerCollection from '../components/CustomerCollection'
 import './MyAccount.css'
 
 function AccountIcon({name}){
-  const paths={bell:<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0"/>,tag:<><path d="M20 13 13 20 3 10V3h7z"/><circle cx="7.5" cy="7.5" r="1"/></>,bottle:<><path d="M9 3h6v4H9zM10 7v2m4-2v2M7 9h10a3 3 0 0 1 3 3v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a3 3 0 0 1 3-3z"/><path d="M9 14h6v3H9z"/></>,heart:<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>,bookmark:<path d="M6 4h12v17l-6-4-6 4z"/>,profile:<><circle cx="12" cy="8" r="3"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></>,arrow:<path d="M4 12h15m-6-6 6 6-6 6"/>,search:<><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></>}
+  const paths={receipt:<><path d="M5 3h14v18l-3-2-4 2-4-2-3 2z"/><path d="M8 8h8m-8 4h8m-8 4h5"/></>,star:<path d="m12 3 2.8 5.8 6.4.9-4.6 4.5 1.1 6.4-5.7-3-5.7 3 1.1-6.4-4.6-4.5 6.4-.9z"/>,bell:<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0"/>,tag:<><path d="M20 13 13 20 3 10V3h7z"/><circle cx="7.5" cy="7.5" r="1"/></>,bottle:<><path d="M9 3h6v4H9zM10 7v2m4-2v2M7 9h10a3 3 0 0 1 3 3v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a3 3 0 0 1 3-3z"/><path d="M9 14h6v3H9z"/></>,heart:<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>,bookmark:<path d="M6 4h12v17l-6-4-6 4z"/>,profile:<><circle cx="12" cy="8" r="3"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></>,arrow:<path d="M4 12h15m-6-6 6 6-6 6"/>,search:<><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></>}
   return <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>
 }
 function ProductTile({product,detail,onRemove,disabled}){
@@ -62,6 +63,8 @@ function CustomerPanel({session}){
       <Link className="kf-account-text-link" to="/tienda">Explorar fragancias <AccountIcon name="arrow"/></Link>
     </header>
     <nav className="kf-account-shortcuts" aria-label="Mi cuenta">
+      <a href="#compras"><AccountIcon name="receipt"/><span>Compras</span></a>
+      <a href="#mis-resenas"><AccountIcon name="star"/><span>Reseñas</span></a>
       <a href="#coleccion"><AccountIcon name="bottle"/><span>Colección</span></a>
       <a href="#preferencias"><AccountIcon name="profile"/><span>Mi perfil</span></a>
       <a href="#favoritos"><AccountIcon name="heart"/><span>Favoritos</span>{wish.status==='ready'&&wish.ids.length>0&&<small>{wish.ids.length}</small>}</a>
@@ -71,6 +74,7 @@ function CustomerPanel({session}){
     </nav>
     <RewardsCard session={session}/>
     <PurchaseHistory session={session} products={products}/>
+    <AccountReviews session={session} products={products}/>
     <div className="kf-account-overview">
       <section className="kf-account-profile" id="preferencias">
         <div className="kf-account-profile-content"><h2>Mi perfil olfativo</h2>
