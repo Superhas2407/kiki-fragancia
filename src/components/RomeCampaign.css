@@ -1,35 +1,67 @@
-/* First art-directed landing campaign. Live price and eligibility are never part of the bitmap. */
-.kf-rome-campaign{position:relative;display:grid;grid-template-areas:"campaign";grid-template-columns:minmax(0,1fr);background:#25180f;color:#fff6e9;overflow:hidden;isolation:isolate;border-radius:10px;margin:0 0 20px}
+/* Landing promotions: one borderless campaign, editorial offer rail, no boxed cards. */
+.promo-showcase.promo-showcase--editorial{padding:clamp(26px,4vw,58px) 0 clamp(30px,4vw,56px);--kf-promo-gutter:clamp(20px,4.8vw,92px)}
+.promo-showcase--editorial .promo-showcase-inner{max-width:none;width:100%}
+.promo-showcase--editorial .promo-showcase-heading{margin:0;padding:0 var(--kf-promo-gutter) 20px;align-items:center}
+.promo-showcase--editorial .promo-showcase-heading h2{font:700 clamp(30px,3.6vw,56px)/1.05 'KikiGothamDisplay',var(--font-s),Arial,sans-serif;letter-spacing:-.045em}
+.promo-showcase--editorial .promo-see-all{font:600 clamp(13px,1vw,16px)/1.3 var(--font-s),Arial,sans-serif;display:flex;gap:16px;align-items:center;border-bottom:1px solid currentColor;padding:8px 0}
+.promo-showcase--editorial .promo-toolbar,.promo-showcase--editorial .promo-personal-slot{padding-inline:var(--kf-promo-gutter)}
+.promo-showcase--editorial .promo-showcase-note{padding-inline:var(--kf-promo-gutter);text-align:left;margin-top:18px}
+.kf-promo-editorial-layout{display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch;gap:0}
+.kf-rome-campaign{position:relative;display:grid;grid-template-areas:"campaign";grid-template-columns:minmax(0,1fr);background:#25180f;color:#fff6e9;overflow:hidden;isolation:isolate;min-width:0;margin:0;border-radius:0}
 .kf-rome-campaign-image{grid-area:campaign;display:block;align-self:start;justify-self:end;min-width:0;max-width:100%}
 .kf-rome-campaign-image img{display:block;width:100%;height:auto;object-fit:contain;aspect-ratio:1672/941}
-.kf-rome-campaign-copy{grid-area:campaign;position:relative;z-index:1;display:grid;align-self:center;justify-items:start;gap:12px;padding:clamp(24px,4vw,52px);width:45%;color:#fff6e9}
-.kf-rome-campaign-copy h3{font:600 clamp(25px,3vw,44px)/1.1 'KikiGothamDisplay',var(--font-s),Arial,sans-serif;letter-spacing:-.035em;color:inherit;margin:0;max-width:11em;text-wrap:balance}
-.kf-rome-campaign-offer{display:grid;gap:1px;color:#f1dfc7}
+.kf-rome-campaign-copy{grid-area:campaign;position:relative;z-index:1;display:grid;align-self:center;justify-items:start;gap:14px;padding:clamp(24px,4.8vw,92px);width:49%;color:#fff6e9}
+.kf-rome-campaign-copy h3{font:700 clamp(31px,3.5vw,58px)/1.04 'KikiGothamDisplay',var(--font-s),Arial,sans-serif;letter-spacing:-.045em;color:inherit;margin:0;max-width:10em;text-wrap:balance}
+.kf-rome-campaign-offer{display:grid;gap:3px;color:#f1dfc7}
 .kf-rome-campaign-offer span{font:500 16px/1.3 var(--font-s),Arial,sans-serif}
-.kf-rome-campaign-offer strong{font:700 clamp(44px,5vw,72px)/1 'KikiGothamDisplay',var(--font-s),Arial,sans-serif;letter-spacing:-.045em;color:#ead0a0}
+.kf-rome-campaign-offer strong{font:700 clamp(48px,5vw,86px)/.95 'KikiGothamDisplay',var(--font-s),Arial,sans-serif;letter-spacing:-.05em;color:#ead0a0}
 .kf-rome-campaign-currency{font:500 13px/1.4 var(--font-s),Arial,sans-serif;color:#f0dfc9;margin:0}
-.kf-rome-campaign-cta{display:inline-flex;align-items:center;justify-content:space-between;gap:22px;min-height:47px;background:#e0c092;color:#1b120c;border:1px solid #e0c092;border-radius:3px;padding:10px 18px;font:600 14px/1.3 var(--font-s),Arial,sans-serif;text-decoration:none;transition:background .2s,color .2s;min-width:170px}
-.kf-rome-campaign-cta:hover{background:#f4dfbb;color:#1b120c}
+.kf-rome-campaign-cta{display:inline-flex;align-items:center;justify-content:space-between;gap:24px;min-height:51px;background:#f2e2c8;color:#20140e;border:1px solid #f2e2c8;border-radius:0;padding:12px 18px;font:700 14px/1.3 var(--font-s),Arial,sans-serif;text-decoration:none;transition:background .2s,color .2s;min-width:192px}
+.kf-rome-campaign-cta:hover{background:#fff4e1;color:#1b120c}
 .kf-rome-campaign-cta:focus-visible{outline:2px solid #fff;outline-offset:4px}
-.kf-rome-campaign-cta span{font-size:20px;line-height:1}
+.kf-rome-campaign-cta span{font-size:22px;line-height:1}
+.kf-promo-editorial-rail{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:22px clamp(20px,3vw,64px);gap:0;background:transparent}
+.kf-promo-editorial-rail>h3{font:700 clamp(18px,1.55vw,26px)/1.15 'KikiGothamDisplay',var(--font-s),Arial,sans-serif;letter-spacing:-.02em;margin:0 0 8px;color:var(--promo-ink)}
+.kf-editorial-offer{display:grid;grid-template-columns:clamp(60px,6vw,94px) minmax(0,1fr) 18px;align-items:center;gap:14px;border-bottom:1px solid color-mix(in srgb,var(--promo-mute) 23%,transparent);padding:14px 0;color:var(--promo-ink);text-decoration:none;min-width:0}
+.kf-editorial-offer-photo{width:100%;aspect-ratio:4/5;object-fit:contain;object-position:center;display:block;background:color-mix(in srgb,var(--promo-mute) 12%,transparent)}
+.kf-editorial-offer-no-photo{display:grid;place-items:center;text-align:center;font:600 11px/1.2 var(--font-s),Arial,sans-serif}
+.kf-editorial-offer-info{min-width:0;display:grid;gap:6px}
+.kf-editorial-offer-info h3{font:600 clamp(14px,1.2vw,19px)/1.25 var(--font-s),Arial,sans-serif;letter-spacing:-.02em;margin:0;color:inherit}
+.kf-editorial-offer-info p{font:500 13px/1.3 var(--font-s),Arial,sans-serif;color:var(--promo-mute);margin:0}
+.kf-editorial-offer-info strong{font-weight:700;font-size:clamp(19px,1.7vw,27px);color:var(--promo-wine);white-space:nowrap}
+.kf-editorial-offer-info>span{font:500 11px/1.35 var(--font-s),Arial,sans-serif;color:var(--promo-mute)}
+.kf-editorial-offer-arrow{font-size:22px;color:var(--promo-wine);transition:transform .2s}
+.kf-editorial-offer:hover .kf-editorial-offer-arrow{transform:translate(2px,-2px)}
+.kf-editorial-all{display:flex;align-items:center;justify-content:space-between;gap:15px;color:var(--promo-wine);font:600 14px/1.3 var(--font-s),Arial,sans-serif;text-decoration:none;margin-top:18px;padding:10px 0;min-height:44px}
 @media(min-width:768px){
- .kf-rome-campaign{--rome-height:clamp(340px,38vw,490px);height:var(--rome-height)}
- .kf-rome-campaign-image{height:100%;width:min(100%,calc(var(--rome-height) * 1672 / 941));position:relative}
- .kf-rome-campaign-image img{height:100%;object-fit:contain}
- .kf-rome-campaign-image{mask-image:linear-gradient(to right,transparent 0%,black 31%)}
- .promo-campaign-grid.promo-campaign-grid--after-rome{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .kf-rome-campaign{--rome-height:clamp(375px,35vw,570px);min-height:var(--rome-height)}
+ .kf-rome-campaign-image{height:100%;width:min(100%,calc(var(--rome-height) * 1672 / 941));position:relative;align-self:center}
+ .kf-rome-campaign-image img{height:100%;object-fit:contain;object-position:right center}
+ .kf-rome-campaign-image{mask-image:linear-gradient(to right,transparent 0%,black 28%)}
+ .kf-promo-editorial-rail{padding-inline:var(--kf-promo-gutter)}
+}
+@media(min-width:1100px){
+ .kf-promo-editorial-layout{grid-template-columns:minmax(0,2.15fr) minmax(0,1fr)}
+ .kf-promo-editorial-layout--single{grid-template-columns:minmax(0,1fr)}
+ .kf-promo-editorial-rail{padding-inline:clamp(22px,2.5vw,48px)}
+ .kf-rome-campaign-copy{padding-inline:clamp(26px,4.8vw,92px) 18px;width:47%}
+ .kf-rome-campaign-copy h3{font-size:clamp(34px,3.2vw,60px);max-width:10ch}
 }
 @media(max-width:767px){
- .kf-rome-campaign{margin-bottom:12px;border-radius:8px}
+ .promo-showcase.promo-showcase--editorial{--kf-promo-gutter:18px}
+ .promo-showcase--editorial .promo-showcase-heading{padding-bottom:13px}
  .kf-rome-campaign-image{width:100%;height:auto;position:relative}
  .kf-rome-campaign-image img{aspect-ratio:1122/1402}
- .kf-rome-campaign-image:after{content:"";position:absolute;inset:auto 0 0;height:34%;background:linear-gradient(transparent,rgba(29,18,11,.68));pointer-events:none}
- .kf-rome-campaign-copy{align-self:end;width:auto;gap:6px;padding:0 18px 17px}
- .kf-rome-campaign-copy h3{font-size:clamp(20px,5.8vw,30px);max-width:none}
- .kf-rome-campaign-offer{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
- .kf-rome-campaign-offer span{font-size:13px}
- .kf-rome-campaign-offer strong{font-size:clamp(33px,9vw,48px)}
- .kf-rome-campaign-currency{font-size:11px}
- .kf-rome-campaign-cta{min-height:44px;font-size:13px;min-width:152px;padding:9px 14px}
+ .kf-rome-campaign-image:after{content:"";position:absolute;inset:auto 0 0;height:37%;background:linear-gradient(transparent,#25180f88);pointer-events:none}
+ .kf-rome-campaign-copy{align-self:end;width:auto;gap:7px;padding:0 var(--kf-promo-gutter,18px) 22px}
+ .kf-rome-campaign-copy h3{font-size:clamp(23px,6.3vw,34px);max-width:none}
+ .kf-rome-campaign-offer{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+ .kf-rome-campaign-offer span{font-size:14px}
+ .kf-rome-campaign-offer strong{font-size:clamp(38px,10vw,52px)}
+ .kf-rome-campaign-currency{font-size:12px}
+ .kf-rome-campaign-cta{min-height:47px;font-size:14px;min-width:176px}
+ .kf-promo-editorial-rail{padding:24px var(--kf-promo-gutter)}
+ .kf-editorial-offer{grid-template-columns:66px minmax(0,1fr) 18px;gap:12px;padding:11px 0}
+ .kf-editorial-all{margin-top:10px}
 }
-@media(prefers-reduced-motion:reduce){.kf-rome-campaign-cta{transition:none}}
+@media(prefers-reduced-motion:reduce){.kf-rome-campaign-cta,.kf-editorial-offer-arrow{transition:none}}
