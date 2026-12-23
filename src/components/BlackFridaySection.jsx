@@ -7,7 +7,7 @@ import {useAuth} from '../context/AuthContext'
 import { buildPromotionCards } from '../data/store-promotions'
 import { toSlug } from '../lib/slugs'
 import { usePromotionBanner, DEFAULT_PROMOTION_BANNER } from '../hooks/usePromotionBanner'
-import { RomeCampaign, isRomeCampaignReady } from './RomeCampaign'
+import { RomeCampaign, isRomeCampaignReady, isGuessCampaignReady } from './RomeCampaign'
 
 const PersonalOffers=lazy(()=>import('./PersonalOffers'))
 
@@ -89,12 +89,14 @@ export default function BlackFridaySection({ full = false }) {
   const products = useIndexProducts()
   const campaigns = useMemo(() => buildPromotionCards(products, promotions), [products, promotions])
   const [filter, setFilter] = useState('all')
+  const [featuredId, setFeaturedId] = useState(null)
   const hasCombos = campaigns.some(p => p.count > 1)
   const hasSpecials = campaigns.some(p => p.count === 1)
   const activeFilter = filter === 'combos' && hasCombos || filter === 'specials' && hasSpecials ? filter : 'all'
   const filtered = campaigns.filter(p => activeFilter === 'all' || (activeFilter === 'combos' ? p.count > 1 : p.count === 1))
-  const spotlight = !full ? filtered.find(isRomeCampaignReady) : null
-  const otherCampaigns = spotlight ? filtered.filter(p => p.id !== spotlight.id) : filtered
+  const featured = full ? [] : [filtered.find(isRomeCampaignReady), filtered.find(isGuessCampaignReady)].filter(Boolean)
+  const spotlight = featured.find(p => p.id === featuredId) || featured[0] || null
+  const otherCampaigns = spotlight ? filtered.filter(p => !featured.some(f => f.id === p.id)) : filtered
   const shown = full ? filtered : otherCampaigns.slice(0, 3)
   const Heading = full ? 'h1' : 'h2'
   if (!campaigns.length && !full) return null
@@ -126,8 +128,16 @@ export default function BlackFridaySection({ full = false }) {
             </div> : <span className="promo-toolbar-label">{hasCombos ? 'Combos disponibles' : 'Precios especiales'}</span>}
             <span className="promo-payment-label">Exclusivo en divisas</span>
           </div>}
+          {featured.length > 1 && <div className="kf-campaign-picker" role="group" aria-label="Campañas destacadas">
+            {featured.map(campaign => <button type="button" key={campaign.id}
+              className={'kf-campaign-picker-button'+(spotlight?.id===campaign.id?' is-selected':'')}
+              aria-pressed={spotlight?.id===campaign.id} onClick={()=>setFeaturedId(campaign.id)}>
+              {isGuessCampaignReady(campaign)?'Guess Collection':campaign.name}
+              <span aria-hidden="true">{spotlight?.id===campaign.id?'●':'→'}</span>
+            </button>)}
+          </div>}
           {spotlight ? <div className={'kf-promo-editorial-layout'+(!shown.length?' kf-promo-editorial-layout--single':'')}>
-            <RomeCampaign campaign={spotlight} />
+            <RomeCampaign key={spotlight.id} campaign={spotlight} />
             {!!shown.length && <aside className="kf-promo-editorial-rail" aria-label="Más promociones">
               <h3>Más promociones</h3>
               {shown.map(campaign=><EditorialOffer campaign={campaign} key={campaign.id}/>)}
