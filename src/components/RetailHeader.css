@@ -1,0 +1,47 @@
+/* Retail navigation: preserve the mobile shell, increase desktop legibility. */
+@media (min-width:1024px){
+ .kiki-header.on-landing .header-inner{
+  grid-template-columns:auto minmax(0,1fr) auto auto;
+  gap:clamp(12px,1.5vw,27px);
+  padding-inline:clamp(20px,2.5vw,48px);
+ }
+ .kiki-header.on-landing .kiki-logo{grid-column:1;grid-row:1;justify-self:start}
+ .kiki-header.on-landing .kiki-logo-img{width:clamp(174px,15.2vw,252px);height:auto;max-height:30px}
+ .kiki-header.on-landing .home-header-nav{
+  grid-column:2;grid-row:1;display:flex;align-items:center;justify-content:center;
+  gap:clamp(12px,1.5vw,27px);min-width:0;
+ }
+ .kiki-header.on-landing .home-header-nav a{
+  display:inline-flex;align-items:center;min-height:44px;padding:10px 0;
+  font:600 clamp(14px,1.05vw,17px)/1.3 'KikiGotham',var(--font-s),Arial,sans-serif;
+  letter-spacing:0;white-space:nowrap;color:#faf7f1;
+ }
+ .kiki-header.on-landing .home-header-nav a:hover{color:#dfb978}
+ .kiki-header.on-landing .home-header-nav a:focus-visible,
+ .kiki-header.on-landing .header-icon-btn:focus-visible,
+ .kiki-header.on-landing .theme-toggle-btn:focus-visible{outline:2px solid #dfb978;outline-offset:3px;border-radius:3px}
+ .kiki-header.on-landing .home-header-nav .header-promo-link{color:#e8bdcd}
+ .kiki-header.on-landing .header-util-right{
+  grid-column:3;grid-row:1;margin-right:0;gap:clamp(3px,.55vw,10px);justify-self:end;
+ }
+ .kiki-header.on-landing .header-util-right .header-icon-btn{min-width:44px;min-height:44px}
+ .kiki-header.on-landing .header-util-right .header-icon-btn svg{width:23px;height:23px;flex-shrink:0}
+ .kiki-header.on-landing .header-util-left{
+  grid-column:4;grid-row:1;justify-self:end;order:0;
+ }
+ .kiki-header.on-landing .theme-toggle-btn{font-size:22px;color:#f8f3e9;border-color:transparent}
+ .kiki-header.on-landing .theme-toggle-btn:hover{border-color:#a98c5b;color:#dfb978}
+}
+@media (min-width:1280px){
+ .kiki-header.on-landing .header-search-trigger{width:clamp(194px,13vw,238px);gap:10px}
+ .kiki-header.on-landing .home-search-label{font-size:13px;color:#e8e2d9;font-weight:500}
+ .kiki-header.on-landing .header-search-trigger svg{width:21px;height:21px}
+}
+@media (min-width:1024px) and (max-width:1279px){
+ .kiki-header.on-landing .header-inner{gap:12px;padding-inline:20px}
+ .kiki-header.on-landing .home-header-nav{gap:12px}
+ .kiki-header.on-landing .home-header-nav a{font-size:14px}
+ .kiki-header.on-landing .header-util-right{gap:2px}
+ .kiki-header.on-landing .header-search-trigger{width:44px}
+ .kiki-header.on-landing .home-search-label{display:none}
+}
