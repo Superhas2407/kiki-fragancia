@@ -46,7 +46,7 @@ export default function Landing() {
         <meta property="og:description" content="Más de 300 fragancias árabes, de diseñador y nicho 100% originales. Envío a todo Venezuela." />
         <meta property="og:url" content="https://kikifragancia.com" />
         <meta property="og:type" content="website" />
-        <meta property="og:image" content="https://kikifragancia.com/hero/kiki-hero-desktop.webp" />
+        <meta property="og:image" content="https://kikifragancia.com/hero/kiki-editorial-desktop.webp" />
         <link rel="canonical" href="https://kikifragancia.com" />
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Helmet>

@@ -1,0 +1,29 @@
+/* Approved art-directed KF homepage campaign. The picture and links are independent. */
+.kf-editorial-hero{background:#110c09;color:#f8f3e9;isolation:isolate;overflow:hidden}
+.kf-editorial-hero-stage{position:relative;display:grid;grid-template-areas:"hero";grid-template-columns:minmax(0,1fr);width:100%;max-width:1536px;margin-inline:auto;aspect-ratio:1.94;min-height:400px;align-items:center}
+.kf-editorial-hero-media{grid-area:hero;position:absolute;inset:0;width:100%;height:100%;display:block;z-index:-1}
+.kf-editorial-hero-media img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 50%}
+.kf-editorial-hero-content{grid-area:hero;z-index:1;position:relative;padding:32px 0;margin-inline-start:clamp(28px,5.6vw,86px);width:38%;max-width:560px;display:grid;gap:clamp(14px,1.5vw,23px)}
+.kf-editorial-hero-content h1{font-family:'KikiGothamDisplay',var(--font-s),Arial,sans-serif;font-size:clamp(34px,4.5vw,72px);font-weight:700;line-height:1.025;letter-spacing:-.045em;margin:0;color:#f8f3e9;text-wrap:balance}
+.kf-editorial-hero-content p{font-family:var(--font-s),Arial,sans-serif;font-weight:500;font-size:clamp(15px,1.35vw,20px);line-height:1.45;color:#eee4d4;margin:0}
+.kf-editorial-hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:3px}
+.kf-editorial-hero-cta{display:inline-flex;gap:8px;align-items:center;justify-content:center;min-height:46px;padding:12px 19px;border-radius:6px;border:1px solid transparent;text-decoration:none;font:600 13px/1.25 var(--font-s),Arial,sans-serif;letter-spacing:0;text-align:center;transition:background .2s,color .2s,border-color .2s;white-space:nowrap}
+.kf-editorial-hero-primary{background:#d6b987;color:#171009;border-color:#d6b987}
+.kf-editorial-hero-primary:hover{background:#eed3a4;border-color:#eed3a4;color:#171009}
+.kf-editorial-hero-secondary{background:rgba(15,10,7,.48);color:#f8f3e9;border-color:#d9c9af}
+.kf-editorial-hero-secondary:hover{background:#f8f3e9;color:#171009;border-color:#f8f3e9}
+.kf-editorial-hero-cta:focus-visible{outline:2px solid #fff;outline-offset:4px}
+@media(min-width:768px) and (max-width:1023px){.kf-editorial-hero-content{width:38%;margin-inline-start:4%;gap:14px}.kf-editorial-hero-cta{min-height:44px;padding:11px 13px;font-size:12px}}
+@media(max-width:767px){
+ .kf-editorial-hero-stage{aspect-ratio:auto;min-height:440px;align-items:end;grid-template-rows:1fr}
+ .kf-editorial-hero-media{position:relative;grid-area:hero;align-self:start;height:auto}
+ .kf-editorial-hero-media img{height:auto;aspect-ratio:1122/1402;object-fit:contain;object-position:top center}
+ .kf-editorial-hero-content{width:auto;margin:0;max-width:none;padding:18px clamp(17px,5.5vw,35px) 24px;gap:9px;align-self:end;text-align:center}
+ .kf-editorial-hero-content h1{font-size:clamp(27px,7.8vw,46px);line-height:1.08;letter-spacing:-.038em}
+ .kf-hero-desktop-break{display:none}
+ .kf-editorial-hero-content p{font-size:14px;line-height:1.4}
+ .kf-editorial-hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:6px}
+ .kf-editorial-hero-cta{min-height:45px;font-size:clamp(11px,3.1vw,14px);padding:10px 8px;gap:5px;white-space:normal}
+ .kf-editorial-hero-primary svg{width:16px;height:16px;flex-shrink:0}
+}
+@media(prefers-reduced-motion:reduce){.kf-editorial-hero-cta{transition:none}}
