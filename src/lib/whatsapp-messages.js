@@ -58,11 +58,14 @@ export function cartQuote(items,promotions=[]){
 export function cartConsultation(items,rate,promotions=[],urlFor){
  const q=cartQuote(items,promotions)
  const lines=items.map(p=>['• '+productName(p)+' ×'+p.quantity,'  '+stockText(p),...(!sold(p)&&positive(p.contactPrice)?['  Precio individual estimado: '+money(p.contactPrice)+' / '+formatBs(p.contactPrice,rate)]:[]),'  '+urlFor(p)].join('\n'))
- const offers=q.applied.length?['','*Promociones estimadas en divisas*',...q.applied.map(p=>'• '+clean(p.label)+': '+p.count+' por '+money(p.price))]:[]
+ const byId=new Map(q.eligible.map(item=>[String(item.id),item]))
+ const offers=q.applied.length?['','*Promociones estimadas en divisas*',...q.applied.map(p=>'• '+clean(p.label)+': '+p.count+' por '+money(p.price)+(p.count>1?'\n  '+p.products.map(id=>byId.get(String(id))).filter(Boolean).map(productName).join(' + '):''))]:[]
  const totals=q.eligible.length?['','*'+(q.excluded?'Subtotal de artículos con disponibilidad indicada':'Total estimado')+'*','Divisas: '+money(q.total),'Bolívares: '+formatBs(q.subtotal,rate),'Promociones exclusivas en divisas.']:[]
  return ['¡Hola, Kiki Fragancia! Preparé una selección en su tienda online y quisiera consultar mi pedido.','','*Mi selección*',...lines,...offers,...totals,...(q.excluded?['','Hay artículos agotados o pendientes de verificar; no están incluidos en los importes anteriores.']:[]),'','¿Me confirman existencias, precio final y opciones de entrega?'].join('\n')
 }
 export function comboConsultation(promo,chosen=[]){
- const lines=chosen.map(({product,quantity})=>'• '+productName(product)+' ×'+quantity)
- return ['¡Hola, Kiki Fragancia! Me interesa esta promoción de su tienda online.','','*'+clean(promo.name)+'*',promo.count+' fragancias por '+money(promo.price)+' · Exclusivo en divisas',...(lines.length?['','Mi selección:',...lines]:[]),'','¿Me confirman los modelos disponibles y las condiciones de la promoción?',STORE_URL+'/promociones/'+encodeURIComponent(promo.id)].join('\n')
+ const models=new Map()
+ for(const {product} of chosen)if(product&&product.agotado!==true&&!models.has(String(product.id)))models.set(String(product.id),product)
+ const lines=[...models.values()].slice(0,promo.count).map(product=>'• '+productName(product)+' ×1')
+ return ['¡Hola, Kiki Fragancia! Me interesa esta promoción de su tienda online.','','*'+clean(promo.name)+'*',promo.count+' fragancias diferentes por '+money(promo.price)+' · Exclusivo en divisas',...(lines.length?['','Mi selección:',...lines]:[]),'','¿Me confirman los modelos disponibles y las condiciones de la promoción?',STORE_URL+'/promociones/'+encodeURIComponent(promo.id)].join('\n')
 }

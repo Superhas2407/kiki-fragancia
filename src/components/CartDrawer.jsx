@@ -46,6 +46,8 @@ export default function CartDrawer() {
   const contactItems = liveItems.map(p=>contactProduct(p,contactRows))
   const pricing = cartQuote(contactItems,promotions)
   const unavailable = pricing.excluded>0
+  const nameById = new Map(contactItems.map(p => [String(p.id), p.name]))
+  const hasComboItems = contactItems.some(p => promotions.some(offer => offer.count > 1 && offer.productIds.includes(Number(p.id))))
   const closeRef = useRef(null)
   const dialogRef = useRef(null)
   useEffect(() => {
@@ -128,8 +130,9 @@ export default function CartDrawer() {
       {!!items.length && <footer className="kf-cart-footer">
         {pricing.applied.length > 0 && <div className="kf-cart-saving">
           <div><strong>Promociones aplicadas</strong><span>Ahorras ${pricing.savings}</span></div>
-          <ul>{pricing.applied.map((p,i) => <li key={p.id + '-' + i}>{p.label} · {p.count} por ${p.price}</li>)}</ul>
+          <ul>{pricing.applied.map((p,i) => <li key={p.id + '-' + i}>{p.label} · {p.count} por ${p.price}{p.count > 1 && <small style={{display:'block'}}>{p.products.map(id=>nameById.get(String(id))).filter(Boolean).join(' + ')}</small>}</li>)}</ul>
         </div>}
+        {hasComboItems && <p className="kf-cart-footnote">Cada combo requiere modelos distintos. Las unidades que no completen otro combo conservan su precio individual.</p>}
         {pricing.savings > 0 && <div className="kf-cart-subtotal"><span>Subtotal individual</span><span>REF {pricing.subtotal}</span></div>}
         {pricing.eligible.length>0&&<div className="kf-cart-totals">
           <div className="kf-cart-total"><span>{unavailable?'Subtotal disponible en divisas':'Total en divisas'}</span><strong>REF {pricing.total}</strong></div>

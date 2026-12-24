@@ -145,7 +145,7 @@ export default function BlackFridaySection({ full = false }) {
           </div> : !!shown.length && <div className="promo-campaign-grid">
             {shown.map(campaign => <CampaignCard campaign={campaign} key={campaign.id} />)}
           </div>}
-          {!full && !spotlight && filtered.length > shown.length && <Link className="promo-all-bottom" to="/promociones">Ver todas las promociones</Link>}
+          {!full && filtered.length > shown.length + featured.length && <Link className="promo-all-bottom" to="/promociones">Ver todas las promociones</Link>}
           <p className="promo-showcase-note">Promociones en divisas. Solo modelos participantes. Sujeto a disponibilidad.</p>
           {full && <CustomBanner />}
         </>}

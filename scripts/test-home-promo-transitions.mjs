@@ -20,7 +20,7 @@ assert.match(api,/no-store/)
 assert.doesNotMatch(api,/token\s*:/)
 const store=readFileSync('src/pages/Tienda.jsx','utf8')
 assert.doesNotMatch(home,/landing-sticky-cta|showingPromos/)
-assert.match(home,/<Hero\s*\/>\s*<BlackFridaySection\s*\/>\s*<QuickGenero\s*\/>/)
+assert.match(home,/<Hero\s*\/>\s*<BlackFridaySection\s*\/>[\s\S]*?<QuickGenero\s*\/>/)
 assert.match(promo,/if\s*\(!campaigns\.length && !full\)\s*return null/)
 assert.match(promo,/buildPromotionCards\(products, promotions\)/)
 assert.match(promo,/resolveProductImage\(p, 480\)/)
@@ -38,7 +38,7 @@ assert.match(ann,/ann-mobile-content/)
 assert.match(promo,/usePromotionsStatus/)
 assert.match(ann,/promotions\.length > 0/)
 assert.doesNotMatch(ann,/Black Friday/)
-assert.match(store,/promotion\.id === requestedPromotion/)
+assert.match(store,/requestedPromotion\s*&&\s*promo\.id\s*!==\s*requestedPromotion/)
 assert.doesNotMatch(promo,/promo-campaign--featured|shown\[0\]/)
 assert.match(promo,/shown\.map\(campaign => <CampaignCard/)
 assert.match(promo,/<details className="promo-campaign-details">/)
@@ -49,17 +49,18 @@ assert.match(styles,/@media \(max-width: 767px\)/)
 assert.doesNotMatch(promo,/<img[^>]+logo/i)
 const now='2026-12-19T12:00:00Z'
 const rows=[
- {id:'combo',name:'Combo',active:true,count:3,priceUSD:60,productIds:[1,2,3]},
+ {id:'combo',name:'Combo',active:true,count:3,priceUSD:60,productIds:[1,2,3,8]},
  {id:'one',name:'Especial',active:true,count:1,priceUSD:20,productIds:[4]},
  {id:'sold-out',name:'Agotado',active:true,count:2,priceUSD:50,productIds:[5]},
  {id:'expired',name:'Vencido',active:true,count:2,priceUSD:50,productIds:[6],endsAt:'2026-12-01'},
  {id:'inactive',name:'Inactiva',active:false,count:2,priceUSD:50,productIds:[7]},
  {id:'missing',name:'Sin producto',active:true,count:2,priceUSD:50,productIds:[99]}
 ]
-const products=[{id:1},{id:2,agotado:true},{id:3},{id:4},{id:5,agotado:true},{id:6},{id:7}]
+const products=[{id:1},{id:2,agotado:true},{id:3},{id:4},{id:5,agotado:true},{id:6},{id:7},{id:8}]
 const cards=buildPromotionCards(products,sanitizePromotions(rows,now))
 assert.deepEqual(cards.map(p=>p.id),['combo','one'])
-assert.deepEqual(cards[0].products.map(p=>p.id),[1,3])
+assert.deepEqual(buildPromotionCards(products.filter(p=>p.id!==8),sanitizePromotions(rows,now)).map(p=>p.id),['one'])
+assert.deepEqual(cards[0].products.map(p=>p.id),[1,3,8])
 assert.equal(cards[0].price,60)
 assert.equal(cards[0].count,3)
 assert.deepEqual(buildPromotionCards(products,[]),[])
@@ -83,13 +84,16 @@ selection=adjustComboSelection(selection,eligible,1,1,2)
 selection=adjustComboSelection(selection,eligible,1,1,2)
 selection=adjustComboSelection(selection,eligible,2,1,2)
 assert.equal(getComboSelection(selection,eligible).total,2)
-assert.deepEqual(selection,{1:2})
+assert.deepEqual(selection,{1:1,2:1})
+assert.equal(getComboSelection({1:99},eligible).total,1)
+assert.equal(getComboSelection({1:1},[{id:1,agotado:true}]).total,0)
 selection=adjustComboSelection(selection,eligible,1,-1,2)
-selection=adjustComboSelection(selection,eligible,2,1,2)
+assert.deepEqual(selection,{2:1})
+selection=adjustComboSelection(selection,eligible,1,1,2)
 assert.deepEqual(selection,{1:1,2:1})
 assert.equal(getComboSelection(selection,[{id:1}]).total,1)
 assert.deepEqual(adjustComboSelection(selection,[{id:1}],2,1,2),{1:1})
-console.log('Combo selection caps, repeats, removal and live eligibility validated.')
+console.log('Combo selection caps, no repeats, removal and live eligibility validated.')
 
 assert.match(header,/mobile-theme-toggle/)
 assert.match(header,/Cambiar a modo claro/)

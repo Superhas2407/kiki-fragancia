@@ -45,6 +45,6 @@ export function buildPromotionCards(products=[], promotions=[]){
   return promotions.filter(p=>p.active===true&&Array.isArray(p.productIds)).map(p=>{
     const available=p.productIds.map(id=>byId.get(id)).filter(product=>product&&promotionForProduct(product,promotions)?.id===p.id)
     return {...p,products:available}
-  }).filter(p=>p.products.length>0).sort((a,b)=>
+  }).filter(p=>p.products.length>=p.count).sort((a,b)=>
     Number(b.count>1)-Number(a.count>1) || b.products.length-a.products.length || a.name.localeCompare(b.name,'es') || a.id.localeCompare(b.id))
 }

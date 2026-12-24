@@ -13,16 +13,16 @@ const priceText = price => '$' + Number(price).toLocaleString('en-US', { maximum
 
 function SelectionList({ chosen, remaining, adjust }) {
   return <div className="combo-selection-list">
-    {chosen.map(({ product, quantity }) => (
+    {chosen.map(({ product }) => (
       <div className="combo-selection-row" key={product.id}>
         <div className="combo-selection-thumb">
           {resolveProductImage(product, 240) && <img src={resolveProductImage(product, 240)} alt="" />}
         </div>
         <div className="combo-selection-text">
           <span>{product.name}</span>
-          <small>{quantity} {quantity === 1 ? 'unidad' : 'unidades'} · {product.ml} ml</small>
+          <small>{product.ml} ml · Seleccionado</small>
         </div>
-        <button type="button" className="combo-remove" aria-label={'Quitar una unidad de ' + product.name} onClick={() => adjust(product.id, -1)}>−</button>
+        <button type="button" className="combo-remove" aria-label={'Quitar ' + product.name} onClick={() => adjust(product.id, -1)}>−</button>
       </div>
     ))}
     {remaining > 0 && <p className="combo-selection-empty">{remaining === 1 ? 'Falta elegir 1 fragancia' : 'Faltan por elegir ' + remaining + ' fragancias'}.</p>}
@@ -44,11 +44,11 @@ function ComboBuilder({ promoId }) {
   const needed = promo?.count || 0
   const remaining = Math.max(0, needed - total)
   const complete = needed > 0 && total === needed
-  const canAdd = complete
+  const canAdd = complete && eligible.length >= needed
   const normalizedQuery = query.trim().toLocaleLowerCase('es')
   const visible = eligible.filter(p => !normalizedQuery || (p.name + ' ' + p.house + ' ' + p.ml).toLocaleLowerCase('es').includes(normalizedQuery))
 
-  if (!promo) return <main className="combo-builder combo-builder-empty">
+  if (!promo || eligible.length < needed) return <main className="combo-builder combo-builder-empty">
     <div className="combo-empty-state">
       <h1>{status === 'loading' ? 'Consultando la promoción…' : status === 'error' ? 'No pudimos verificar esta promoción' : 'Esta promoción no está disponible'}</h1>
       <Link to="/promociones" className="combo-back">← Ver promociones</Link>
@@ -65,7 +65,7 @@ function ComboBuilder({ promoId }) {
     // Revalidate against the currently eligible Sanity products, then use the existing cart pricing.
     const verified = getComboSelection(selection, eligible)
     if (verified.total !== promo.count) return
-    verified.chosen.forEach(({ product, quantity }) => addItem(product, quantity))
+    verified.chosen.forEach(({ product }) => addItem(product, 1))
     setSelection({})
     setAdded(true)
     setDrawerOpen(true)
@@ -82,7 +82,7 @@ function ComboBuilder({ promoId }) {
       <header className="combo-heading">
         <div>
           <h1>{promo.name}</h1>
-          <p>Elige {needed} fragancias participantes. Puedes combinar o repetir modelos según disponibilidad.</p>
+          <p>Elige {needed} fragancias diferentes. Cada modelo puede seleccionarse una sola vez por combo.</p>
         </div>
         <div className="combo-heading-price">
           <span>{needed} perfumes por</span>
@@ -124,11 +124,7 @@ function ComboBuilder({ promoId }) {
                   <span className="combo-product-meta">{p.house} · {p.ml} ml</span>
                   <h3>{p.name}</h3>
                   {quantity === 0 ? <button type="button" className="combo-choose" disabled={disabled} onClick={() => adjust(p.id, 1)} aria-label={'Elegir ' + p.name}>Elegir <span aria-hidden="true">+</span></button> :
-                    <div className="combo-stepper">
-                      <button type="button" aria-label={'Quitar ' + p.name} onClick={() => adjust(p.id, -1)}>−</button>
-                      <span aria-live="polite">{quantity}</span>
-                      <button type="button" aria-label={'Agregar otra unidad de ' + p.name} disabled={disabled} onClick={() => adjust(p.id, 1)}>+</button>
-                    </div>}
+                    <button type="button" className="combo-choose" aria-pressed="true" aria-label={'Quitar ' + p.name} onClick={() => adjust(p.id, -1)}>Seleccionado <span aria-hidden="true">✓</span></button>}
                 </div>
               </article>
             })}
