@@ -180,3 +180,18 @@ assert.equal(canDisplayComboArtwork(odysseyCombo),true)
 assert.equal(unavailableArtworkModels(odysseyCombo,[36,42,39,43]),0)
 assert.equal(canDisplayComboArtwork({...odysseyCombo,products:[{id:36},{id:39}]}),true)
 assert.equal(canDisplayComboArtwork({...odysseyCombo,products:[{id:36}]}),false)
+
+assert.match(editorialCampaign,/isYaraCampaignReady\(campaign\)/)
+assert.match(editorialCampaign,/isVersaceCampaignReady\(campaign\)/)
+assert.match(promo,/filtered\.find\(isYaraCampaignReady\)/)
+assert.match(promo,/filtered\.find\(isVersaceCampaignReady\)/)
+assert.match(editorialCampaign,/YARA_MODELS=\[202,203,204\]/)
+assert.match(editorialCampaign,/VERSACE_MODELS=\[246,625\]/)
+assert.match(comboPage,/combo-heading--yara/)
+assert.match(comboPage,/combo-heading--versace/)
+const yaraCombo={id:'promo-yara-collection',active:true,count:2,productIds:[202,203,204],products:[{id:202},{id:203},{id:204,agotado:true}]}
+assert.equal(canDisplayComboArtwork(yaraCombo),true)
+assert.equal(unavailableArtworkModels(yaraCombo,[202,203,204]),1)
+const versaceCombo={id:'navidad-versace-jeans',active:true,count:2,productIds:[246,625],products:[{id:246},{id:625}]}
+assert.equal(canDisplayComboArtwork(versaceCombo),true)
+assert.equal(canDisplayComboArtwork({...versaceCombo,products:[{id:246}]}),false)

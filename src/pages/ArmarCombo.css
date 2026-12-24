@@ -274,3 +274,12 @@
 
 .combo-builder.combo-editorial .combo-heading--odyssey{background:#092b2e;border-color:#719791}
 :root:not([data-theme='warm']) .combo-builder.combo-editorial .combo-heading--odyssey{background:#092b2e}
+
+.combo-builder.combo-editorial .combo-heading--yara{background:#e5bfb0;border-color:#b4877e;color:#4b232b}
+:root:not([data-theme='warm']) .combo-builder.combo-editorial .combo-heading--yara{background:#e5bfb0;color:#4b232b}
+.combo-editorial .combo-heading--yara::after{border-color:#b4877e88}
+.combo-editorial .combo-heading--yara p,.combo-editorial .combo-heading--yara .combo-heading-price>span,.combo-editorial .combo-heading--yara .combo-heading-price small{color:#572b32}
+.combo-editorial .combo-heading--yara .combo-heading-price strong{color:#762e45}
+.combo-editorial .combo-heading--yara .combo-heading-price{border-color:#a26a7370}
+.combo-builder.combo-editorial .combo-heading--versace{background:#111b35;border-color:#b88f64}
+:root:not([data-theme='warm']) .combo-builder.combo-editorial .combo-heading--versace{background:#111b35}

@@ -7,7 +7,7 @@ import {useAuth} from '../context/AuthContext'
 import { buildPromotionCards } from '../data/store-promotions'
 import { toSlug } from '../lib/slugs'
 import { usePromotionBanner, DEFAULT_PROMOTION_BANNER } from '../hooks/usePromotionBanner'
-import { RomeCampaign, isRomeCampaignReady, isGuessCampaignReady, isRomeFemmeCampaignReady, isOdysseyCampaignReady, getCampaignArtwork, artworkStockNotice } from './RomeCampaign'
+import { RomeCampaign, isRomeCampaignReady, isGuessCampaignReady, isRomeFemmeCampaignReady, isOdysseyCampaignReady, isYaraCampaignReady, isVersaceCampaignReady, getCampaignArtwork, artworkStockNotice } from './RomeCampaign'
 
 const PersonalOffers=lazy(()=>import('./PersonalOffers'))
 
@@ -98,7 +98,7 @@ export default function BlackFridaySection({ full = false }) {
   const hasSpecials = campaigns.some(p => p.count === 1)
   const activeFilter = filter === 'combos' && hasCombos || filter === 'specials' && hasSpecials ? filter : 'all'
   const filtered = campaigns.filter(p => activeFilter === 'all' || (activeFilter === 'combos' ? p.count > 1 : p.count === 1))
-  const featured = full ? [] : [filtered.find(isRomeCampaignReady), filtered.find(isGuessCampaignReady), filtered.find(isRomeFemmeCampaignReady), filtered.find(isOdysseyCampaignReady)].filter(Boolean)
+  const featured = full ? [] : [filtered.find(isRomeCampaignReady), filtered.find(isGuessCampaignReady), filtered.find(isRomeFemmeCampaignReady), filtered.find(isOdysseyCampaignReady), filtered.find(isYaraCampaignReady), filtered.find(isVersaceCampaignReady)].filter(Boolean)
   const spotlight = featured.find(p => p.id === featuredId) || featured[0] || null
   // Keep every other live offer visible, including campaigns whose artwork can be selected.
   const otherCampaigns = spotlight ? [

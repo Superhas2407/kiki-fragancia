@@ -11,6 +11,10 @@ const ROME_FEMME_ID='rome-pour-femme-collection'
 const ROME_FEMME_MODELS=[571,463,635,641,430]
 const ODYSSEY_ID='navidad-odyssey'
 const ODYSSEY_MODELS=[36,42,39,43]
+const YARA_ID='promo-yara-collection'
+const YARA_MODELS=[202,203,204]
+const VERSACE_ID='navidad-versace-jeans'
+const VERSACE_MODELS=[246,625]
 const ARTWORK={
  [ROME_ID]:{
    depicted:ROME_MODELS,
@@ -49,6 +53,26 @@ const ARTWORK={
    mobile:'/hero/odyssey-campaign-mobile.webp',
    desktopWidth:1672,
    alt:'Odyssey Bahamas, Go Mango, Dubai Chocolat y Homme en un escenario tropical de piedra y verde petróleo'
+ },
+ [YARA_ID]:{
+   depicted:YARA_MODELS,
+   title:'Yara Collection',
+   tabTitle:'Yara',
+   theme:'blush',
+   desktop:'/hero/yara-campaign-desktop.webp',
+   mobile:'/hero/yara-campaign-mobile.webp',
+   desktopWidth:1672,
+   alt:'Lattafa Yara clásico rosa, Yara Moi blanco y Yara Tous naranja sobre piedra rosada'
+ },
+ [VERSACE_ID]:{
+   depicted:VERSACE_MODELS,
+   title:'Versace Red Jeans + Blue Jeans',
+   tabTitle:'Versace Jeans',
+   theme:'denim',
+   desktop:'/hero/versace-campaign-desktop.webp',
+   mobile:'/hero/versace-campaign-mobile.webp',
+   desktopWidth:1672,
+   alt:'Versace Red Jeans Woman y Blue Jeans Men con sus latas originales sobre piedra y tejido denim'
  }
 }
 
@@ -69,8 +93,14 @@ export function isRomeFemmeCampaignReady(campaign){
 export function isOdysseyCampaignReady(campaign){
  return artworkEligible(campaign,ODYSSEY_ID)
 }
+export function isYaraCampaignReady(campaign){
+ return artworkEligible(campaign,YARA_ID)
+}
+export function isVersaceCampaignReady(campaign){
+ return artworkEligible(campaign,VERSACE_ID)
+}
 export function getCampaignArtwork(campaign){
- if(!(isRomeCampaignReady(campaign)||isGuessCampaignReady(campaign)||isRomeFemmeCampaignReady(campaign)||isOdysseyCampaignReady(campaign)))return null
+ if(!(isRomeCampaignReady(campaign)||isGuessCampaignReady(campaign)||isRomeFemmeCampaignReady(campaign)||isOdysseyCampaignReady(campaign)||isYaraCampaignReady(campaign)||isVersaceCampaignReady(campaign)))return null
  const artwork=ARTWORK[campaign.id]
  const unavailableCount=unavailableArtworkModels(campaign,artwork.depicted)
  return {...artwork,unavailableCount}
@@ -85,7 +115,7 @@ export function RomeCampaign({campaign}){
  const price='$'+Number(campaign.price).toLocaleString('en-US',{maximumFractionDigits:2})
  const target='/promociones/'+encodeURIComponent(campaign.id)
  const titleId='kf-campaign-title-'+campaign.id
- return <article className={'kf-rome-campaign'+(artwork.theme==='wine'?' kf-guess-campaign':artwork.theme==='teal'?' kf-odyssey-campaign':'')} aria-labelledby={titleId}>
+ return <article className={'kf-rome-campaign'+(artwork.theme==='wine'?' kf-guess-campaign':artwork.theme==='teal'?' kf-odyssey-campaign':artwork.theme==='blush'?' kf-yara-campaign':artwork.theme==='denim'?' kf-versace-campaign':'')} aria-labelledby={titleId}>
   <picture className="kf-rome-campaign-image">
    <source media="(max-width: 767px)" srcSet={responsiveSrcSet(artwork.mobile)||artwork.mobile} sizes="(max-width: 480px) 94vw, 90vw" width="1122" height="1402"/>
    <img src={responsiveImage(artwork.desktop,960)} srcSet={responsiveSrcSet(artwork.desktop)} sizes="(max-width: 1023px) 75vw, 900px" width={artwork.desktopWidth} height="941" alt={artwork.alt} loading="lazy" decoding="async"/>

@@ -310,3 +310,33 @@
  .kf-odyssey-campaign .kf-rome-campaign-copy h3{max-width:none}
  .kf-campaign-picker[data-count="4"]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* Yara: light campaign needs dark ink and a contrasting berry action. */
+.kf-yara-campaign{background:#d9aaa0;border-color:#b4877e;color:#4b232b}
+.kf-yara-campaign::after{border-color:#fff4e4a0}
+.kf-yara-campaign .kf-rome-campaign-copy{color:#4b232b}
+.kf-yara-campaign .kf-rome-campaign-offer,.kf-yara-campaign .kf-rome-campaign-currency,.kf-yara-campaign .kf-rome-campaign-stock{color:#572b32}
+.kf-yara-campaign .kf-rome-campaign-offer strong{color:#762e45}
+.kf-yara-campaign .kf-rome-campaign-offer::before{background:#8f4f60}
+.kf-yara-campaign .kf-rome-campaign-currency{border-color:#8f4f6059}
+.kf-yara-campaign .kf-rome-campaign-cta{background:#6f2940;border-color:#6f2940;color:#fff6ec}
+.kf-yara-campaign .kf-rome-campaign-cta span{border-left-color:#ffffff55}
+.kf-yara-campaign .kf-rome-campaign-cta:hover{background:#532033;color:#fff6ec}
+.kf-yara-campaign .kf-rome-campaign-cta:focus-visible{outline-color:#6f2940}
+/* Versace: deep denim with warm gold typography. */
+.kf-versace-campaign{background:#111b35;border-color:#c58e57}
+.kf-versace-campaign::after{border-color:#e6c98d78}
+.kf-versace-campaign .kf-rome-campaign-copy h3{max-width:15ch}
+.kf-versace-campaign .kf-rome-campaign-offer strong{color:#f2d393}
+.kf-versace-campaign .kf-rome-campaign-cta{background:#edd5a7;border-color:#edd5a7;color:#17203b}
+.kf-versace-campaign .kf-rome-campaign-cta:hover{background:#fff1d5;color:#17203b}
+@media(max-width:767px){
+ .kf-yara-campaign{background:#ead0bf}
+ .kf-yara-campaign .kf-rome-campaign-image::after{background:linear-gradient(transparent,#ead0bf)}
+ .kf-versace-campaign{background:#111b35}
+ .kf-versace-campaign .kf-rome-campaign-image::after{background:linear-gradient(transparent,#111b35)}
+ .kf-versace-campaign .kf-rome-campaign-copy h3{max-width:none}
+ .kf-campaign-picker[data-count="5"],.kf-campaign-picker[data-count="6"]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .kf-campaign-picker[data-count="5"] .kf-campaign-picker-button,.kf-campaign-picker[data-count="6"] .kf-campaign-picker-button{min-height:46px;line-height:1.2;padding-inline:5px;overflow-wrap:normal}
+}
+@media(max-width:350px){.kf-campaign-picker[data-count="5"],.kf-campaign-picker[data-count="6"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
