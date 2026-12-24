@@ -50,6 +50,7 @@ function CampaignCard({ campaign }) {
 
 function EditorialOffer({campaign}){
   const {products,name,id,count,price}=campaign
+  const artwork=getCampaignArtwork(campaign)
   const model=products.find(p=>p.image||p.sanityImage?.asset)
   const target=count>1?'/promociones/'+encodeURIComponent(id):products.length===1
     ?'/tienda/'+toSlug(products[0].house,products[0].name,products[0].ml)
@@ -58,11 +59,13 @@ function EditorialOffer({campaign}){
   const availabilityText=products.length+(products.length===1?' modelo disponible':' modelos disponibles')
   return (
     <Link to={target} className="kf-editorial-offer">
-      {model
+      {artwork
+        ? <img className="kf-editorial-offer-photo kf-editorial-offer-photo--campaign" src={artwork.mobile} alt="" loading="lazy" decoding="async"/>
+        : model
         ? <img className="kf-editorial-offer-photo" src={resolveProductImage(model,320)} alt="" loading="lazy" decoding="async"/>
         : <span className="kf-editorial-offer-photo kf-editorial-offer-no-photo" aria-hidden="true">Ver modelos</span>}
       <div className="kf-editorial-offer-info">
-        <h3>{name}</h3>
+        <h3>{artwork?.title||name}</h3>
         <p>{count>1?count+' perfumes por ':'Precio especial '}<strong>{priceText}</strong></p>
         <span>{availabilityText}</span>
       </div>
@@ -97,8 +100,12 @@ export default function BlackFridaySection({ full = false }) {
   const filtered = campaigns.filter(p => activeFilter === 'all' || (activeFilter === 'combos' ? p.count > 1 : p.count === 1))
   const featured = full ? [] : [filtered.find(isRomeCampaignReady), filtered.find(isGuessCampaignReady), filtered.find(isRomeFemmeCampaignReady)].filter(Boolean)
   const spotlight = featured.find(p => p.id === featuredId) || featured[0] || null
-  const otherCampaigns = spotlight ? filtered.filter(p => !featured.some(f => f.id === p.id)) : filtered
-  const shown = full ? filtered : otherCampaigns.slice(0, 3)
+  // Keep every other live offer visible, including campaigns whose artwork can be selected.
+  const otherCampaigns = spotlight ? [
+    ...featured.filter(p => p.id !== spotlight.id),
+    ...filtered.filter(p => !featured.some(f => f.id === p.id))
+  ] : filtered
+  const shown = full ? filtered : spotlight ? otherCampaigns : otherCampaigns.slice(0, 3)
   const Heading = full ? 'h1' : 'h2'
   if (!campaigns.length && !full) return null
 
@@ -146,7 +153,7 @@ export default function BlackFridaySection({ full = false }) {
           </div> : !!shown.length && <div className="promo-campaign-grid">
             {shown.map(campaign => <CampaignCard campaign={campaign} key={campaign.id} />)}
           </div>}
-          {!full && filtered.length > shown.length + featured.length && <Link className="promo-all-bottom" to="/promociones">Ver todas las promociones</Link>}
+          {!full && filtered.length > shown.length + (spotlight ? 1 : 0) && <Link className="promo-all-bottom" to="/promociones">Ver todas las promociones</Link>}
           <p className="promo-showcase-note">Promociones en divisas. Solo modelos participantes. Sujeto a disponibilidad.</p>
           {full && <CustomBanner />}
         </>}

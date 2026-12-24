@@ -154,3 +154,7 @@ assert.match(editorialCampaign,/rome-femme-campaign-desktop\.webp/)
 assert.match(editorialCampaign,/rome-femme-campaign-mobile\.webp/)
 assert.match(promo,/filtered\.find\(isRomeFemmeCampaignReady\)/)
 assert.match(promo,/getCampaignArtwork\(campaign\)/)
+
+assert.match(promo,/featured\.filter\(p => p\.id !== spotlight\.id\)/)
+assert.match(promo,/spotlight \? otherCampaigns : otherCampaigns\.slice\(0, 3\)/)
+assert.match(promo,/kf-editorial-offer-photo--campaign/)

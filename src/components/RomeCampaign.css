@@ -284,3 +284,11 @@
 .promo-campaign-artwork{aspect-ratio:1.06;position:relative;overflow:hidden;border-radius:5px;background:#25180f}
 .promo-campaign-artwork img{width:100%;height:100%;display:block;object-fit:cover;object-position:center top}
 @media(max-width:767px){.kf-campaign-picker-button{justify-content:center;text-align:center;gap:5px;padding-inline:6px}.kf-campaign-picker-button span{flex:none}}
+
+/* Keep all campaigns discoverable, even when a different artwork is selected. */
+.kf-editorial-offer-photo--campaign{object-fit:cover;object-position:center top;aspect-ratio:1}
+@media(min-width:1200px){
+ .kf-promo-editorial-rail{gap:8px;justify-content:flex-start}
+ .kf-editorial-offer{grid-template-columns:72px minmax(0,1fr) 34px;padding:7px 9px;gap:10px}
+ .kf-editorial-offer-photo{aspect-ratio:1;max-height:72px}
+}
