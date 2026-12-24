@@ -9,6 +9,8 @@ const GUESS_ID='navidad-guess'
 const GUESS_MODELS=[544,545,110,460]
 const ROME_FEMME_ID='rome-pour-femme-collection'
 const ROME_FEMME_MODELS=[571,463,635,641,430]
+const ODYSSEY_ID='navidad-odyssey'
+const ODYSSEY_MODELS=[36,42,39,43]
 const ARTWORK={
  [ROME_ID]:{
    depicted:ROME_MODELS,
@@ -37,6 +39,16 @@ const ARTWORK={
    mobile:'/hero/rome-femme-campaign-mobile.webp',
    desktopWidth:1672,
    alt:'Rome La Bomba, Pink PP Vanille, Melancholia, Ivory y Extradose Pour Femme sobre mármol'
+ },
+ [ODYSSEY_ID]:{
+   depicted:ODYSSEY_MODELS,
+   title:'Armaf Odyssey Collection',
+   tabTitle:'Odyssey',
+   theme:'teal',
+   desktop:'/hero/odyssey-campaign-desktop.webp',
+   mobile:'/hero/odyssey-campaign-mobile.webp',
+   desktopWidth:1672,
+   alt:'Odyssey Bahamas, Go Mango, Dubai Chocolat y Homme en un escenario tropical de piedra y verde petróleo'
  }
 }
 
@@ -54,8 +66,11 @@ export function isGuessCampaignReady(campaign){
 export function isRomeFemmeCampaignReady(campaign){
  return artworkEligible(campaign,ROME_FEMME_ID)
 }
+export function isOdysseyCampaignReady(campaign){
+ return artworkEligible(campaign,ODYSSEY_ID)
+}
 export function getCampaignArtwork(campaign){
- if(!(isRomeCampaignReady(campaign)||isGuessCampaignReady(campaign)||isRomeFemmeCampaignReady(campaign)))return null
+ if(!(isRomeCampaignReady(campaign)||isGuessCampaignReady(campaign)||isRomeFemmeCampaignReady(campaign)||isOdysseyCampaignReady(campaign)))return null
  const artwork=ARTWORK[campaign.id]
  const unavailableCount=unavailableArtworkModels(campaign,artwork.depicted)
  return {...artwork,unavailableCount}
@@ -70,7 +85,7 @@ export function RomeCampaign({campaign}){
  const price='$'+Number(campaign.price).toLocaleString('en-US',{maximumFractionDigits:2})
  const target='/promociones/'+encodeURIComponent(campaign.id)
  const titleId='kf-campaign-title-'+campaign.id
- return <article className={'kf-rome-campaign'+(artwork.theme==='wine'?' kf-guess-campaign':'')} aria-labelledby={titleId}>
+ return <article className={'kf-rome-campaign'+(artwork.theme==='wine'?' kf-guess-campaign':artwork.theme==='teal'?' kf-odyssey-campaign':'')} aria-labelledby={titleId}>
   <picture className="kf-rome-campaign-image">
    <source media="(max-width: 767px)" srcSet={responsiveSrcSet(artwork.mobile)||artwork.mobile} sizes="(max-width: 480px) 94vw, 90vw" width="1122" height="1402"/>
    <img src={responsiveImage(artwork.desktop,960)} srcSet={responsiveSrcSet(artwork.desktop)} sizes="(max-width: 1023px) 75vw, 900px" width={artwork.desktopWidth} height="941" alt={artwork.alt} loading="lazy" decoding="async"/>

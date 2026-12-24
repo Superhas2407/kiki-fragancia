@@ -271,3 +271,6 @@
 :root:not([data-theme='warm']) .combo-builder.combo-editorial .combo-heading--guess { background: #581c22; }
 :root:not([data-theme='warm']) .combo-editorial .combo-product-hit .combo-choose { background: transparent; border-color: var(--combo-soft-line); }
 :root:not([data-theme='warm']) .combo-editorial .combo-product--selected .combo-choose { background: var(--combo-selected-bg); border-color: var(--combo-wine); color: var(--combo-wine); }
+
+.combo-builder.combo-editorial .combo-heading--odyssey{background:#092b2e;border-color:#719791}
+:root:not([data-theme='warm']) .combo-builder.combo-editorial .combo-heading--odyssey{background:#092b2e}
