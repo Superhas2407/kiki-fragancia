@@ -37,6 +37,11 @@ export function isRomeCampaignReady(campaign){
 export function isGuessCampaignReady(campaign){
  return artworkEligible(campaign,GUESS_ID,GUESS_MODELS)
 }
+// Shared campaign artwork for the landing and combo builder. Never show a
+// campaign picture when one of the depicted models is no longer available.
+export function getCampaignArtwork(campaign){
+  return (isRomeCampaignReady(campaign)||isGuessCampaignReady(campaign)) ? ARTWORK[campaign.id] : null
+}
 export function RomeCampaign({campaign}){
  const artwork=ARTWORK[campaign.id]
  if(!artwork)return null
