@@ -7,7 +7,7 @@ import { useCartContext } from '../context/CartContext'
 import { promotionForProduct } from '../data/store-promotions'
 import { usePromotions, usePromotionsStatus } from '../context/PromotionsContext'
 import { getComboSelection, adjustComboSelection } from '../lib/combo-selection'
-import { getCampaignArtwork } from '../components/RomeCampaign'
+import {getCampaignArtwork,artworkStockNotice} from '../components/RomeCampaign'
 import { responsiveImage, responsiveSrcSet } from '../lib/responsiveImages'
 import './ArmarCombo.css'
 
@@ -38,6 +38,7 @@ function ComboHeading({ promo, eligible }) {
         <small>Exclusivo en divisas</small>
       </div>
       <p>Elige {promo.count} fragancias diferentes. Una unidad de cada modelo por combo.</p>
+      {artwork?.unavailableCount>0 && <p className="combo-artwork-stock">{artworkStockNotice(artwork)}</p>}
     </div>
   </header>
 }

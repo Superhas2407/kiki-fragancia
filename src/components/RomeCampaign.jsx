@@ -1,5 +1,6 @@
 import {Link} from 'react-router-dom'
 import {responsiveImage,responsiveSrcSet} from '../lib/responsiveImages'
+import {canDisplayComboArtwork,unavailableArtworkModels} from '../lib/campaign-availability'
 import './RomeCampaign.css'
 
 const ROME_ID='rome-man-collection'
@@ -10,6 +11,7 @@ const ROME_FEMME_ID='rome-pour-femme-collection'
 const ROME_FEMME_MODELS=[571,463,635,641,430]
 const ARTWORK={
  [ROME_ID]:{
+   depicted:ROME_MODELS,
    tabTitle:'Rome Man',
    desktop:'/hero/rome-campaign-desktop.png',
    mobile:'/hero/rome-campaign-mobile.png',
@@ -17,6 +19,7 @@ const ARTWORK={
    alt:'Rome Extradose Pour Homme, Lucky y Pour Homme sobre piedra travertino'
  },
  [GUESS_ID]:{
+   depicted:GUESS_MODELS,
    title:'Guess Collection',
    tabTitle:'Guess',
    theme:'wine',
@@ -26,6 +29,7 @@ const ARTWORK={
    alt:'Guess Girl Belle, Girl Guess, Guess for Women y Seductive Kiss sobre piedra rosada'
  },
  [ROME_FEMME_ID]:{
+   depicted:ROME_FEMME_MODELS,
    title:'Rome Pour Femme Collection',
    tabTitle:'Rome Femme',
    theme:'wine',
@@ -36,28 +40,29 @@ const ARTWORK={
  }
 }
 
-function artworkEligible(campaign,id,models){
- const ids=(campaign?.productIds||[]).map(Number)
- const available=new Set((campaign?.products||[]).filter(p=>p.agotado!==true).map(p=>Number(p.id)))
- return campaign?.id===id && campaign?.count>1 &&
-   models.every(modelId=>ids.includes(modelId)&&available.has(modelId))
+function artworkEligible(campaign,id){
+ return campaign?.id===id && canDisplayComboArtwork(campaign)
 }
 
-// The images only appear while every depicted fragrance remains eligible and available.
+// Keep a campaign's approved artwork as long as its combo can be completed.
 export function isRomeCampaignReady(campaign){
- return artworkEligible(campaign,ROME_ID,ROME_MODELS) &&
-   campaign.productIds.length===ROME_MODELS.length
+ return artworkEligible(campaign,ROME_ID)
 }
 export function isGuessCampaignReady(campaign){
- return artworkEligible(campaign,GUESS_ID,GUESS_MODELS)
+ return artworkEligible(campaign,GUESS_ID)
 }
 export function isRomeFemmeCampaignReady(campaign){
- return artworkEligible(campaign,ROME_FEMME_ID,ROME_FEMME_MODELS)
+ return artworkEligible(campaign,ROME_FEMME_ID)
 }
-// Shared campaign artwork for the landing and combo builder. Never show a
-// campaign picture when one of the depicted models is no longer available.
 export function getCampaignArtwork(campaign){
-  return (isRomeCampaignReady(campaign)||isGuessCampaignReady(campaign)||isRomeFemmeCampaignReady(campaign)) ? ARTWORK[campaign.id] : null
+ if(!(isRomeCampaignReady(campaign)||isGuessCampaignReady(campaign)||isRomeFemmeCampaignReady(campaign)))return null
+ const artwork=ARTWORK[campaign.id]
+ const unavailableCount=unavailableArtworkModels(campaign,artwork.depicted)
+ return {...artwork,unavailableCount}
+}
+export function artworkStockNotice(artwork){
+ const count=artwork?.unavailableCount||0
+ return count===1?'1 modelo de la imagen no está disponible.':count>1?count+' modelos de la imagen no están disponibles.':''
 }
 export function RomeCampaign({campaign}){
  const artwork=getCampaignArtwork(campaign)
@@ -74,6 +79,7 @@ export function RomeCampaign({campaign}){
    <h3 id={titleId}>{artwork.title||campaign.name}</h3>
    <div className="kf-rome-campaign-offer"><span>{campaign.count} perfumes por</span><strong>{price}</strong></div>
    <p className="kf-rome-campaign-currency">Exclusivo en divisas</p>
+   {artwork.unavailableCount>0 && <p className="kf-rome-campaign-stock">{artworkStockNotice(artwork)}</p>}
    <Link to={target} className="kf-rome-campaign-cta">Armar combo <span aria-hidden="true">→</span></Link>
   </div>
  </article>

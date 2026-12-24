@@ -292,3 +292,7 @@
  .kf-editorial-offer{grid-template-columns:72px minmax(0,1fr) 34px;padding:7px 9px;gap:10px}
  .kf-editorial-offer-photo{aspect-ratio:1;max-height:72px}
 }
+
+.kf-rome-campaign-stock{margin:0;color:#f3e3d1;font:500 12px/1.45 var(--font-s),Arial,sans-serif;max-width:26ch}
+.promo-artwork-stock{display:block;margin-top:4px;font-weight:500}
+.combo-heading-copy .combo-artwork-stock{font-size:12px;line-height:1.4;margin:2px 0 0}

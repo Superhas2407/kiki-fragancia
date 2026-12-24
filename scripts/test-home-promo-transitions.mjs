@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import {canDisplayComboArtwork, unavailableArtworkModels} from '../src/lib/campaign-availability.js'
 import { getRetailPrice, formatBs } from '../src/lib/retail-prices.js'
 import { calculateCartPromotions } from '../src/lib/cart-promotions.js'
 import { readFileSync } from 'node:fs'
@@ -158,3 +159,13 @@ assert.match(promo,/getCampaignArtwork\(campaign\)/)
 assert.match(promo,/featured\.filter\(p => p\.id !== spotlight\.id\)/)
 assert.match(promo,/spotlight \? otherCampaigns : otherCampaigns\.slice\(0, 3\)/)
 assert.match(promo,/kf-editorial-offer-photo--campaign/)
+
+// A sold-out bottle never hides artwork if there are enough distinct live participants.
+const artworkCombo={id:'rome-man-collection',active:true,count:2,productIds:[636,65,634],products:[{id:636,agotado:true},{id:65},{id:634}]}
+assert.equal(canDisplayComboArtwork(artworkCombo),true)
+assert.equal(unavailableArtworkModels(artworkCombo,[636,65,634]),1)
+assert.equal(canDisplayComboArtwork({...artworkCombo,products:[{id:65},{id:65},{id:999}]}),false)
+assert.equal(canDisplayComboArtwork({...artworkCombo,active:false}),false)
+assert.equal(canDisplayComboArtwork({...artworkCombo,products:[{id:65},{id:634,agotado:true}]}),false)
+assert.match(editorialCampaign,/canDisplayComboArtwork\(campaign\)/)
+assert.match(comboPage,/artworkStockNotice\(artwork\)/)

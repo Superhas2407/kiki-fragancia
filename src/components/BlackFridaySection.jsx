@@ -7,7 +7,7 @@ import {useAuth} from '../context/AuthContext'
 import { buildPromotionCards } from '../data/store-promotions'
 import { toSlug } from '../lib/slugs'
 import { usePromotionBanner, DEFAULT_PROMOTION_BANNER } from '../hooks/usePromotionBanner'
-import { RomeCampaign, isRomeCampaignReady, isGuessCampaignReady, isRomeFemmeCampaignReady, getCampaignArtwork } from './RomeCampaign'
+import { RomeCampaign, isRomeCampaignReady, isGuessCampaignReady, isRomeFemmeCampaignReady, getCampaignArtwork, artworkStockNotice } from './RomeCampaign'
 
 const PersonalOffers=lazy(()=>import('./PersonalOffers'))
 
@@ -30,7 +30,7 @@ function CampaignCard({ campaign }) {
             <img src={resolveProductImage(p, 480)} srcSet={productImageSrcSet(p)} sizes="(max-width: 767px) 42vw, (max-width: 1023px) 24vw, 16vw" alt={p.name} loading="lazy" decoding="async" />
           </div>) : <div className="promo-no-photo">Ver modelos</div>}
         </div>}
-        <span className="promo-photo-note">{availableText}</span>
+        <span className="promo-photo-note">{availableText}{artwork?.unavailableCount>0 && <span className="promo-artwork-stock">{artworkStockNotice(artwork)}</span>}</span>
       </Link>
       <div className="promo-campaign-copy">
         <h3><Link to={target}>{artwork?.title||name}</Link></h3>
