@@ -1,14 +1,21 @@
 /* Collection campaign cards - intentionally isolated from occasion tiles. */
 .kf-landing .kf-collection-gallery {
   padding: var(--home-section-y, 44px) var(--home-gutter, 5vw);
-  background: radial-gradient(ellipse at 50% 0%, #29231f 0%, #181614 48%, #111110 100%);
+  /* Fine horizontal brass inlays, kept behind the photographic cards. */
+  background:
+    linear-gradient(90deg, #5e472c00, #b99a636e 18%, #b99a6340 50%, #b99a636e 82%, #5e472c00) center 12px / 100% 1px no-repeat,
+    linear-gradient(90deg, #5e472c00, #b99a6335 24%, #b99a6335 76%, #5e472c00) center 17px / 100% 1px no-repeat,
+    linear-gradient(90deg, #5e472c00, #b99a636e 18%, #b99a6340 50%, #b99a636e 82%, #5e472c00) center calc(100% - 12px) / 100% 1px no-repeat,
+    linear-gradient(90deg, #5e472c00, #b99a6335 24%, #b99a6335 76%, #5e472c00) center calc(100% - 17px) / 100% 1px no-repeat,
+    repeating-linear-gradient(180deg, transparent 0 121px, #b99a6333 121px 122px, transparent 122px 127px, #b99a631a 127px 128px, transparent 128px 144px),
+    radial-gradient(ellipse at 50% 0%, #30271f 0%, #1c1815 48%, #111110 100%);
   color: #f5f0e7;
   border-top: 1px solid #a7885438;
   border-bottom: 1px solid #a7885438;
 }
 .kf-collection-heading {
   display: flex; align-items: baseline; justify-content: space-between;
-  gap: 14px; margin: 0 0 clamp(18px, 2vw, 28px);
+  gap: clamp(14px, 2vw, 28px); margin: 0 0 clamp(18px, 2vw, 28px);
 }
 .kf-landing .kf-collection-heading h2 {
   margin: 0; font: 650 var(--home-title-size, clamp(27px, 3vw, 44px))/1.12 var(--home-font, inherit);
@@ -82,4 +89,17 @@
 @media (prefers-reduced-motion: reduce) {
   .kf-collection-tile, .kf-collection-tile::after, .kf-collection-arrow { transition: none; }
   .kf-collection-tile:hover { transform: none; }
+}
+
+/* Extend the heading into a restrained editorial rule on large screens. */
+@media (min-width: 900px) {
+  .kf-collection-heading { align-items: center; }
+  .kf-collection-heading::after {
+    content: ''; flex: 1; order: 1; height: 1px;
+    background: linear-gradient(90deg, #b99a639c, #b99a6333);
+  }
+  .kf-collection-heading .kf-collection-all { order: 2; }
+}
+@media (max-width: 899px) {
+  .kf-collection-heading { gap: 12px; }
 }
