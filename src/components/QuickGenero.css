@@ -95,14 +95,39 @@
   .kf-collection-tile:hover { transform: none; }
 }
 
-/* Extend the heading into a restrained editorial rule on large screens. */
+/* Desktop: a spacious gallery with brass edge detailing, not a striped wall. */
 @media (min-width: 900px) {
-  .kf-collection-heading { align-items: center; }
-  .kf-collection-heading::after {
-    content: ''; flex: 1; order: 1; height: 3px;
-    background: linear-gradient(90deg, #c8a76daa, #c8a76d55);
+  .kf-landing .kf-collection-gallery {
+    --collection-inset: max(clamp(28px, 4vw, 78px), calc((100% - 1480px) / 2));
+    --collection-rule-width: min(92%, 1480px);
+    padding: clamp(48px, 4.4vw, 76px) var(--collection-inset) clamp(48px, 4.4vw, 76px);
+    background:
+      linear-gradient(90deg, #b99a6300, #b99a63bc 18%, #c5a774b0 82%, #b99a6300) center 17px / var(--collection-rule-width) 3px no-repeat,
+      linear-gradient(90deg, #b99a6300, #b99a634f 18%, #b99a634f 82%, #b99a6300) center 24px / var(--collection-rule-width) 1px no-repeat,
+      linear-gradient(90deg, #b99a6300, #b99a63bc 18%, #c5a774b0 82%, #b99a6300) center calc(100% - 20px) / var(--collection-rule-width) 3px no-repeat,
+      linear-gradient(90deg, #b99a6300, #b99a634f 18%, #b99a634f 82%, #b99a6300) center calc(100% - 26px) / var(--collection-rule-width) 1px no-repeat,
+      radial-gradient(ellipse at 50% 0%, #312820 0%, #201a16 35%, #141311 75%);
+    border-color: #b99a632e;
   }
-  .kf-collection-heading .kf-collection-all { order: 2; }
+  .kf-collection-heading {
+    align-items: center; margin-bottom: clamp(22px, 2.35vw, 36px);
+  }
+  .kf-landing .kf-collection-heading h2 {
+    display: flex; align-items: center; gap: 16px;
+    font-size: clamp(29px, 3vw, 44px);
+  }
+  .kf-collection-heading h2::before {
+    content: ''; width: 34px; height: 3px; flex: none; background: #c7a76d;
+  }
+  .kf-collection-heading .kf-collection-all {
+    font-size: 14px; padding: 8px 0;
+  }
+  .kf-collection-grid { gap: clamp(15px, 1.45vw, 25px); }
+  .kf-collection-tile {
+    border-radius: 5px;
+    box-shadow: 0 8px 22px #0005, 0 0 0 1px #c7a76d35;
+  }
+  .kf-collection-tile::after { inset: 9px; border-color: #f3daad80; }
 }
 @media (max-width: 899px) {
   .kf-collection-heading { gap: 12px; }
