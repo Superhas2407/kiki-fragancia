@@ -54,8 +54,8 @@ export default function Landing() {
       <main className="kf-landing">
         <Hero />
         <BlackFridaySection />
-        <Suspense fallback={null}><div className="kfp-wide"><PersonalDiscovery/><RecentlyViewed/></div></Suspense>
         <QuickGenero />
+        <Suspense fallback={null}><div className="kfp-wide"><PersonalDiscovery/><RecentlyViewed/></div></Suspense>
         <BestsellerRow />
         <NewLaunchBanner />
         <DeferredSection><Suspense fallback={<SectionFallback />}>
