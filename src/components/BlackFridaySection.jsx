@@ -7,12 +7,13 @@ import {useAuth} from '../context/AuthContext'
 import { buildPromotionCards } from '../data/store-promotions'
 import { toSlug } from '../lib/slugs'
 import { usePromotionBanner, DEFAULT_PROMOTION_BANNER } from '../hooks/usePromotionBanner'
-import { RomeCampaign, isRomeCampaignReady, isGuessCampaignReady } from './RomeCampaign'
+import { RomeCampaign, isRomeCampaignReady, isGuessCampaignReady, isRomeFemmeCampaignReady, getCampaignArtwork } from './RomeCampaign'
 
 const PersonalOffers=lazy(()=>import('./PersonalOffers'))
 
 function CampaignCard({ campaign }) {
   const { products, name, count, price, id, conditions } = campaign
+  const artwork = getCampaignArtwork(campaign)
   const photos = products.filter(p => p.image || p.sanityImage?.asset).slice(0, 2)
   const combo = count > 1
   const target = combo ? '/promociones/' + id : products.length === 1
@@ -24,15 +25,15 @@ function CampaignCard({ campaign }) {
   return (
     <article className="promo-campaign">
       <Link to={target} className="promo-campaign-media" aria-label={'Ver modelos de ' + name}>
-        <div className="promo-campaign-photos" style={{ '--promo-photo-count': Math.max(photos.length, 1) }}>
+        {artwork ? <div className="promo-campaign-artwork"><img src={artwork.mobile} alt={artwork.alt} loading="lazy" decoding="async" /></div> : <div className="promo-campaign-photos" style={{ '--promo-photo-count': Math.max(photos.length, 1) }}>
           {photos.length ? photos.map(p => <div className="promo-product-photo" key={p.id}>
             <img src={resolveProductImage(p, 480)} srcSet={productImageSrcSet(p)} sizes="(max-width: 767px) 42vw, (max-width: 1023px) 24vw, 16vw" alt={p.name} loading="lazy" decoding="async" />
           </div>) : <div className="promo-no-photo">Ver modelos</div>}
-        </div>
+        </div>}
         <span className="promo-photo-note">{availableText}</span>
       </Link>
       <div className="promo-campaign-copy">
-        <h3><Link to={target}>{name}</Link></h3>
+        <h3><Link to={target}>{artwork?.title||name}</Link></h3>
         <div className="promo-offer">
           <p className="promo-offer-price"><span>{combo ? count + ' perfumes por' : 'Precio especial'}</span><strong>{priceText}</strong></p>
           <span className="promo-currency">En divisas</span>
@@ -94,7 +95,7 @@ export default function BlackFridaySection({ full = false }) {
   const hasSpecials = campaigns.some(p => p.count === 1)
   const activeFilter = filter === 'combos' && hasCombos || filter === 'specials' && hasSpecials ? filter : 'all'
   const filtered = campaigns.filter(p => activeFilter === 'all' || (activeFilter === 'combos' ? p.count > 1 : p.count === 1))
-  const featured = full ? [] : [filtered.find(isRomeCampaignReady), filtered.find(isGuessCampaignReady)].filter(Boolean)
+  const featured = full ? [] : [filtered.find(isRomeCampaignReady), filtered.find(isGuessCampaignReady), filtered.find(isRomeFemmeCampaignReady)].filter(Boolean)
   const spotlight = featured.find(p => p.id === featuredId) || featured[0] || null
   const otherCampaigns = spotlight ? filtered.filter(p => !featured.some(f => f.id === p.id)) : filtered
   const shown = full ? filtered : otherCampaigns.slice(0, 3)
@@ -132,7 +133,7 @@ export default function BlackFridaySection({ full = false }) {
             {featured.map(campaign => <button type="button" key={campaign.id}
               className={'kf-campaign-picker-button'+(spotlight?.id===campaign.id?' is-selected':'')}
               aria-pressed={spotlight?.id===campaign.id} onClick={()=>setFeaturedId(campaign.id)}>
-              {isGuessCampaignReady(campaign)?'Guess Collection':campaign.name}
+              {getCampaignArtwork(campaign)?.tabTitle||campaign.name}
               <span aria-hidden="true">{spotlight?.id===campaign.id?'●':'→'}</span>
             </button>)}
           </div>}

@@ -25,7 +25,7 @@ function SelectionProgress({ total, needed, selectionText }) {
 
 function ComboHeading({ promo, eligible }) {
   const artwork = getCampaignArtwork({...promo, products:eligible})
-  return <header className={'combo-heading'+(artwork?' combo-heading--art':'')+(artwork?.title==='Guess Collection'?' combo-heading--guess':'')}>
+  return <header className={'combo-heading'+(artwork?' combo-heading--art':'')+(artwork?.theme==='wine'?' combo-heading--guess':'')}>
     {artwork && <picture className="combo-heading-art">
       <source media="(max-width: 767px)" srcSet={responsiveSrcSet(artwork.mobile)||artwork.mobile} sizes="45vw" />
       <img src={responsiveImage(artwork.desktop,960)} srcSet={responsiveSrcSet(artwork.desktop)} sizes="(max-width: 767px) 45vw, 65vw" alt={artwork.alt} decoding="async" />
