@@ -27,7 +27,11 @@ export default function QuickGenero() {
             />
             <div className="kf-collection-caption">
               <span className="kf-collection-name">{label}</span>
-              <span className="kf-collection-arrow" aria-hidden="true">↗</span>
+              <span className="kf-collection-arrow" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" focusable="false">
+                  <path d="M4 12h16m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </span>
             </div>
           </Link>
         ))}
