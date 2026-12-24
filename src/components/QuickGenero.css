@@ -1,9 +1,10 @@
-/* Collection campaign cards — intentionally isolated from occasion tiles. */
+/* Collection campaign cards - intentionally isolated from occasion tiles. */
 .kf-landing .kf-collection-gallery {
   padding: var(--home-section-y, 44px) var(--home-gutter, 5vw);
-  background: var(--kf-paper, #f7f5f1);
-  color: var(--kf-ink, #181715);
-  border-bottom: 1px solid var(--kf-border, #e0d8ca);
+  background: radial-gradient(ellipse at 50% 0%, #29231f 0%, #181614 48%, #111110 100%);
+  color: #f5f0e7;
+  border-top: 1px solid #a7885438;
+  border-bottom: 1px solid #a7885438;
 }
 .kf-collection-heading {
   display: flex; align-items: baseline; justify-content: space-between;
@@ -11,12 +12,12 @@
 }
 .kf-landing .kf-collection-heading h2 {
   margin: 0; font: 650 var(--home-title-size, clamp(27px, 3vw, 44px))/1.12 var(--home-font, inherit);
-  letter-spacing: -.035em; color: var(--kf-ink, #181715);
+  letter-spacing: -.035em; color: #f5f0e7;
 }
 .kf-collection-all {
   display: inline-flex; align-items: center; gap: 9px; white-space: nowrap;
-  color: var(--kf-wine, #793e4b); text-decoration: none;
-  border-bottom: 1px solid currentColor; padding: 5px 0;
+  color: #dfc18a; text-decoration: none;
+  border-bottom: 1px solid #dfc18a86; padding: 5px 0;
   font-size: 13px; font-weight: 600;
 }
 .kf-collection-all:hover { text-decoration: underline; }
@@ -28,7 +29,7 @@
   display: block; position: relative; min-width: 0; aspect-ratio: 4 / 5;
   border-radius: 7px; overflow: hidden; isolation: isolate;
   color: #fff8ec; text-decoration: none; background: #36291e;
-  box-shadow: 0 5px 14px #17100b12;
+  box-shadow: 0 8px 22px #0005, 0 0 0 1px #dfc18a30;
   transition: box-shadow .25s ease, transform .25s ease;
 }
 .kf-collection-tile img {
@@ -62,7 +63,7 @@
   outline: 3px solid #b98a40; outline-offset: 3px;
 }
 @media (hover: hover) and (pointer: fine) {
-  .kf-collection-tile:hover { transform: translateY(-3px); box-shadow: 0 12px 22px #18110b25; }
+  .kf-collection-tile:hover { transform: translateY(-3px); box-shadow: 0 14px 28px #0007, 0 0 0 1px #dfc18a9c; }
   .kf-collection-tile:hover::after { border-color: #f3daad; }
   .kf-collection-tile:hover .kf-collection-arrow { background: #e9d0a2; color: #21180e; }
 }
