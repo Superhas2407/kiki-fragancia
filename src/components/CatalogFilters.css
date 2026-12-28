@@ -6,7 +6,7 @@
 .kf-filter-panel button:focus-visible,.kf-catalog-toolbar :is(button,input,select):focus-visible,.kf-filter-sheet button:focus-visible{outline:2px solid var(--kf-accent);outline-offset:3px}
 .kf-filter-panel{background:var(--kf-surface);border:1px solid var(--kf-border);border-radius:15px;overflow:hidden}
 .kf-filter-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:19px 17px 17px;border-bottom:1px solid var(--kf-border)}
-.kf-filter-heading h2{font-size:19px;font-weight:650;letter-spacing:-.035em;margin:0;display:flex;align-items:center;gap:8px}
+.kf-filter-heading h2{font-size:19px;font-weight:650;letter-spacing:normal;margin:0;display:flex;align-items:center;gap:8px}
 .kf-filter-heading h2 svg{color:var(--kf-accent)}
 .kf-filter-heading p{font-size:11px;color:var(--kf-muted);margin:7px 0 0}
 .kf-filter-heading>button,.kf-filter-more,.kf-filter-reset{padding:4px 0;background:none;border:0;color:var(--kf-accent);font-size:12px;font-weight:600;white-space:nowrap}
@@ -73,7 +73,7 @@
 .kf-filter-sheet{position:fixed;z-index:10001;inset:auto max(0px,calc((100vw - 570px)/2)) 0;max-height:90dvh;height:90dvh;display:flex;flex-direction:column;background:var(--kf-surface);border:1px solid var(--kf-border);border-radius:22px 22px 0 0;overflow:hidden;animation:kf-sheet-in .23s ease-out}
 .kf-filter-sheet-handle{width:36px;height:4px;border-radius:5px;background:var(--kf-border);margin:10px auto 0;flex-shrink:0}
 .kf-filter-sheet-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px 17px;border-bottom:1px solid var(--kf-border)}
-.kf-filter-sheet-heading h2{margin:0;font-size:23px;font-weight:650;letter-spacing:-.045em}
+.kf-filter-sheet-heading h2{margin:0;font-size:23px;font-weight:650;letter-spacing:normal}
 .kf-filter-sheet-heading p{font-size:12px;color:var(--kf-muted);margin:6px 0 0}
 .kf-filter-close{background:var(--kf-subtle);border:1px solid var(--kf-border);border-radius:50%;width:40px;height:40px;display:grid;place-items:center;color:var(--kf-text);flex-shrink:0}
 .kf-filter-sheet-scroll{min-height:0;flex:1;overflow:auto;overscroll-behavior:contain}

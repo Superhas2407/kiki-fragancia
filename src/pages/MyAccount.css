@@ -5,8 +5,8 @@
 .kf-account-identity{display:flex;align-items:center;gap:16px;min-width:0}
 .kf-account-identity>div:last-child{min-width:0}
 .kf-account-avatar{width:62px;height:62px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;background:#211d16;color:#e6d3aa;font-size:25px;font-weight:500}
-.kf-account-page h1{font-size:clamp(27px,3.5vw,40px);font-weight:600;letter-spacing:-.045em;line-height:1.15;margin:0;overflow-wrap:anywhere}
-.kf-account-page h2{font-size:clamp(19px,2vw,25px);font-weight:600;letter-spacing:-.035em;line-height:1.2;margin:0}
+.kf-account-page h1{font-size:clamp(27px,3.5vw,40px);font-weight:600;letter-spacing:normal;line-height:1.15;margin:0;overflow-wrap:anywhere}
+.kf-account-page h2{font-size:clamp(19px,2vw,25px);font-weight:600;letter-spacing:normal;line-height:1.2;margin:0}
 .kf-account-page p{font-size:14px;color:var(--ink-mute);line-height:1.55;margin:10px 0 16px}
 .kf-account-identity p{font-size:12px;overflow-wrap:anywhere;margin:4px 0 0}
 .kf-account-link,.kf-account-text-link{display:inline-flex;align-items:center;justify-content:center;gap:9px;color:var(--ink);font:inherit;font-size:12px;font-weight:600;text-decoration:none;cursor:pointer}
@@ -25,7 +25,7 @@
 .kf-account-profile,.kf-account-panel,.kf-account-section{scroll-margin-top:calc(var(--account-offset) + 16px)}
 .kf-account-profile{display:grid;grid-template-columns:1.2fr 1fr;min-height:250px;border-radius:14px;overflow:hidden;background:#211d16;color:#f9f4e9;isolation:isolate}
 .kf-account-profile-content{padding:clamp(20px,3vw,34px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-width:0}
-.kf-account-profile h2{font-size:clamp(23px,3vw,35px);font-weight:500;line-height:1.11;letter-spacing:-.04em}
+.kf-account-profile h2{font-size:clamp(23px,3vw,35px);font-weight:500;line-height:1.11;letter-spacing:normal}
 .kf-account-profile p{color:#ded3bd;margin:12px 0 20px}
 .kf-account-profile .kf-account-link{background:#efe5cf;color:#211d16;margin-top:3px}
 .kf-account-profile-image{position:relative;min-width:0;min-height:100%;background:#3b3024}

@@ -2,7 +2,7 @@
 .kfrev-product{margin:48px auto;padding-top:28px;padding-bottom:28px}
 .kfrev-account{margin:24px 0;padding:clamp(18px,3vw,28px);border:1px solid var(--line,#c8bcaa);border-radius:18px;background:var(--surface,var(--bg,#faf7ef))}
 .kfrev-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:20px}
-.kfrev-heading h2{font-size:clamp(22px,3vw,32px);line-height:1.2;font-weight:600;letter-spacing:-.035em;margin:0 0 7px}
+.kfrev-heading h2{font-size:clamp(22px,3vw,32px);line-height:1.2;font-weight:600;letter-spacing:normal;margin:0 0 7px}
 .kfrev-heading p,.kfrev-note,.kfrev-formwrap p{font-size:14px;line-height:1.6;font-weight:400;margin:0;color:var(--ink-muted,var(--ink,#483d2f))}
 .kfrev-count,.kfrev-status{font-size:13px;font-weight:600;color:var(--ink,#231d14);white-space:normal}
 .kfrev-empty{border:1px dashed var(--line,#c8bcaa);border-radius:14px;padding:25px 20px;background:var(--surface,var(--bg,#faf7ef));font-size:15px;line-height:1.6;font-weight:500}

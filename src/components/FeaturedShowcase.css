@@ -1,6 +1,6 @@
 .kf-featured-section{padding:var(--home-section-y,56px) var(--home-gutter,5vw);color:var(--kf-ink,#211f1a);min-width:0}
 .kf-featured-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
-.kf-featured-heading h2{margin:0;font-size:var(--home-title-size,clamp(24px,2.4vw,36px));font-weight:700;letter-spacing:-.035em;line-height:1.18}
+.kf-featured-heading h2{margin:0;font-size:var(--home-title-size,clamp(24px,2.4vw,36px));font-weight:700;letter-spacing:normal;line-height:1.18}
 .kf-featured-heading>a{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;text-decoration:none;color:var(--kf-wine,#76344b);border-bottom:1px solid currentColor;padding:8px 0;font-weight:600;font-size:13px}
 .kf-featured-heading svg,.kf-featured-campaign-cta svg{width:18px;height:18px;display:block;flex:none}
 .kf-featured-layout{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:18px;align-items:stretch;min-width:0}
@@ -11,7 +11,7 @@
 .kf-featured-campaign::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(9,7,6,.94),rgba(10,8,7,.57) 18%,transparent 45%)}
 .kf-featured-campaign-copy{position:absolute;z-index:1;bottom:0;left:0;right:0;padding:clamp(18px,2.3vw,34px);display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 .kf-featured-campaign-copy>span:first-child{color:#e6c998;font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:600}
-.kf-featured-campaign-copy h3{font-size:clamp(22px,2.4vw,34px);line-height:1.1;letter-spacing:-.025em;color:#fff8eb;margin:0;font-weight:700;max-width:100%}
+.kf-featured-campaign-copy h3{font-size:clamp(22px,2.4vw,34px);line-height:1.1;letter-spacing:normal;color:#fff8eb;margin:0;font-weight:700;max-width:100%}
 .kf-featured-campaign-cta{display:inline-flex;gap:12px;align-items:center;border-bottom:1px solid #c5a16c;padding:7px 0;color:#f4d8ad;font-size:13px;font-weight:600}
 .kf-featured-controls{min-height:40px;border-top:1px solid #7b653f;display:flex;align-items:center;justify-content:space-between;padding:0 18px;color:#e4c896;background:#1c1814}
 .kf-featured-dots{display:flex;align-items:center;gap:4px}

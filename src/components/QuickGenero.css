@@ -19,7 +19,7 @@
 }
 .kf-landing .kf-collection-heading h2 {
   margin: 0; font: 650 var(--home-title-size, clamp(27px, 3vw, 44px))/1.12 var(--home-font, inherit);
-  letter-spacing: -.035em; color: #f5f0e7;
+  letter-spacing: normal; color: #f5f0e7;
 }
 .kf-collection-all {
   display: inline-flex; align-items: center; gap: 9px; white-space: nowrap;
@@ -58,7 +58,7 @@
 }
 .kf-landing .kf-collection-name {
   color: #fff8ec; font-size: clamp(21px, 2.15vw, 38px); font-weight: 650;
-  line-height: 1.08; letter-spacing: -.035em; text-shadow: 0 2px 8px #120c08bb;
+  line-height: 1.08; letter-spacing: normal; text-shadow: 0 2px 8px #120c08bb;
 }
 .kf-collection-arrow {
   display: flex; align-items: center; justify-content: center;

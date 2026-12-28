@@ -28,7 +28,7 @@
  color:var(--kf-experience-ink);
 }
 :root :is(.kf-account-page,.kfg-page,.kcmp-page,.kfp-section,.kfp-affinity,.kfpo-section,.kfr-panel,.kf-filter-panel,.kf-filter-sheet) :is(h1,h2,h3){
- font-family:var(--kf-experience-display);font-weight:700;letter-spacing:-.035em;line-height:1.22;overflow-wrap:anywhere;
+ font-family:var(--kf-experience-display);font-weight:700;letter-spacing:normal;line-height:1.22;overflow-wrap:anywhere;
 }
 :root :is(.kfp-section,.kfpo-section,.kfr-panel) >header{gap:12px;align-items:flex-start;flex-wrap:wrap}
 :root :is(.kf-account-page,.kfg-page,.kcmp-page,.kfp-section,.kfp-affinity,.kfpo-section,.kfr-panel) :is(.kfp-name,.kfg-product-name,.kc-product-name,.kcmp-showcase-content h2,.kf-account-product-copy>a,.kfpo-card h3,.kfr-info>a){
@@ -69,7 +69,7 @@
 :root .kf-account-page :is(#reposiciones,#recomendaciones,#promociones-para-ti){scroll-margin-top:calc(var(--account-offset) + 16px)}
 .pd-page--retail .pd-actions .kfr-action{grid-column:1/-1;margin:0}
 .pd-page--retail .kfr-action p{font-size:13px;color:var(--kf-experience-muted);line-height:1.4}
-:root .tienda-page .tienda-hero-title{font-family:var(--kf-experience-display)!important;font-style:normal!important;font-weight:700!important;letter-spacing:-.04em!important}
+:root .tienda-page .tienda-hero-title{font-family:var(--kf-experience-display)!important;font-style:normal!important;font-weight:700!important;letter-spacing:normal!important}
 :root .tienda-page .tienda-hero-count{font-family:var(--kf-experience-body)!important;font-size:12px!important;font-weight:500!important;color:#f7f2ea!important;letter-spacing:.05em!important}
 .kf-catalog-help{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .kf-catalog-help a{min-height:44px;display:inline-flex;align-items:center;gap:6px;color:var(--kf-experience-ink);font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:4px}

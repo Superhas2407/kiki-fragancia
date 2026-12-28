@@ -35,7 +35,7 @@
 }
 .combo-editorial .combo-heading h1 {
   font: 700 clamp(30px,3.4vw,52px)/1.06 var(--combo-display);
-  letter-spacing: -.035em; color: inherit; margin: 0; overflow-wrap: anywhere;
+  letter-spacing: -.012em; color: inherit; margin: 0; overflow-wrap: anywhere;
 }
 .combo-editorial .combo-heading p {
   font: 500 14px/1.5 var(--combo-font); max-width: 45ch; margin: 0;
@@ -83,7 +83,7 @@
 .combo-editorial .combo-options-heading h2,
 .combo-editorial .combo-summary h2 {
   font: 700 clamp(23px,2.1vw,32px)/1.12 var(--combo-display);
-  letter-spacing: -.03em;
+  letter-spacing: normal;
 }
 .combo-editorial .combo-options-heading > span {
   font: 500 13px/1.35 var(--combo-font); color: var(--combo-mute); white-space: normal;
@@ -123,7 +123,7 @@
 .combo-editorial .combo-product-info { flex: 1; width: 100%; min-width: 0; padding: 13px 9px 5px; gap: 7px; }
 .combo-editorial .combo-product-meta { font: 500 11px/1.4 var(--combo-font); }
 .combo-editorial .combo-product-name {
-  font: 600 clamp(15px,1.15vw,19px)/1.28 var(--combo-font); letter-spacing: -.025em;
+  font: 600 clamp(15px,1.15vw,19px)/1.28 var(--combo-font); letter-spacing: normal;
   color: var(--combo-ink); flex: 1; overflow-wrap: anywhere; margin-bottom: 5px;
 }
 .combo-editorial .combo-choose {

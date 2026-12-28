@@ -1,5 +1,5 @@
 .kc-collection{--kc-line:var(--line2);--kc-surface:var(--account-surface);min-width:0}
-.kc-collection h3{margin:0;font-size:18px;font-weight:600;letter-spacing:-.025em;line-height:1.2}
+.kc-collection h3{margin:0;font-size:18px;font-weight:600;letter-spacing:normal;line-height:1.2}
 .kc-collection .kc-count{font-size:12px;margin:4px 0 0}
 .kc-empty{display:grid;grid-template-columns: minmax(110px,.75fr) 1.25fr;background:#252118;color:#f7f0df;min-height:210px;border-radius:12px;overflow:hidden}
 .kc-empty-image{position:relative;min-height:100%;background:#45392e}
