@@ -16,12 +16,12 @@ function PriceTag({ product }) {
   return <div className="kf-home-dual-price"><span className="bs-price">REF {retail.usd}</span><span className="kf-secondary-price">{retail.bs}</span></div>
 }
 
-function Card({ product }) {
-  const img = resolveProductImage(product, 320)
+function Card({ product, featured = false }) {
+  const img = resolveProductImage(product, featured ? 640 : 320)
   return (
     <Link to={`/tienda/${toSlug(product.house, product.name, product.ml)}`} className="bs-card">
       <div className="bs-card-img-wrap">
-        <img srcSet={productImageSrcSet(product)} sizes="(max-width: 767px) 170px, 20vw" decoding="async" src={img} alt={product.name} className="bs-card-img" loading="lazy" />
+        <img srcSet={productImageSrcSet(product)} sizes={featured ? "(max-width: 767px) 42vw, (max-width: 899px) 170px, 45vw" : "(max-width: 767px) 90px, (max-width: 899px) 170px, 122px"} decoding="async" src={img} alt={product.name} className="bs-card-img" loading="lazy" />
       </div>
       <div className="bs-card-body">
         <p className="bs-card-house">{product.house}</p>
@@ -39,7 +39,7 @@ export default function MustHaveMen() {
   if (!items.length) return null
 
   return (
-    <section className="bestseller-section">
+    <section className="bestseller-section kf-men-selection">
       <div className="bestseller-heading-wrap">
         <h2 className="bestseller-title">Para hombre</h2>
         <Link to="/tienda?genero=Masculino" className="bestseller-heading-link">Ver todo</Link>
@@ -47,14 +47,14 @@ export default function MustHaveMen() {
 
       <div className="bs-row-wrap bs-mobile-only">
         <div className="bs-row">
-          {items.map(p => <Card key={p.id} product={p} />)}
+          {items.map((p, i) => <Card key={p.id} product={p} featured={i === 0} />)}
         </div>
         <p className="bs-swipe-hint">Desliza para ver más</p>
       </div>
 
       <div className="bs-row-wrap bs-desktop-only">
         <div className="bs-row bs-row-desktop">
-          {items.slice(0, 5).map(p => <Card key={p.id} product={p} />)}
+          {items.slice(0, 5).map((p, i) => <Card key={p.id} product={p} featured={i === 0} />)}
         </div>
       </div>
 

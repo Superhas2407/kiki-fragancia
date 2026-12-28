@@ -1,0 +1,312 @@
+/* Distinct homepage compositions. All selectors are scoped to the landing;
+   catalog/product screens keep the original design and interaction rules. */
+
+/* Men's selection: one editorial image plus a vertical product index. */
+.kf-landing .kf-men-selection .bs-card-body { min-width: 0; }
+@media (min-width: 900px) {
+  .kf-landing .kf-men-selection .bs-row-desktop {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-auto-rows: minmax(102px, auto);
+    gap: 0 clamp(18px, 3vw, 42px);
+    padding: 2px 0;
+  }
+  .kf-landing .kf-men-selection .bs-row-desktop .bs-card:first-child {
+    grid-column: 1;
+    grid-row: 1 / span 4;
+    display: grid;
+    grid-template-rows: minmax(218px, 1fr) auto;
+    align-self: stretch;
+    border-radius: 4px;
+    margin-block: 12px;
+  }
+  .kf-landing .kf-men-selection .bs-row-desktop .bs-card:first-child .bs-card-img-wrap {
+    position: relative;
+    height: 100%;
+    min-height: 0;
+    aspect-ratio: auto;
+    background: var(--kf-surface) !important;
+  }
+  .kf-landing .kf-men-selection .bs-row-desktop .bs-card:first-child .bs-card-img {
+    position: absolute;
+    inset: 0;
+    padding: 12px;
+  }
+  .kf-landing .kf-men-selection .bs-row-desktop .bs-card:first-child .bs-card-body {
+    padding: 15px 18px 17px;
+    min-height: 0;
+    border-top: 1px solid var(--kf-border);
+  }
+  .kf-landing .kf-men-selection .bs-row-desktop .bs-card:first-child .bs-card-name {
+    font-size: clamp(17px, 1.7vw, 23px) !important;
+  }
+  .kf-landing .kf-men-selection .bs-row-desktop .bs-card:not(:first-child) {
+    grid-column: 2;
+    display: grid;
+    grid-template-columns: clamp(84px, 10vw, 122px) minmax(0, 1fr);
+    gap: clamp(14px, 2vw, 24px);
+    align-items: center;
+    padding: 12px 0;
+    border: 0;
+    border-bottom: 1px solid var(--kf-border);
+    border-radius: 0;
+    background: transparent !important;
+  }
+  .kf-landing .kf-men-selection .bs-row-desktop .bs-card:not(:first-child) .bs-card-img-wrap {
+    aspect-ratio: 1;
+    border-radius: 3px;
+  }
+  .kf-landing .kf-men-selection .bs-row-desktop .bs-card:not(:first-child) .bs-card-body {
+    padding: 0 4px 0 0;
+    min-height: 0;
+  }
+  .kf-landing .kf-men-selection .bs-row-desktop .bs-card:not(:first-child):hover {
+    box-shadow: none;
+    transform: none;
+  }
+}
+@media (max-width: 767px) {
+  .kf-landing .kf-men-selection .bs-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .kf-landing .kf-men-selection .bs-card {
+    display: grid;
+    grid-template-columns: 90px minmax(0, 1fr);
+    align-items: center;
+    gap: 14px;
+    padding: 10px 0;
+    border: 0;
+    border-bottom: 1px solid var(--kf-border);
+    border-radius: 0;
+    background: transparent !important;
+  }
+  .kf-landing .kf-men-selection .bs-card:nth-child(n+5) { display: none; }
+  .kf-landing .kf-men-selection .bs-card:first-child {
+    grid-template-columns: minmax(0, .98fr) minmax(0, 1fr);
+    padding: 0;
+    gap: 0;
+    margin-bottom: 6px;
+    background: var(--kf-surface) !important;
+    border: 1px solid var(--kf-border);
+    border-radius: 4px;
+  }
+  .kf-landing .kf-men-selection .bs-card .bs-card-img-wrap { aspect-ratio: 1; }
+  .kf-landing .kf-men-selection .bs-card:first-child .bs-card-img-wrap { aspect-ratio: 4 / 5; }
+  .kf-landing .kf-men-selection .bs-card .bs-card-body { padding: 4px 0; min-height: 0; }
+  .kf-landing .kf-men-selection .bs-card:first-child .bs-card-body { padding: 12px 10px; }
+  .kf-landing .kf-men-selection .bs-card:hover { box-shadow: none; transform: none; }
+}
+
+/* Women's selection: an unboxed horizontal shelf, with the title set aside
+   from the products on wide screens rather than a second copy of the index. */
+.kf-landing .kf-women-selection .bs-card {
+  background: transparent !important;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+  box-shadow: none;
+}
+.kf-landing .kf-women-selection .bs-card-img-wrap {
+  aspect-ratio: 4 / 5;
+  border-radius: 3px 3px 0 0;
+  border-bottom: 2px solid #b69a69;
+}
+.kf-landing .kf-women-selection .bs-card-body {
+  padding: 12px 2px 0;
+  min-height: 105px;
+}
+.kf-landing .kf-women-selection .bs-card:hover { box-shadow: none; }
+@media (min-width: 1200px) {
+  .kf-landing .kf-women-selection {
+    display: grid;
+    grid-template-columns: minmax(135px, .9fr) minmax(0, 4.6fr);
+    column-gap: clamp(22px, 3vw, 48px);
+    align-items: center;
+  }
+  .kf-landing .kf-women-selection .bestseller-heading-wrap {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    margin: 0;
+    padding: 16px 16px 16px 0;
+    border-right: 1px solid var(--kf-border);
+    gap: 18px;
+  }
+}
+@media (max-width: 767px) {
+  .kf-landing .kf-women-selection .bs-row {
+    display: grid;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 46%);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: var(--kf-border) transparent;
+    padding: 4px 3px 12px;
+    gap: 12px;
+  }
+  .kf-landing .kf-women-selection .bs-row::-webkit-scrollbar { display: block; height: 4px; }
+  .kf-landing .kf-women-selection .bs-row::-webkit-scrollbar-thumb { background: var(--kf-border); }
+  .kf-landing .kf-women-selection .bs-card:nth-child(n+5) { display: none; }
+  .kf-landing .kf-women-selection .bs-swipe-hint {
+    display: block;
+    margin: 5px 0 0;
+    padding: 0;
+    color: var(--kf-muted);
+    font: 500 11px/1.4 var(--home-font);
+    text-transform: none;
+    letter-spacing: 0;
+  }
+}
+
+/* Occasions: a compact photographic directory, not another overlay-card grid. */
+.kf-landing .kf-occasion-index {
+  border-block: 1px solid var(--kf-border);
+}
+.kf-landing .kf-occasion-index .occasion-heading { align-items: flex-start; }
+.kf-landing .kf-occasion-index .qo-section {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(16px, 2.5vw, 34px);
+}
+.kf-landing .kf-occasion-index .qo-section .qg-tile,
+.kf-landing .kf-occasion-index .qo-section .qg-tile:last-child {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .88fr);
+  align-items: center;
+  gap: clamp(12px, 1.6vw, 20px);
+  height: auto;
+  aspect-ratio: auto;
+  grid-column: auto;
+  overflow: visible;
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid var(--kf-border);
+  padding: 12px 0;
+}
+.kf-landing .kf-occasion-index .qg-picture {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--kf-surface);
+}
+.kf-landing .kf-occasion-index .qg-img {
+  object-fit: contain;
+  object-position: center;
+}
+.kf-landing .kf-occasion-index .qg-label-wrap {
+  position: static;
+  inset: auto;
+  display: block;
+  padding: 0 6px 0 0;
+}
+.kf-landing .kf-occasion-index .qg-label,
+.kf-landing .kf-occasion-index .qg-tile:hover .qg-label {
+  color: var(--kf-ink) !important;
+  font-size: clamp(16px, 1.7vw, 21px) !important;
+}
+.kf-landing .kf-occasion-index .qg-tile:hover .qg-label { text-decoration: underline; }
+.kf-landing .kf-occasion-index .qg-tile:hover .qg-img { transform: none; }
+@media (min-width: 1100px) {
+  .kf-landing .kf-occasion-index {
+    display: grid;
+    grid-template-columns: minmax(180px, .85fr) minmax(0, 2.6fr);
+    gap: clamp(24px, 4vw, 55px);
+    align-items: center;
+  }
+  .kf-landing .kf-occasion-index .occasion-heading {
+    flex-direction: column;
+    margin: 0;
+    gap: 15px;
+  }
+}
+@media (max-width: 767px) {
+  .kf-landing .kf-occasion-index .qo-section { grid-template-columns: minmax(0, 1fr); }
+  .kf-landing .kf-occasion-index .qo-section .qg-tile,
+  .kf-landing .kf-occasion-index .qo-section .qg-tile:last-child {
+    grid-template-columns: clamp(76px, 22vw, 94px) minmax(0, 1fr);
+    padding: 8px 0;
+  }
+  .kf-landing .kf-occasion-index .qg-picture { aspect-ratio: 9 / 16; }
+  .kf-landing .kf-occasion-index .qg-label { font-size: 17px !important; }
+}
+
+/* Reviews: open editorial quotation, maintaining the carousel and navigation. */
+.kf-landing .testimonials-section .testimonial-card {
+  background: transparent !important;
+  border: 0;
+  border-radius: 0;
+  border-left: 2px solid #b69a69;
+  padding: 10px clamp(18px, 3vw, 38px);
+}
+.kf-landing .testimonials-section .testimonial-quote {
+  font-size: clamp(16px, 1.65vw, 22px);
+  line-height: 1.55;
+}
+.kf-landing .testimonials-section .testimonial-sep { margin-top: 18px; }
+
+/* Guarantees: service register with dividers instead of three matching boxes. */
+.kf-landing .guarantee-section .pillars-grid {
+  display: block;
+  border-top: 1px solid var(--kf-border);
+}
+.kf-landing .guarantee-section .pillar-card {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.6fr);
+  align-items: start;
+  column-gap: clamp(14px, 2.5vw, 32px);
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--kf-border);
+  padding: 20px 0;
+  background: transparent;
+}
+.kf-landing .guarantee-section .pillar-header { margin: 0; }
+.kf-landing .guarantee-section .pillar-line { display: none; }
+.kf-landing .guarantee-section .pillar-desc { margin: 0; }
+@media (min-width: 980px) {
+  .kf-landing .guarantee-section .kiki-container {
+    display: grid;
+    grid-template-columns: minmax(215px, .85fr) minmax(0, 1.65fr);
+    align-items: start;
+    gap: clamp(24px, 5vw, 60px);
+  }
+  .kf-landing .guarantee-section .kiki-section-head { margin: 0; }
+}
+@media (max-width: 520px) {
+  .kf-landing .guarantee-section .pillar-card {
+    grid-template-columns: 1fr;
+    gap: 7px;
+    padding: 15px 0;
+  }
+}
+
+/* Browsing history is a compact strip, distinct from personalized recommendations. */
+.kf-landing .kfp-recent .kfp-grid {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: var(--kf-border) transparent;
+  gap: 14px;
+  padding: 3px 3px 12px;
+}
+.kf-landing .kfp-recent .kfp-card {
+  flex: 0 0 clamp(228px, 28vw, 290px);
+  scroll-snap-align: start;
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr);
+  align-items: start;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--kf-border);
+  background: transparent;
+  overflow: visible;
+}
+.kf-landing .kfp-recent .kfp-photo { aspect-ratio: 4 / 5; border-radius: 3px; }
+.kf-landing .kfp-recent .kfp-copy { padding: 3px 9px 9px; }

@@ -8,6 +8,7 @@ import BestsellerRow from '../components/BestsellerRow'
 import QuickGenero from '../components/QuickGenero'
 import { useIndexProducts } from '../context/SanityProductsContext'
 import { toSlug } from '../lib/slugs'
+import './LandingSections.css'
 
 const PersonalDiscovery = lazy(() => import('../components/PersonalDiscovery').then(m=>({default:m.PersonalDiscovery})))
 const RecentlyViewed = lazy(() => import('../components/PersonalDiscovery').then(m=>({default:m.RecentlyViewed})))
