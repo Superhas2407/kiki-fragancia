@@ -8,12 +8,12 @@ function MobileTicker({ showPromos = false }) {
   return <>
     <span className="ann-mobile-track" aria-hidden="true">
       {Array.from({ length: 6 }, (_, i) => <span key={i} className="ann-mobile-group">
-        {showPromos && <><span className="ann-mobile-promo">Ver promociones →</span><span className="ann-mobile-dot">✦</span></>}
+        {showPromos && <><span className="ann-mobile-promo">Ver promociones</span><span className="ann-mobile-dot">✦</span></>}
         <span>Envíos a Venezuela</span><span className="ann-mobile-dot">✦</span>
         <span>Originales verificadas</span><span className="ann-mobile-dot">✦</span>
       </span>)}
     </span>
-    <span className="ann-mobile-static">{showPromos ? 'Ver promociones →' : 'Envíos a Venezuela · Originales verificadas'}</span>
+    <span className="ann-mobile-static">{showPromos ? 'Ver promociones' : 'Envíos a Venezuela · Originales verificadas'}</span>
   </>
 }
 

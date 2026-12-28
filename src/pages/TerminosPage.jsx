@@ -140,7 +140,7 @@ export default function TerminosPage() {
               <div className="terminos-help">
                 <h2>¿Tienes alguna duda?</h2>
                 <p>Escríbenos para aclarar cualquier consulta sobre tu compra.</p>
-                <a href={whatsappLink(contactMessage('terms'),'terminos')} target="_blank" rel="noopener noreferrer" className="terminos-wa-link">Hablar por WhatsApp →</a>
+                <a href={whatsappLink(contactMessage('terms'),'terminos')} target="_blank" rel="noopener noreferrer" className="terminos-wa-link">Hablar por WhatsApp</a>
               </div>
             </div>
           </div>

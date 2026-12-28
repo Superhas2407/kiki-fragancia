@@ -83,7 +83,7 @@ export default function WishlistDrawer() {
             <div className="wl-empty-icon"><HeartIcon /></div>
             <h3>Tu próxima fragancia te espera</h3>
             <p>Guarda las que te encantan tocando el corazón de cada perfume.</p>
-            <Link to="/tienda" className="wl-empty-link" onClick={() => setDrawerOpen(false)}>Explorar fragancias →</Link>
+            <Link to="/tienda" className="wl-empty-link" onClick={() => setDrawerOpen(false)}>Explorar fragancias</Link>
           </div> : products.map(product => {
             const price = formatPrice(product)
             const img = resolveProductImage(product, 320)

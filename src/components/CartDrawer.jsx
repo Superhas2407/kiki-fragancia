@@ -93,7 +93,7 @@ export default function CartDrawer() {
         {!items.length ? <div className="kf-cart-empty">
           <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 7h16l-1 14H5L4 7zM8 8V6a4 4 0 018 0v2"/></svg>
           <h3>Tu carrito está vacío</h3><p>Encuentra tu próxima fragancia en la tienda.</p>
-          <Link to="/tienda" className="kf-cart-primary" onClick={close}>Explorar fragancias →</Link>
+          <Link to="/tienda" className="kf-cart-primary" onClick={close}>Explorar fragancias</Link>
           <Link to="/promociones" className="kf-cart-textlink" onClick={close}>Ver promociones</Link>
         </div> : <>
           {unavailable && <p className="kf-cart-warning">Hay fragancias agotadas o pendientes de verificar. No se incluyen en los importes estimados.</p>}

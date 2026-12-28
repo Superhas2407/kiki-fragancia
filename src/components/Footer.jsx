@@ -50,7 +50,7 @@ export default function Footer() {
             <nav aria-label="Catálogo">
               <Link to="/tienda">Todas las fragancias</Link>
               <Link to="/descubre">Descubre tu fragancia</Link>
-              <Link className="kf-editorial-promo" to="/promociones">Promociones <span aria-hidden="true">↗</span></Link>
+              <Link className="kf-editorial-promo" to="/promociones">Promociones</Link>
               <Link to="/tienda?genero=Masculino">Hombre</Link>
               <Link to="/tienda?genero=Femenino">Mujer</Link>
               <Link to="/tienda?genero=Unisex">Unisex</Link>

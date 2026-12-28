@@ -147,7 +147,7 @@ function ComboBuilder({ promoId }) {
                 <span className="combo-product-info">
                   <span className="combo-product-meta">{p.house} · {p.ml} ml</span>
                   <span className="combo-product-name">{p.name}</span>
-                  <span className="combo-choose" aria-hidden="true">{quantity?'Quitar selección':'Elegir'} <span>{quantity?'−':'→'}</span></span>
+                  <span className="combo-choose" aria-hidden="true">{quantity?'Quitar selección':'Elegir'}{quantity ? <span>−</span> : null}</span>
                 </span>
                 </button>
               </article>
@@ -160,14 +160,14 @@ function ComboBuilder({ promoId }) {
           <SelectionProgress total={total} needed={needed} selectionText={selectionText} />
           <SelectionList chosen={chosen} remaining={remaining} adjust={adjust} />
           <div className="combo-summary-price"><span>Precio promocional</span><strong>{priceText(promo.price)}</strong></div>
-          <button type="button" className="combo-add" disabled={!canAdd} onClick={addCombo}>{ctaText}{canAdd&&<span aria-hidden="true">→</span>}</button>
+          <button type="button" className="combo-add" disabled={!canAdd} onClick={addCombo}>{ctaText}</button>
           {added && <button type="button" className="combo-view-cart" onClick={() => setDrawerOpen(true)}>Ver carrito</button>}
           <small>Pago en divisas · Sujeto a disponibilidad</small>
         </aside>
       </div>
       {!drawerOpen && <div className="combo-mobile-summary">
         <div className="combo-mobile-summary-copy"><span aria-live="polite">{selectionText}</span><strong>{priceText(promo.price)}</strong><small>En divisas</small></div>
-        {added ? <button type="button" className="combo-add" onClick={() => setDrawerOpen(true)}>Ver carrito</button> : <button type="button" className="combo-add" disabled={!canAdd} onClick={addCombo}>{ctaText}{canAdd&&<span aria-hidden="true">→</span>}</button>}
+        {added ? <button type="button" className="combo-add" onClick={() => setDrawerOpen(true)}>Ver carrito</button> : <button type="button" className="combo-add" disabled={!canAdd} onClick={addCombo}>{ctaText}</button>}
       </div>}
     </div>
   </main>

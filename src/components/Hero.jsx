@@ -5,10 +5,6 @@ import './HeroEditorial.css'
 const DESKTOP='/hero/kiki-editorial-desktop.webp'
 const MOBILE='/hero/kiki-editorial-mobile.webp'
 
-function ActionArrow(){
- return <span className="kf-editorial-hero-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
-}
-
 export default function Hero(){
  const heroRef=useRef(null)
  useLayoutEffect(()=>{
@@ -33,8 +29,8 @@ export default function Hero(){
    <div className="kf-editorial-hero-content">
     <h1 id="kf-hero-title"><span className="kf-editorial-hero-phrase">Oler bien deja <span className="kf-editorial-hero-accent">gratos recuerdos</span></span>{' '}<span className="kf-editorial-hero-tail">y con <strong>Kiki Fragancia</strong> no te olvidarán.</span></h1>
     <div className="kf-editorial-hero-actions">
-     <Link to="/tienda" className="kf-editorial-hero-cta kf-editorial-hero-primary">Explorar perfumes <ActionArrow/></Link>
-     <Link to="/promociones" className="kf-editorial-hero-cta kf-editorial-hero-secondary">Ver promociones <ActionArrow/></Link>
+     <Link to="/tienda" className="kf-editorial-hero-cta kf-editorial-hero-primary">Explorar perfumes</Link>
+     <Link to="/promociones" className="kf-editorial-hero-cta kf-editorial-hero-secondary">Ver promociones</Link>
     </div>
    </div>
   </div>

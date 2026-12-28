@@ -20,7 +20,6 @@ const CAMPAIGNS = [
 const available = p => !p.agotado && Number(p.precioUSD) > 0
 const productUrl = p => `/tienda/${toSlug(p.house, p.name, p.ml)}`
 
-function Arrow() { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg> }
 function Heart() { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20.8 8.5c0 4.2-8.8 9.8-8.8 9.8S3.2 12.7 3.2 8.5a4.7 4.7 0 0 1 8.8-2.3 4.7 4.7 0 0 1 8.8 2.3Z"/></svg> }
 function PriceTag({ product }) {
   const tasa = useTasaCambio()
@@ -68,7 +67,7 @@ function CampaignStage({ campaigns }) {
   return <div className="kf-featured-stage" onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} onFocus={() => setFocus(true)} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setFocus(false) }}>
     <Link className="kf-featured-campaign" to={productUrl(campaign.product)} aria-label={`Ver ${campaign.title}`}>
       <img key={campaign.key} src={`/featured/${campaign.key}-960.webp`} srcSet={`/featured/${campaign.key}-480.webp 480w, /featured/${campaign.key}-960.webp 960w`} sizes="(max-width: 767px) 92vw, 440px" alt={`${campaign.brand} ${campaign.title}`} loading="lazy" decoding="async" width="960" height="1200"/>
-      <div className="kf-featured-campaign-copy"><span>{campaign.brand}</span><h3>{campaign.title}</h3><span className="kf-featured-campaign-cta">Ver fragancia <Arrow/></span></div>
+      <div className="kf-featured-campaign-copy"><span>{campaign.brand}</span><h3>{campaign.title}</h3><span className="kf-featured-campaign-cta">Ver fragancia</span></div>
     </Link>
     {campaigns.length > 1 && <div className="kf-featured-controls">
       <div className="kf-featured-dots">{campaigns.map((c,i) => <button key={c.key} type="button" aria-label={`Ver campaña ${c.title}`} aria-pressed={i === active} onClick={() => setKey(c.key)} />)}</div>
@@ -95,7 +94,7 @@ export default function BestsellerRow() {
   }, [products, campaigns])
   if (!items.length && !campaigns.length) return null
   return <section className="kf-featured-section" aria-labelledby="kf-featured-title">
-    <div className="kf-featured-heading"><h2 id="kf-featured-title">Destacados de la tienda</h2><Link to="/tienda">Ver todo <Arrow/></Link></div>
+    <div className="kf-featured-heading"><h2 id="kf-featured-title">Destacados de la tienda</h2><Link to="/tienda">Ver todo</Link></div>
     <div className={`kf-featured-layout${campaigns.length ? '' : ' kf-featured-layout--solo'}`}>
       <CampaignStage campaigns={campaigns}/>
       {items.length > 0 && <div className="kf-featured-products">{items.map(p => <FeaturedCard key={p.id} product={p}/>)}</div>}

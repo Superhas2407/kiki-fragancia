@@ -42,7 +42,7 @@ export default function MustHaveWomen() {
     <section className="bestseller-section">
       <div className="bestseller-heading-wrap">
         <h2 className="bestseller-title">Para mujer</h2>
-        <Link to="/tienda?genero=Femenino" className="bestseller-heading-link">Ver todo <span aria-hidden="true">→</span></Link>
+        <Link to="/tienda?genero=Femenino" className="bestseller-heading-link">Ver todo</Link>
       </div>
 
       <div className="bs-row-wrap bs-mobile-only">

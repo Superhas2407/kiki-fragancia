@@ -703,7 +703,7 @@ function RelatedProducts({ product, tasa, oferta }) {
         </div>
         <div className="pd-discovery-actions">
           {related.length > 3 && <button type="button" onClick={() => setExpanded(v => !v)} aria-expanded={expanded}>{expanded ? 'Ver menos' : 'Ver más recomendaciones'} <span aria-hidden="true">{expanded ? '−' : '+'}</span></button>}
-          <Link to="/tienda">Explorar la tienda <span aria-hidden="true">→</span></Link>
+          <Link to="/tienda">Explorar la tienda</Link>
         </div>
       </div>
     </section>
@@ -987,7 +987,7 @@ export default function ProductDetail() {
 
                 {!product.agotado && storePromotion?.count >= 2 && (
                   <Link to={`/promociones/${storePromotion.id}`} className="pd-combo-link">
-                    <span><small>También en combo · Divisas</small><strong>{storePromotion.label}</strong></span><span>Armar combo →</span>
+                    <span><small>También en combo · Divisas</small><strong>{storePromotion.label}</strong></span><span>Armar combo</span>
                   </Link>
                 )}
 
@@ -1125,7 +1125,7 @@ export default function ProductDetail() {
 
                 {notePreview.length > 0 && (
                   <a href="#perfil-olfativo" className="pd-notes-preview pd-notes-teaser">
-                    <div className="pd-notes-label"><span>{notas.salida.length ? 'Notas de salida' : 'Notas de la fragancia'}</span><span className="pd-notes-more">Ver perfil →</span></div>
+                    <div className="pd-notes-label"><span>{notas.salida.length ? 'Notas de salida' : 'Notas de la fragancia'}</span><span className="pd-notes-more">Ver perfil</span></div>
                     <div className="pd-notes-chips">
                       {notePreview.slice(0,4).map(n => <span key={n} className="pd-note-chip"><NoteIcon nota={n} size={30} />{n}</span>)}
                     </div>

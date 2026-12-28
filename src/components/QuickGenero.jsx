@@ -13,7 +13,7 @@ export default function QuickGenero() {
     <section className="kf-collection-gallery" aria-labelledby="explore-heading">
       <div className="kf-collection-heading">
         <h2 id="explore-heading">Explora la colección</h2>
-        <Link to="/tienda" className="kf-collection-all">Ver tienda <span aria-hidden="true">→</span></Link>
+        <Link to="/tienda" className="kf-collection-all">Ver tienda</Link>
       </div>
       <div className="kf-collection-grid">
         {COLLECTIONS.map(({key, label, href}) => (

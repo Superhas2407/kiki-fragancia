@@ -7,10 +7,10 @@ export function CompareIcon(){return <svg width="19" height="19" viewBox="0 0 24
 export function CompareToolbar({active,setActive,ids,products,clear,onRemove}){
   const items=selectedProducts(ids,products)
   return <div className={'kcmp-catalog'+(active?' kcmp-catalog--active':'')}>
-    {!active?<button className="kcmp-start" type="button" onClick={()=>setActive(true)}><CompareIcon/> Comparar perfumes <span>›</span></button>:<>
+    {!active?<button className="kcmp-start" type="button" onClick={()=>setActive(true)}><CompareIcon/> Comparar perfumes</button>:<>
       <div className="kcmp-catalog-top"><div><strong><CompareIcon/> Comparar <span>{items.length}/{COMPARE_LIMIT}</span></strong><small>Selecciona hasta tres fragancias.</small></div><button className="kcmp-text-button" type="button" onClick={()=>{clear();setActive(false)}}>Cancelar</button></div>
       <div className="kcmp-catalog-options"><div className="kcmp-mini-list">{items.map(p=><button type="button" key={p.id} className="kcmp-mini" onClick={()=>onRemove(p.id)} aria-label={'Quitar '+p.name}>{resolveProductImage(p,320)?<img src={resolveProductImage(p,320)} alt=""/>:<CompareIcon/>}<span>{p.name}</span><b aria-hidden="true">×</b></button>)}</div>
-      {items.length>=2?<Link className="kcmp-primary" to={compareUrl(ids)}>Comparar {items.length} →</Link>:<button className="kcmp-primary" type="button" disabled>Comparar →</button>}</div>
+      {items.length>=2?<Link className="kcmp-primary" to={compareUrl(ids)}>Comparar {items.length}</Link>:<button className="kcmp-primary" type="button" disabled>Comparar</button>}</div>
     </>}
   </div>
 }

@@ -55,7 +55,7 @@ function ProductCard({p,accent,promotions,rate,onRemove}){
       <span className={'kcmp-stock-pill'+(p.agotado?' sold':'')}><i aria-hidden="true"/>{p.agotado?'Agotado':'Disponible'}</span>
       {price.base>0?<div className="kcmp-price"><strong>REF: {price.usd}</strong><span>{price.bs}</span>{price.special&&<small>Oferta individual en divisas</small>}</div>:<span className="kcmp-missing">Consultar precio</span>}
       <div className="kcmp-product-meta"><span>{p.tipo||'Concentración no registrada'}</span><span>{p.ml>0?p.ml+' ml':'Volumen no registrado'}</span><span>{p.genero||'Género no registrado'}</span></div>
-      <Link className="kcmp-detail-cta" to={url(p)}>Ver perfume →</Link>
+      <Link className="kcmp-detail-cta" to={url(p)}>Ver perfume</Link>
     </div>
   </article>
 }
@@ -92,7 +92,7 @@ export default function ComparePage(){
       <div className="kcmp-picker-title"><label htmlFor="kcmp-search">{selected.length?'Añadir otra fragancia':'Selecciona tus fragancias'}</label>{selected.length>0&&<button type="button" className="kcmp-text-button" onClick={()=>{setPickerOpen(false);setQuery('')}}>Cerrar</button>}</div><input id="kcmp-search" type="search" value={query} maxLength={100} placeholder="Buscar por nombre o marca" onChange={e=>setQuery(e.target.value)}/>
       {query.trim()&&<div className="kcmp-results">{results.length?results.map(p=><button type="button" key={p.id} onClick={()=>add(p.id)}><Photo p={p}/><span><strong>{p.name}</strong><small>{p.house}{p.ml?' · '+p.ml+' ml':''}</small></span><b aria-hidden="true">+</b></button>):<p>No encontramos coincidencias nuevas.</p>}</div>}</>}
     </div>}
-    {!selected.length?<div className="kcmp-empty"><CompareIcon/><h2>Elige tus fragancias</h2><p>Busca por marca o nombre, o selecciona perfumes directamente en la tienda.</p><Link className="kcmp-primary" to="/tienda">Explorar catálogo →</Link></div>:<>
+    {!selected.length?<div className="kcmp-empty"><CompareIcon/><h2>Elige tus fragancias</h2><p>Busca por marca o nombre, o selecciona perfumes directamente en la tienda.</p><Link className="kcmp-primary" to="/tienda">Explorar catálogo</Link></div>:<>
       {selected.length===1&&<p className="kcmp-notice">Añade otra fragancia para comparar sus características.</p>}
       {compact&&selected.length===3&&<section className="kcmp-pair-picker" aria-label="Elegir dos fragancias para comparar"><h2>¿Cuáles quieres ver juntos?</h2><div className="kcmp-pair-options">{allPairs.map(p=><button type="button" key={pairKey(p.a,p.b)} className={pairKey(p.a,p.b)===pairKey(activePair.a,activePair.b)?'active':''} aria-pressed={pairKey(p.a,p.b)===pairKey(activePair.a,activePair.b)} onClick={()=>setPair(pairKey(p.a,p.b))}><span style={{'--accent':accentFor(p.a)}}><i/>{shortName(p.a)}</span><span className="kcmp-pair-vs">vs.</span><span style={{'--accent':accentFor(p.b)}}><i/>{shortName(p.b)}</span></button>)}</div><p>Compara dos a la vez sin desplazar la pantalla.</p></section>}
       <div className="kcmp-columns kcmp-showcase-grid" style={{'--compare-columns':visible.length}}>{visible.map(p=><ProductCard key={p.id} p={p} accent={accentFor(p)} promotions={promotions} rate={rate} onRemove={remove}/>)}</div>
@@ -102,7 +102,7 @@ export default function ComparePage(){
       {differences.length>0&&<section className="kcmp-section kcmp-differences"><header><h2>Lo que las diferencia</h2><p>Compara los acordes registrados, sin estimaciones.</p></header><div className="kcmp-pairs">{differences.map(p=><Difference key={pairKey(p.a,p.b)} pair={p} accentFor={accentFor}/>)}</div></section>}
       <Section title="Sus notas" items={visible} accentFor={accentFor} render={p=><Notes p={p}/>}/>
       <Section title="Cuándo llevarlas" items={visible} accentFor={accentFor} render={p=><Wear p={p}/>}/>
-      {session?<Section title="¿Cuál encaja contigo?" subtitle="Coincidencias de tu perfil y colección." items={visible} accentFor={accentFor} render={p=><Personal p={p} profile={meta.kiki_discovery_v1} collection={meta.kiki_collection_v1} products={products}/>}/>:<div className="kcmp-personal-cta"><div><h2>¿Cuál encaja mejor contigo?</h2><p>Descubre coincidencias con tu perfil y colección.</p></div><Link className="kcmp-primary" to="/mi-cuenta">Mi cuenta →</Link></div>}
+      {session?<Section title="¿Cuál encaja contigo?" subtitle="Coincidencias de tu perfil y colección." items={visible} accentFor={accentFor} render={p=><Personal p={p} profile={meta.kiki_discovery_v1} collection={meta.kiki_collection_v1} products={products}/>}/>:<div className="kcmp-personal-cta"><div><h2>¿Cuál encaja mejor contigo?</h2><p>Descubre coincidencias con tu perfil y colección.</p></div><Link className="kcmp-primary" to="/mi-cuenta">Mi cuenta</Link></div>}
     </>}
   </main><Footer/></>
 }

@@ -38,7 +38,7 @@ function CampaignCard({ campaign }) {
           <p className="promo-offer-price"><span>{combo ? count + ' perfumes por' : 'Precio especial'}</span><strong>{priceText}</strong></p>
           <span className="promo-currency">En divisas</span>
         </div>
-        <Link className="promo-campaign-cta" aria-label={action + ': ' + name} to={target}>{action}<span aria-hidden="true">→</span></Link>
+        <Link className="promo-campaign-cta" aria-label={action + ': ' + name} to={target}>{action}</Link>
         {conditions && <details className="promo-campaign-details">
           <summary>Condiciones</summary>
           <p className="promo-campaign-conditions">{conditions}</p>
@@ -118,7 +118,7 @@ export default function BlackFridaySection({ full = false }) {
             <Heading>Promociones</Heading>
             {campaigns.length > 0 && !spotlight && <p>Elige tu promoción y descubre las fragancias participantes.</p>}
           </div>
-          {!full && <Link className="promo-see-all" to="/promociones">Ver todas <span aria-hidden="true">→</span></Link>}
+          {!full && <Link className="promo-see-all" to="/promociones">Ver todas</Link>}
           {full && campaigns.length > 0 && <div className="promo-heading-count"><strong>{campaigns.length}</strong><span>{campaigns.length === 1 ? 'promoción disponible' : 'promociones disponibles'}</span></div>}
         </div>
         {!campaigns.length ? (
@@ -141,7 +141,7 @@ export default function BlackFridaySection({ full = false }) {
               className={'kf-campaign-picker-button'+(spotlight?.id===campaign.id?' is-selected':'')}
               aria-pressed={spotlight?.id===campaign.id} onClick={()=>setFeaturedId(campaign.id)}>
               {getCampaignArtwork(campaign)?.tabTitle||campaign.name}
-              <span aria-hidden="true">{spotlight?.id===campaign.id?'●':'→'}</span>
+              {spotlight?.id===campaign.id&&<span aria-hidden="true">●</span>}
             </button>)}
           </div>}
           {spotlight ? <div className={'kf-promo-editorial-layout'+(!shown.length?' kf-promo-editorial-layout--single':'')}>
@@ -157,7 +157,7 @@ export default function BlackFridaySection({ full = false }) {
           <p className="promo-showcase-note">Promociones en divisas. Solo modelos participantes. Sujeto a disponibilidad.</p>
           {full && <CustomBanner />}
         </>}
-        {full&&<div className="kf-promo-help"><a href="https://wa.me/584149112002?text=Hola%2C%20me%20gustar%C3%ADa%20consultar%20las%20promociones" target="_blank" rel="noopener noreferrer">Consultar promociones por WhatsApp →</a></div>}
+        {full&&<div className="kf-promo-help"><a href="https://wa.me/584149112002?text=Hola%2C%20me%20gustar%C3%ADa%20consultar%20las%20promociones" target="_blank" rel="noopener noreferrer">Consultar promociones por WhatsApp</a></div>}
       </div>
     </section>
   )

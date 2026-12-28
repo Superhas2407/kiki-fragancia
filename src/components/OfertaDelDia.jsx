@@ -107,7 +107,7 @@ export default function OfertaDelDia() {
                 </div>
               </div>
             </div>
-            <button className="odd-cta" onClick={goToProduct}>Ver fragancia →</button>
+            <button className="odd-cta" onClick={goToProduct}>Ver fragancia</button>
           </div>
         </div>
       </div>
@@ -134,7 +134,6 @@ export default function OfertaDelDia() {
           </span>
           <span className="odd-bar-timer">{pad(timeLeft.h)}:{pad(timeLeft.m)}:{pad(timeLeft.s)}</span>
         </div>
-        <span className="odd-bar-arrow" aria-hidden="true">→</span>
         <button className="odd-bar-close" onClick={close} aria-label="Cerrar oferta del día">✕</button>
       </div>
 

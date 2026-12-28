@@ -125,7 +125,7 @@ export function RomeCampaign({campaign}){
    <div className="kf-rome-campaign-offer"><span>{campaign.count} perfumes por</span><strong>{price}</strong></div>
    <p className="kf-rome-campaign-currency">Exclusivo en divisas</p>
    {artwork.unavailableCount>0 && <p className="kf-rome-campaign-stock">{artworkStockNotice(artwork)}</p>}
-   <Link to={target} className="kf-rome-campaign-cta">Armar combo <span aria-hidden="true">→</span></Link>
+   <Link to={target} className="kf-rome-campaign-cta">Armar combo</Link>
   </div>
  </article>
 }

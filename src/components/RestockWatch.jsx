@@ -43,7 +43,7 @@ function WatchAction({product,session,loading,openAuth}){
     catch(e){setMessage(e?.message==='Puedes seguir hasta 30 perfumes.'||e?.message?.startsWith('Ya figura')||e?.message?.startsWith('No pudimos confirmar')?e.message:'No pudimos guardar el seguimiento. Inténtalo de nuevo.')}
     finally{setBusy(false)}
   }
-  return <div className="kfr-action"><button type="button" className="kfr-button" disabled={busy||loading} onClick={toggle}><Bell/>{busy?'Guardando…':saved?'Dejar de seguir':'Seguir reposición'}</button><p>{saved?<Link to="/mi-cuenta#reposiciones">Ver mis reposiciones →</Link>:'Consulta cuándo vuelve al catálogo desde Mi cuenta.'}</p>{message&&<p role="status">{message}</p>}</div>
+  return <div className="kfr-action"><button type="button" className="kfr-button" disabled={busy||loading} onClick={toggle}><Bell/>{busy?'Guardando…':saved?'Dejar de seguir':'Seguir reposición'}</button><p>{saved?<Link to="/mi-cuenta#reposiciones">Ver mis reposiciones</Link>:'Consulta cuándo vuelve al catálogo desde Mi cuenta.'}</p>{message&&<p role="status">{message}</p>}</div>
 }
 export function RestockPanel({session}){
   const products=useIndexProducts()
@@ -68,7 +68,7 @@ export function RestockPanel({session}){
     finally{setBusy(false)}
   }
   return <section className="kfr-panel" id="reposiciones"><header><div className="kfr-heading"><Bell/><div><h2>Mis reposiciones</h2><p>Perfumes que estás esperando.</p></div></div>{ids.length>0&&<button type="button" disabled={!current} className="kfr-refresh" onClick={()=>setRefresh(x=>x+1)}>{current?'Actualizar':'Consultando…'}</button>}</header>
-  {!ids.length?<div className="kfr-empty"><p>Cuando un perfume esté agotado, puedes seguir su reposición desde su ficha.</p><Link to="/tienda">Explorar fragancias →</Link></div>:<>
+  {!ids.length?<div className="kfr-empty"><p>Cuando un perfume esté agotado, puedes seguir su reposición desde su ficha.</p><Link to="/tienda">Explorar fragancias</Link></div>:<>
     {available>0&&<p className="kfr-notice" role="status">{available===1?'Un perfume de tu lista vuelve a figurar disponible.':available+' perfumes de tu lista vuelven a figurar disponibles.'} Confirma existencias al comprar.</p>}
     {current?.error&&<p role="status">No pudimos consultar el catálogo. Actualiza para intentarlo otra vez.</p>}
     <ul className="kfr-list">{states.map(({id,state})=>{const product=products.find(p=>p.id===id),src=product&&resolveProductImage(product,320);return <li key={id}><div className="kfr-photo">{src?<img src={src} alt="" loading="lazy"/>:<Bell/>}</div><div className="kfr-info">{product?<Link to={'/tienda/'+id}>{product.name}</Link>:<strong>Fragancia #{id}</strong>}{product&&<small>{product.house}{product.ml?' · '+product.ml+' ml':''}</small>}<span className={'kfr-state '+state}>{!current?'Consultando…':state==='available'?'Disponible en catálogo':state==='waiting'?'Aún agotado':'Sin confirmar'}</span></div><button type="button" className="kfr-remove" disabled={busy} onClick={()=>remove(id)} aria-label={'Dejar de seguir '+(product?.name||id)}>Quitar</button></li>})}</ul>
