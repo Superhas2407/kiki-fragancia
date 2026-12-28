@@ -1,12 +1,10 @@
 import { Link } from 'react-router-dom'
-import { useScrollReveal } from '../hooks/useScrollReveal'
 import { products } from '../data/products-enriched'
 import ProductCard from './ProductCard'
 
 const FEATURED_IDS = [84, 107, 104, 105, 242, 247]
 
 export default function Catalog({ theme = 'dark' }) {
-  const headRef = useScrollReveal({ threshold: 0.15 })
   const isDark = theme === 'dark'
 
   const featured = FEATURED_IDS
@@ -18,7 +16,7 @@ export default function Catalog({ theme = 'dark' }) {
     <section id="catalogo" className={`section-pad ${isDark ? 'catalog-dark' : 'catalog-light'}`}>
       <div className="kiki-container">
 
-        <div ref={headRef} className="kiki-section-head">
+        <div className="kiki-section-head">
           <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 14 }}>
             <div className="gold-line"></div>
             <span className="eyebrow-gold" style={{ marginBottom: 0 }}>Esta semana en KiKi</span>

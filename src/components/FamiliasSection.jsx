@@ -1,6 +1,5 @@
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { useScrollReveal } from '../hooks/useScrollReveal'
 import { products } from '../data/products-enriched'
 
 const FAMILIA_META = {
@@ -24,11 +23,6 @@ const FAMILIAS = Object.keys(FAMILIA_META).map(name => ({
   count: products.filter(p => p.familia === name).length,
 })).filter(f => f.count > 0)
 
-function RevealWrap({ children, delay = 0 }) {
-  const ref = useScrollReveal({ delay })
-  return <div ref={ref}>{children}</div>
-}
-
 export default function FamiliasSection() {
   const scrollRef = useRef(null)
 
@@ -40,7 +34,7 @@ export default function FamiliasSection() {
   return (
     <section className="familias-section section-pad">
       <div className="familias-head-pad">
-        <RevealWrap>
+        <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 14 }}>
             <div className="gold-line"></div>
             <span className="eyebrow-gold" style={{ marginBottom: 0 }}>Por familia olfativa</span>
@@ -48,19 +42,18 @@ export default function FamiliasSection() {
           <h2 className="kiki-section-title title-light" style={{ marginBottom: 'clamp(36px, 5vw, 64px)' }}>
             Encuentra tu fragancia
           </h2>
-        </RevealWrap>
+        </div>
       </div>
 
       <div className="familias-scroll" ref={scrollRef}>
         <div className="familias-track">
-          {FAMILIAS.map((f, i) => (
+          {FAMILIAS.map(f => (
             <Link
               key={f.name}
               to={`/tienda?familia=${encodeURIComponent(f.name)}`}
               className="familia-card"
               style={{
                 borderColor: `${f.color}30`,
-                animationDelay: `${i * 60}ms`,
                 textDecoration: 'none',
               }}
             >

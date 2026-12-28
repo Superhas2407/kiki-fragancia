@@ -1,5 +1,5 @@
-import { useState, useEffect, useRef } from 'react'
-import { motion, useAnimation, useInView } from 'framer-motion'
+import { useState, useEffect } from 'react'
+import { motion } from 'framer-motion'
 
 const TESTIMONIALS = [
   {
@@ -36,13 +36,6 @@ const TESTIMONIALS = [
 
 export default function Testimonials() {
   const [active, setActive] = useState(0)
-  const sectionRef = useRef(null)
-  const isInView = useInView(sectionRef, { once: true, amount: 0.2 })
-  const controls = useAnimation()
-
-  useEffect(() => {
-    if (isInView) controls.start('visible')
-  }, [isInView, controls])
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -52,19 +45,11 @@ export default function Testimonials() {
   }, [])
 
   return (
-    <section ref={sectionRef} className="testimonials-section">
+    <section className="testimonials-section">
       <div className="kiki-container">
-        <motion.div
-          initial="hidden"
-          animate={controls}
-          variants={{ hidden: { opacity: 0 }, visible: { opacity: 1, transition: { staggerChildren: 0.12, delayChildren: 0.1 } } }}
-          className="testimonials-grid"
-        >
+        <div className="testimonials-grid">
           {/* Izquierda */}
-          <motion.div
-            variants={{ hidden: { opacity: 0, y: 24 }, visible: { opacity: 1, y: 0, transition: { duration: 0.6 } } }}
-            className="testimonials-left"
-          >
+          <div className="testimonials-left">
             <p className="testimonials-eyebrow">— Opiniones reales</p>
             <h2 className="testimonials-title">Lo que dicen<br />nuestros clientes</h2>
             <p className="testimonials-sub">
@@ -81,19 +66,15 @@ export default function Testimonials() {
                 />
               ))}
             </div>
-          </motion.div>
+          </div>
 
           {/* Derecha — cards */}
-          <motion.div
-            variants={{ hidden: { opacity: 0, y: 24 }, visible: { opacity: 1, y: 0, transition: { duration: 0.6 } } }}
-            className="testimonials-right"
-            style={{ touchAction: 'pan-y' }}
-          >
+          <div className="testimonials-right" style={{ touchAction: 'pan-y' }}>
             {TESTIMONIALS.map((t, i) => (
               <motion.div
                 key={t.id}
                 className="testimonial-card"
-                initial={{ opacity: 0 }}
+                initial={false}
                 animate={{
                   opacity: active === i ? 1 : 0,
                   scale: active === i ? 1 : 0.97,
@@ -121,8 +102,8 @@ export default function Testimonials() {
                 </div>
               </motion.div>
             ))}
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
       </div>
     </section>
   )

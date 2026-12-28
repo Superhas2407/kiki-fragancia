@@ -382,14 +382,8 @@ export default function Tienda() {
                   <>
                     <GridBoundary>
                       <div className="vitrina-grid vitrina-grid--mobile-preview">
-                        {visibleProducts.map((product, index) => (
-                          <div
-                            key={product.id}
-                            style={{
-                              animation: 'vitrina-fadein 0.35s ease both',
-                              animationDelay: `${Math.min(index * 0.03, 0.18)}s`,
-                            }}
-                          >
+                        {visibleProducts.map(product => (
+                          <div key={product.id}>
                             <VitrinaCard
                               modernPreview
                               product={product}
