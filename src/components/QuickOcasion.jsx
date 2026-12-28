@@ -38,7 +38,7 @@ export default function QuickOcasion() {
   return (
     <section className="occasion-section" aria-labelledby="occasion-heading">
       <div className="occasion-heading">
-        <div><h2 id="occasion-heading">Una fragancia para cada momento</h2><p>Encuentra opciones para tu día y tus planes.</p></div>
+        <div><h2 id="occasion-heading">Fragancias por ocasión</h2><p>Encuentra opciones para tu día y tus planes.</p></div>
         <Link to="/tienda">Ver toda la tienda</Link>
       </div>
       <div className="qg-section qo-section">

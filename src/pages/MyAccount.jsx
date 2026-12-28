@@ -59,7 +59,7 @@ function CustomerPanel({session}){
   const name=typeof meta.full_name==='string'?meta.full_name.trim().split(/\s+/)[0]:''
   return <>
     <header className="kf-account-head">
-      <div className="kf-account-identity"><div className="kf-account-avatar" aria-hidden="true">{(name||session.user.email||'K').slice(0,1).toUpperCase()}</div><div><h1>{name?'Hola, '+name:'Mi cuenta'}</h1>{session.user.email&&<p>{session.user.email}</p>}</div></div>
+      <div className="kf-account-identity"><div className="kf-account-avatar" aria-hidden="true">{(name||session.user.email||'K').slice(0,1).toUpperCase()}</div><div><h1>{name?'Cuenta de '+name:'Mi cuenta'}</h1>{session.user.email&&<p>{session.user.email}</p>}</div></div>
       <Link className="kf-account-text-link" to="/tienda">Explorar fragancias <AccountIcon name="arrow"/></Link>
     </header>
     <nav className="kf-account-shortcuts" aria-label="Mi cuenta">
@@ -107,6 +107,6 @@ export default function MyAccount(){
   const {session,loading}=useAuth()
   const {setAuthModalOpen}=useWishlist()
   return <><main className="kf-account-page">
-    {loading?<p role="status">Cargando tu cuenta…</p>:session?<CustomerPanel key={session.user.id} session={session}/>:<div className="kf-account-guest-page"><div className="kf-account-guest-photo"><img src="/hero/unisex-mobile.webp" alt=""/></div><div className="kf-account-guest-content"><h1>Tu espacio de fragancias</h1><p>Guarda tus favoritos, tus búsquedas y tus preferencias en un solo lugar.</p><button className="kf-account-link" type="button" onClick={()=>setAuthModalOpen(true)}>Iniciar sesión o crear cuenta <AccountIcon name="arrow"/></button><Link className="kf-account-text-link" to="/tienda">Continuar explorando <AccountIcon name="arrow"/></Link></div></div>}
+    {loading?<p role="status">Cargando tu cuenta…</p>:session?<CustomerPanel key={session.user.id} session={session}/>:<div className="kf-account-guest-page"><div className="kf-account-guest-photo"><img src="/hero/unisex-mobile.webp" alt=""/></div><div className="kf-account-guest-content"><h1>Tu cuenta de Kiki Fragancia</h1><p>Guarda tus favoritos, tus búsquedas y tus preferencias en un solo lugar.</p><button className="kf-account-link" type="button" onClick={()=>setAuthModalOpen(true)}>Iniciar sesión o crear cuenta <AccountIcon name="arrow"/></button><Link className="kf-account-text-link" to="/tienda">Continuar explorando <AccountIcon name="arrow"/></Link></div></div>}
   </main><Footer/></>
 }

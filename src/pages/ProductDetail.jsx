@@ -672,7 +672,7 @@ function RelatedProducts({ product, tasa, oferta }) {
       <div className="pd-related-inner">
         <div className="pd-discovery-heading">
           <div>
-            <h2 id="pd-related-heading">También te puede gustar</h2>
+            <h2 id="pd-related-heading">Fragancias similares</h2>
             <p>Descubre fragancias con afinidades a tu elección.</p>
           </div>
         </div>
@@ -1141,7 +1141,7 @@ export default function ProductDetail() {
         {(showNotes || accords.length > 0 || cuando) ? <section className="pd-dark pd-olfactory" id="perfil-olfativo" aria-labelledby="pd-olfactory-heading">
           <div className="kiki-container pd-dark-inner">
             <header className="pd-olfactory-heading">
-              <h2 id="pd-olfactory-heading">Descubre el aroma</h2>
+              <h2 id="pd-olfactory-heading">Perfil olfativo</h2>
               {product.familia && <span>{product.familia}</span>}
             </header>
             <div className="pd-olfactory-grid">

@@ -100,10 +100,10 @@ export default function ComparePage(){
       {hidden&&<div className="kcmp-third"><span>También seleccionaste <strong>{shortName(hidden)}</strong></span><button type="button" className="kcmp-text-button" onClick={()=>remove(hidden.id)}>Quitar</button></div>}
       <p className="kcmp-footnote">Precios individuales del catálogo. Consulta ofertas y disponibilidad en cada ficha.</p>
       <Section title="Identidad olfativa" items={visible} accentFor={accentFor} render={p=><><div className="kcmp-family"><small>Familia olfativa</small><strong>{p.familia||notAvailable}</strong></div><div className="kcmp-accord-block"><small>Acordes principales</small><Chips items={traits(p,'acorde')}/></div></>}/>
-      {differences.length>0&&<section className="kcmp-section kcmp-differences"><header><h2>Lo que las diferencia</h2><p>Compara los acordes registrados, sin estimaciones.</p></header><div className="kcmp-pairs">{differences.map(p=><Difference key={pairKey(p.a,p.b)} pair={p} accentFor={accentFor}/>)}</div></section>}
+      {differences.length>0&&<section className="kcmp-section kcmp-differences"><header><h2>Diferencias entre acordes</h2><p>Compara los acordes registrados, sin estimaciones.</p></header><div className="kcmp-pairs">{differences.map(p=><Difference key={pairKey(p.a,p.b)} pair={p} accentFor={accentFor}/>)}</div></section>}
       <Section title="Sus notas" items={visible} accentFor={accentFor} render={p=><Notes p={p}/>}/>
       <Section title="Cuándo llevarlas" items={visible} accentFor={accentFor} render={p=><Wear p={p}/>}/>
-      {session?<Section title="¿Cuál encaja contigo?" subtitle="Coincidencias de tu perfil y colección." items={visible} accentFor={accentFor} render={p=><Personal p={p} profile={meta.kiki_discovery_v1} collection={meta.kiki_collection_v1} products={products}/>}/>:<div className="kcmp-personal-cta"><div><h2>¿Cuál encaja mejor contigo?</h2><p>Descubre coincidencias con tu perfil y colección.</p></div><Link className="kcmp-primary" to="/mi-cuenta">Mi cuenta</Link></div>}
+      {session?<Section title="Afinidad con tu perfil" subtitle="Coincidencias de tu perfil y colección." items={visible} accentFor={accentFor} render={p=><Personal p={p} profile={meta.kiki_discovery_v1} collection={meta.kiki_collection_v1} products={products}/>}/>:<div className="kcmp-personal-cta"><div><h2>Compara según tus preferencias</h2><p>Descubre coincidencias con tu perfil y colección.</p></div><Link className="kcmp-primary" to="/mi-cuenta">Mi cuenta</Link></div>}
     </>}
   </main><Footer/></>
 }

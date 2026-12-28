@@ -34,8 +34,7 @@ export default function Guarantee() {
     <section className="guarantee-section section-pad">
       <div className="kiki-container">
         <div ref={headRef} className="kiki-section-head" style={{ maxWidth: 520 }}>
-          <span className="eyebrow-gold">Por qué elegirnos</span>
-          <h2 className="kiki-section-title title-light">Lo que nos define</h2>
+          <h2 className="kiki-section-title title-light">Originalidad y asesoría personalizada</h2>
           <p className="kiki-section-subtitle subtitle-light">
             Cada frasco que vendemos lo conocemos.<br />No somos una tienda. Somos entendidos.
           </p>

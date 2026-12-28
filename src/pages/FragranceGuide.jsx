@@ -39,7 +39,7 @@ export default function FragranceGuide(){
  function addReference(id){if(answers.referenceIds.length>=3)return;set('referenceIds',[...answers.referenceIds,String(id)]);setQuery('')}
  return <><Helmet><title>Descubre tu fragancia | Kiki Fragancia</title></Helmet><main className="kfg-page">
  <Link className="kfg-back" to="/tienda">← Volver a la tienda</Link>
- <header className="kfg-hero"><div><h1>Tu próxima fragancia.</h1><p>Encuentra perfumes de acuerdo con tus gustos y presupuesto.</p></div><div className="kfg-hero-img"><img src="/hero/unisex-mobile.webp" alt=""/></div></header>
+ <header className="kfg-hero"><div><h1>Asistente de fragancias</h1><p>Encuentra perfumes de acuerdo con tus gustos y presupuesto.</p></div><div className="kfg-hero-img"><img src="/hero/unisex-mobile.webp" alt=""/></div></header>
  <section className="kfg-panel" ref={panel} aria-label="Asistente de fragancias">
  {step<5?<><div className="kfg-progress" aria-label={'Paso '+(step+1)+' de '+STEPS.length}><div><strong>{STEPS[step]}</strong><span>{step+1} de {STEPS.length}</span></div><div className="kfg-progress-track">{STEPS.map((s,i)=><span key={s} className={i<=step?'filled':''}/>)}</div></div>
  <h2>{QUESTIONS[step]}</h2>

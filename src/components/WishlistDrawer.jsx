@@ -81,7 +81,7 @@ export default function WishlistDrawer() {
           {session&&<Link to="/mi-cuenta#favoritos" className="wl-empty-link" onClick={()=>setDrawerOpen(false)}>Administrar favoritos en Mi cuenta</Link>}
           {!products.length && status==='ready' ? <div className="wl-empty">
             <div className="wl-empty-icon"><HeartIcon /></div>
-            <h3>Tu próxima fragancia te espera</h3>
+            <h3>Aún no tienes favoritos</h3>
             <p>Guarda las que te encantan tocando el corazón de cada perfume.</p>
             <Link to="/tienda" className="wl-empty-link" onClick={() => setDrawerOpen(false)}>Explorar fragancias</Link>
           </div> : products.map(product => {

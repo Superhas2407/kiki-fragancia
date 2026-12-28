@@ -41,7 +41,7 @@ export default function CustomerCollection({session,products}){
   }
   return <section className="kf-account-section kc-collection" id="coleccion">
     <div className="kf-account-section-head"><div><h2>Mi colección</h2>{collection.length>0&&<p className="kc-count">{collection.length} {collection.length===1?'fragancia':'fragancias'}</p>}</div><button className="kf-account-link" type="button" aria-expanded={adding} disabled={full||busy} onClick={()=>{setAdding(!adding);setManual(false);setStatus('')}}>{adding?'Cerrar':'+ Agregar perfume'}</button></div>
-    {!collection.length&&!adding&&<div className="kc-empty"><div className="kc-empty-image"><img src="/hero/ocasion-diario-mobile.webp" alt="" loading="lazy"/></div><div><BottleIcon/><h3>Tu armario de fragancias</h3><p>Reúne los perfumes que tienes, califícalos y descubre tu estilo olfativo.</p><button type="button" className="kf-account-link" onClick={()=>setAdding(true)}>Añadir mi primer perfume</button></div></div>}
+    {!collection.length&&!adding&&<div className="kc-empty"><div className="kc-empty-image"><img src="/hero/ocasion-diario-mobile.webp" alt="" loading="lazy"/></div><div><BottleIcon/><h3>Tu colección está vacía</h3><p>Reúne los perfumes que tienes, califícalos y descubre tu estilo olfativo.</p><button type="button" className="kf-account-link" onClick={()=>setAdding(true)}>Añadir mi primer perfume</button></div></div>}
     {full&&<p>Tu colección alcanzó el límite de {COLLECTION_LIMIT} fragancias de esta versión.</p>}
     {adding&&<div className="kc-picker">
       <label htmlFor="kc-query">Busca por nombre o marca</label>

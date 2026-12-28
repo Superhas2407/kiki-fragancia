@@ -14,7 +14,7 @@ export default function BrandStory() {
       <div className="bs2-content">
         <p ref={eyebrowRef} className="bs2-eyebrow">Nuestra historia</p>
         <h2 ref={quoteRef} className="bs2-quote">
-          Cada fragancia<br />cuenta una historia.<br />La tuya empieza aquí.
+          Kiki Fragancia,<br />una perfumería<br />en Caracas
         </h2>
         <p ref={textRef} className="bs2-text">
           KiKi Fragancia nació en Caracas con una sola obsesión: traer a Venezuela

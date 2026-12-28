@@ -30,7 +30,7 @@ export default function Footer() {
         <InstallBanner />
         <div className="kf-editorial-contact">
           <div>
-            <h2>¿Buscas tu próxima fragancia?</h2>
+            <h2>Asesoría para elegir tu perfume</h2>
             <p>Te ayudamos a elegir la ideal para ti o para regalar.</p>
           </div>
           <a className="kf-editorial-wa" href={wa} target="_blank" rel="noopener noreferrer"><WAIcon /> Hablar con un asesor <span aria-hidden="true">↗</span></a>
