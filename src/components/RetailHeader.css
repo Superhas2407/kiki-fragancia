@@ -1,5 +1,5 @@
-/* Retail desktop header: an editorial wordmark at the center, a two-level
-   navigation index on the left, and the shopping tools together on the right.
+/* Retail desktop header: an editorial wordmark at the center, a single, grouped
+   navigation row on the left, and the shopping tools together on the right.
    Keep the existing 76px height and leave the mobile shell unchanged. */
 @media (min-width: 1024px) {
   .kiki-header.on-landing .header-inner {
@@ -22,13 +22,12 @@
   .kiki-header.on-landing .home-header-nav {
     grid-column: 1;
     grid-row: 1;
-    display: grid;
-    grid-template-rows: 35px 31px;
+    display: flex;
     align-self: center;
     justify-self: start;
-    justify-content: start;
-    align-items: stretch;
-    gap: 0;
+    justify-content: flex-start;
+    align-items: center;
+    gap: clamp(12px, 1.5vw, 28px);
     width: max-content;
     max-width: 100%;
     min-width: 0;
@@ -36,28 +35,37 @@
   .kiki-header.on-landing .kf-header-primary,
   .kiki-header.on-landing .kf-header-categories {
     display: flex;
-    align-items: stretch;
+    align-items: center;
     justify-content: flex-start;
     min-width: 0;
-    gap: clamp(12px, 1.35vw, 22px);
+    gap: clamp(10px, 1.35vw, 25px);
   }
   .kiki-header.on-landing .kf-header-primary {
-    border-bottom: 1px solid #b69a694a;
-    gap: clamp(18px, 1.8vw, 30px);
+    position: relative;
+    padding-right: clamp(12px, 1.5vw, 28px);
+  }
+  .kiki-header.on-landing .kf-header-primary::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 0;
+    width: 1px;
+    height: 22px;
+    transform: translateY(-50%);
+    background: #b69a6955;
+    pointer-events: none;
   }
   .kiki-header.on-landing .home-header-nav a {
     display: inline-flex;
     align-items: center;
-    min-height: 0;
-    height: 100%;
+    min-height: 44px;
     padding: 0;
-    font: 500 clamp(13px, 1.02vw, 15px)/1.25 'KikiGotham',var(--font-s),Arial,sans-serif;
+    font: 500 clamp(13px, 1.08vw, 16px)/1.25 'KikiGotham',var(--font-s),Arial,sans-serif;
     letter-spacing: 0;
     white-space: nowrap;
     color: #f0ece5;
   }
   .kiki-header.on-landing .kf-header-primary a {
-    font-size: clamp(15px, 1.15vw, 17px);
     font-weight: 650;
     color: #faf7f1;
   }
@@ -119,6 +127,11 @@
 }
 @media (min-width: 1024px) and (max-width: 1279px) {
   .kiki-header.on-landing .header-inner { gap: 14px; padding-inline: 20px; }
+  .kiki-header.on-landing .home-header-nav { gap: 9px; }
+  .kiki-header.on-landing .kf-header-primary,
+  .kiki-header.on-landing .kf-header-categories { gap: 8px; }
+  .kiki-header.on-landing .kf-header-primary { padding-right: 9px; }
+  .kiki-header.on-landing .home-header-nav a { font-size: 13px; }
   .kiki-header.on-landing .header-util-right { gap: 2px; }
   .kiki-header.on-landing .header-search-trigger { width: 44px; }
   .kiki-header.on-landing .home-search-label { display: none; }
