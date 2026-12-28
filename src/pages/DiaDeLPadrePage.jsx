@@ -122,7 +122,7 @@ const todosLosMasculinos = diaDeLPadreIds
         <link rel="canonical" href="https://kikifragancia.com/dia-del-padre" />
         <meta property="og:title" content="Día del Padre 2026 — KiKi Fragancia" />
         <meta property="og:description" content="Una fragancia que él recordará cada vez que se vista. 10 ediciones curadas, una para cada tipo de padre." />
-        <meta property="og:image" content="https://kikifragancia.com/hero/ysl-desktop.jpg" />
+        <meta property="og:image" content="https://kikifragancia.com/hero/ysl-desktop.webp" />
         <meta property="og:url" content="https://kikifragancia.com/dia-del-padre" />
       </Helmet>
 

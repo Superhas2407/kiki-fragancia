@@ -34,14 +34,6 @@ const LAUNCHES = [
     desktop: '/hero/khamrah-waha-desktop.webp',
     mobile: '/hero/khamrah-waha-mobile.webp',
   },
-  {
-    // slug confirmado — id 463 en products-enriched.js (BHARARA, 100ml, $45)
-    slug: 'bharara-rome-la-bomba-100ml',
-    house: 'Bharara',
-    name: 'Rome La Bomba',
-    desktop: '/hero/rome-la-bomba-desktop.webp',
-    mobile: '/hero/rome-la-bomba-mobile.webp',
-  },
 ]
 
 export default function NewLaunchBanner() {

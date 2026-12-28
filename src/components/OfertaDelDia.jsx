@@ -1,7 +1,7 @@
 import { formatPresentation } from '../lib/storefront-copy'
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { useIndexProducts } from '../context/SanityProductsContext'
+import { useIndexProducts, resolveProductImage } from '../context/SanityProductsContext'
 import { formatBs } from '../lib/retail-prices'
 import { useTasaCambio } from '../hooks/useTasaCambio'
 import { useOfertaDelDia, OFERTA_DURATION_MS } from '../hooks/useOfertaDelDia'
@@ -60,6 +60,7 @@ export default function OfertaDelDia() {
   const precioOriginal = hasPromo ? `REF ${product.precioUSD}` : null
   const precioBs = formatBs(product.precioUSD, tasa)
 
+  const photo = resolveProductImage(product, 480)
   const slug = toSlug(product.house, product.name, product.ml)
 
   function goToProduct() {
@@ -79,7 +80,7 @@ export default function OfertaDelDia() {
           <button className="odd-close" onClick={() => setVisible(false)} aria-label="Cerrar">✕</button>
           <div className="odd-badge">🔥 OFERTA DEL DÍA</div>
           <div className="odd-img-wrap" onClick={goToProduct}>
-            <img src={`/products/${product.image}`} alt={product.name} className="odd-img" />
+            {photo && <img src={photo} alt={product.name} className="odd-img" />}
           </div>
           <div className="odd-info">
             <p className="odd-house">{product.house}</p>
@@ -122,7 +123,7 @@ export default function OfertaDelDia() {
         onKeyDown={e => { if (e.key === 'Enter') goToProduct() }}
       >
         <div className="odd-bar-thumb">
-          <img src={`/products/${product.image}`} alt={product.name} loading="lazy" />
+          {photo && <img src={photo} alt={product.name} loading="lazy" />}
         </div>
         <div className="odd-bar-info">
           <span className="odd-bar-tag">🔥 Oferta del día</span>

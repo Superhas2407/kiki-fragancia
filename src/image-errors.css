@@ -1,0 +1,2 @@
+/* Reserve the existing layout only when an actual image request fails. */
+img[data-kf-image-failed] { visibility: hidden !important; }
