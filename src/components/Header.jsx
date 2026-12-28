@@ -248,19 +248,21 @@ export default function Header() {
     setSearchOpen(false)
   }
 
+  const desktopThemeToggle = (
+    <span className="header-mobile-hide">
+      <button onClick={toggle} className="theme-toggle-btn"
+        aria-label={theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}>
+        {theme === 'dark' ? '☀' : '☾'}
+      </button>
+    </span>
+  )
+
   return (
     <>
       <header className={`kiki-header${useRetailHeader ? ' on-landing' : ''}`}>
         <div className="header-inner">
-          {/* LEFT — mobile: hamburger | desktop: currency + theme */}
-          <div className="header-util-left">
-            <span className="header-mobile-hide">
-              <button onClick={toggle} className="theme-toggle-btn"
-                aria-label={theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}>
-                {theme === 'dark' ? '☀' : '☾'}
-              </button>
-            </span>
-          </div>
+          {/* Keep the legacy desktop shell on non-retail routes. */}
+          {!useRetailHeader && <div className="header-util-left">{desktopThemeToggle}</div>}
 
           {/* CENTER — logo */}
           <Link to="/" className="kiki-logo">
@@ -291,12 +293,16 @@ export default function Header() {
           </div>
 
           {useRetailHeader && <nav className="home-header-nav" aria-label="Categorías principales">
-            <Link to="/tienda">Tienda</Link>
-            <Link to="/promociones" className="header-promo-link" aria-current={isPromos ? 'page' : undefined}>Promociones</Link>
-            <Link to="/tienda?genero=Masculino">Hombre</Link>
-            <Link to="/tienda?genero=Femenino">Mujer</Link>
-            <Link to="/tienda?genero=Unisex">Unisex</Link>
-            <Link to="/tienda?tipo=arabes">Árabes</Link>
+            <div className="kf-header-primary" role="group" aria-label="Tienda y promociones">
+              <Link to="/tienda">Tienda</Link>
+              <Link to="/promociones" className="header-promo-link" aria-current={isPromos ? 'page' : undefined}>Promociones</Link>
+            </div>
+            <div className="kf-header-categories" role="group" aria-label="Fragancias por categoría">
+              <Link to="/tienda?genero=Masculino">Hombre</Link>
+              <Link to="/tienda?genero=Femenino">Mujer</Link>
+              <Link to="/tienda?genero=Unisex">Unisex</Link>
+              <Link to="/tienda?tipo=arabes">Árabes</Link>
+            </div>
           </nav>}
 
           {/* RIGHT — currency pill (mobile) + search + wishlist (desktop) + cart */}
@@ -333,6 +339,7 @@ export default function Header() {
               )}
             </span>
             <CartButton />
+            {useRetailHeader && desktopThemeToggle}
           </div>
         </div>
 
