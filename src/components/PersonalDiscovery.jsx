@@ -1,3 +1,4 @@
+import { formatLabels } from '../lib/storefront-copy'
 import {useMemo} from 'react'
 import {Link} from 'react-router-dom'
 import {useAuth} from '../context/AuthContext'
@@ -19,7 +20,7 @@ const url=p=>'/tienda/'+toSlug(p.house,p.name,p.ml)
 const short=p=>p.name.toLowerCase().startsWith(p.house.toLowerCase()+' ')?p.name.slice(p.house.length+1):p.name
 function Card({product:p,reasons=[],promotions,rate}){
  const src=resolveProductImage(p,320),price=getRetailPrice(p,promotionForProduct(p,promotions),rate)
- return <article className="kfp-card"><Link to={url(p)} className="kfp-photo">{src?<img src={src} alt={p.name} loading="lazy"/>:<span>{p.house}</span>}</Link><div className="kfp-copy"><small>{p.house}{p.ml?' · '+p.ml+' ml':''}</small><Link className="kfp-name" to={url(p)}>{short(p)}</Link>{p.agotado?<span className="kfp-stock sold">Agotado</span>:price.base>0?<div className="kfp-price"><strong>REF: {price.usd}</strong><small>{price.bs}</small></div>:<small>Consultar precio</small>}{reasons[0]&&<p className="kfp-reason">{reasons[0]}</p>}<Link className="kfp-detail" to={url(p)}>Ver perfume</Link></div></article>
+ return <article className="kfp-card"><Link to={url(p)} className="kfp-photo">{src?<img src={src} alt={p.name} loading="lazy"/>:<span>{p.house}</span>}</Link><div className="kfp-copy"><small>{p.house}{p.ml?' ('+p.ml+' ml)':''}</small><Link className="kfp-name" to={url(p)}>{short(p)}</Link>{p.agotado?<span className="kfp-stock sold">Agotado</span>:price.base>0?<div className="kfp-price"><strong>REF: {price.usd}</strong><small>{price.bs}</small></div>:<small>Consultar precio</small>}{reasons[0]&&<p className="kfp-reason">{reasons[0]}</p>}<Link className="kfp-detail" to={url(p)}>Ver perfume</Link></div></article>
 }
 export function PersonalDiscovery({eligibleIds,limit=4,account=false}){
  const {session}=useAuth(),wish=useWishlist(),products=useIndexProducts(),promotions=usePromotions(),rate=useTasaCambio()
@@ -42,5 +43,5 @@ export function ProductAffinity({product}){
  const compare=compareUrl(info?.comparable?[product.id,info.comparable.id]:[product.id])
  const matched=info?.pref.matches||[]
  return <section className="kfp-affinity" aria-label="Afinidad personal"><div className="kfp-affinity-main"><div><h2>{session?'¿Encaja contigo?':'Encuentra tu fragancia ideal'}</h2>{!session?<p>Descubre perfumes según tus gustos o compara esta fragancia con otras.</p>:<>{matched.length>0?<><p>Coincide con estas preferencias guardadas:</p><div className="kfp-tags">{matched.slice(0,6).map(t=><span key={t.key+':'+t.value}>{t.label}</span>)}</div></>:info.closest?<p>Comparte acordes con {info.closest.product.name}, una fragancia que te gusta: {info.closest.shared.map(t=>t.label).join(', ')}.</p>:<p>{info.pref.preferred?'No encontramos coincidencias en las características registradas de tu perfil.':'Completa tu perfil para descubrir qué fragancias encajan contigo.'}</p>}
- {info.owned?<div className="kfp-owned">Ya tienes esta fragancia en tu colección.</div>:info.collectionMatch?<div className="kfp-collection-match"><strong>En común con {info.collectionMatch.name}</strong><span>{info.collectionMatch.shared.map(t=>t.label).join(' · ')}</span></div>:null}</>}</div><div className="kfp-affinity-actions"><Link to={compare} className="kfp-primary">{info?.comparable?'Comparar con mi colección':'Comparar perfume'}</Link><Link to={session?'/mi-cuenta':'/descubre'} className="kfp-secondary">{session?'Mi perfil olfativo':'Descubrir mi fragancia'}</Link></div></div></section>
+ {info.owned?<div className="kfp-owned">Ya tienes esta fragancia en tu colección.</div>:info.collectionMatch?<div className="kfp-collection-match"><strong>En común con {info.collectionMatch.name}</strong><span>{formatLabels(info.collectionMatch.shared.map(t=>t.label))}</span></div>:null}</>}</div><div className="kfp-affinity-actions"><Link to={compare} className="kfp-primary">{info?.comparable?'Comparar con mi colección':'Comparar perfume'}</Link><Link to={session?'/mi-cuenta':'/descubre'} className="kfp-secondary">{session?'Mi perfil olfativo':'Descubrir mi fragancia'}</Link></div></div></section>
 }

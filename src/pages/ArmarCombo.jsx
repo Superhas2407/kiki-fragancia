@@ -52,7 +52,7 @@ function SelectionList({ chosen, remaining, adjust }) {
         </div>
         <div className="combo-selection-text">
           <span>{product.name}</span>
-          <small>{product.ml} ml · Seleccionado</small>
+          <small>Presentación de {product.ml} ml seleccionada</small>
         </div>
         <button type="button" className="combo-remove" aria-label={'Quitar ' + product.name} onClick={() => adjust(product.id, -1)}>−</button>
       </div>
@@ -145,7 +145,7 @@ function ComboBuilder({ promoId }) {
                   <span className={'combo-product-check'+(quantity?' is-selected':'')} aria-hidden="true">{quantity?'✓':'+'}</span>
                 </span>
                 <span className="combo-product-info">
-                  <span className="combo-product-meta">{p.house} · {p.ml} ml</span>
+                  <span className="combo-product-meta">{p.house} ({p.ml} ml)</span>
                   <span className="combo-product-name">{p.name}</span>
                   <span className="combo-choose" aria-hidden="true">{quantity?'Quitar selección':'Elegir'}{quantity ? <span>−</span> : null}</span>
                 </span>
@@ -162,7 +162,7 @@ function ComboBuilder({ promoId }) {
           <div className="combo-summary-price"><span>Precio promocional</span><strong>{priceText(promo.price)}</strong></div>
           <button type="button" className="combo-add" disabled={!canAdd} onClick={addCombo}>{ctaText}</button>
           {added && <button type="button" className="combo-view-cart" onClick={() => setDrawerOpen(true)}>Ver carrito</button>}
-          <small>Pago en divisas · Sujeto a disponibilidad</small>
+          <small>Pago en divisas. Sujeto a disponibilidad.</small>
         </aside>
       </div>
       {!drawerOpen && <div className="combo-mobile-summary">

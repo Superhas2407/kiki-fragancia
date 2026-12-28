@@ -95,7 +95,7 @@ export default function WishlistDrawer() {
                 {img ? <img src={img} alt="" className="wl-item-img" loading="lazy" onError={e => { e.currentTarget.hidden = true }} /> : <span>{product.house}</span>}
               </Link>
               <div className="wl-item-info">
-                <span className="wl-item-house">{product.house}{product.ml ? ' · ' + product.ml + ' ml' : ''}</span>
+                <span className="wl-item-house">{product.house}{product.ml ? ' (' + product.ml + ' ml)' : ''}</span>
                 <Link to={url} className="wl-item-name" onClick={() => setDrawerOpen(false)}>{product.name}</Link>
                 {product.agotado ? <span className="wl-stock">Agotado</span> : promo?.count >= 2 ? <span className="wl-item-promo">Participa en combo</span> : promo?.count === 1 ? <span className="wl-item-promo">Promo en divisas</span> : null}
                 {price && <div className="wl-item-price">{price}</div>}

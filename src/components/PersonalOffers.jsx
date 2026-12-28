@@ -18,7 +18,7 @@ function OfferCard({offer}){
  const target=combo?'/promociones/'+p.id:'/tienda/'+toSlug(product.house,product.name,product.ml)
  return <article className="kfpo-card"><Link className="kfpo-photo" to={target}>{src?<img src={src} alt={product.name} loading="lazy" decoding="async"/>:<span>{product.house}</span>}</Link><div className="kfpo-body">
  <div className="kfpo-price"><span>{combo?p.count+' perfumes por':'Precio especial'}</span><strong>{money(p.price)}</strong><span className="kfpo-currency">En divisas</span></div>
- <h3><Link to={target}>{p.name}</Link></h3><p className="kfpo-match">{product.name}{product.ml?' · '+product.ml+' ml':''}</p><p className="kfpo-reason">{reason}</p>{matches.length>1&&<p className="kfpo-more">+{matches.length-1} {matches.length===2?'modelo de interés':'modelos de interés'}</p>}
+ <h3><Link to={target}>{p.name}</Link></h3><p className="kfpo-match">{product.name}{product.ml?' ('+product.ml+' ml)':''}</p><p className="kfpo-reason">{reason}</p>{matches.length>1&&<p className="kfpo-more">+{matches.length-1} {matches.length===2?'modelo de interés':'modelos de interés'}</p>}
  <Link className="kfpo-cta" to={target}>{combo?'Armar combo':'Ver perfume'}</Link></div></article>
 }
 export default function PersonalOffers({limit=2,account=false}){
@@ -43,5 +43,5 @@ export default function PersonalOffers({limit=2,account=false}){
  const available=result?.userId===userId&&result?.key===key?result.available:[]
  const offers=useMemo(()=>eligible?rankPersonalPromotions(products,promotions,available,meta?.kiki_discovery_v1,meta?.kiki_collection_v1,favorites,watched,acordesByProduct,notesLookup,limit):[],[eligible,products,promotions,available,meta,favorites,watched,limit])
  if(!offers.length)return null
- return <section className="kfpo-section" id={account?'promociones-para-ti':undefined} aria-label="Promociones para ti"><header><div><h2>Promociones para ti</h2><p>Ofertas vigentes que coinciden con tus gustos.</p></div>{account&&<Link to="/promociones">Ver todas</Link>}</header><div className="kfpo-grid">{offers.map(offer=><OfferCard key={offer.promotion.id} offer={offer}/>)}</div><p className="kfpo-note">Exclusivo en divisas · Sujeto a disponibilidad de unidades.</p></section>
+ return <section className="kfpo-section" id={account?'promociones-para-ti':undefined} aria-label="Promociones para ti"><header><div><h2>Promociones para ti</h2><p>Ofertas vigentes que coinciden con tus gustos.</p></div>{account&&<Link to="/promociones">Ver todas</Link>}</header><div className="kfpo-grid">{offers.map(offer=><OfferCard key={offer.promotion.id} offer={offer}/>)}</div><p className="kfpo-note">Exclusivo en divisas y sujeto a disponibilidad de unidades.</p></section>
 }

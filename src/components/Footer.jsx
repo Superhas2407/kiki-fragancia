@@ -58,9 +58,9 @@ export default function Footer() {
           </div>
           <div className="kf-editorial-col">
             <h3>Visítanos</h3>
-            <p>CC Todo Tecnología<br />Local 29 · Los Cortijos<br />Caracas, Venezuela</p>
+            <p>CC Todo Tecnología<br />Local 29 en Los Cortijos<br />Caracas, Venezuela</p>
             <a className="kf-editorial-map" href="https://maps.app.goo.gl/HnYgeV6sxFbWJVN39" target="_blank" rel="noopener noreferrer">Cómo llegar <span aria-hidden="true">↗</span></a>
-            <p className="kf-editorial-hours">Lun–Vie · 9 am–6 pm<br />Sáb · 10 am–5 pm</p>
+            <p className="kf-editorial-hours">Lun–Vie: 9 am–6 pm<br />Sáb: 10 am–5 pm</p>
             <small>Consulta horarios especiales.</small>
           </div>
           <div className="kf-editorial-col kf-editorial-help">

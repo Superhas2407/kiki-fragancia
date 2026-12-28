@@ -1,3 +1,4 @@
+import { formatPresentation } from '../lib/storefront-copy'
 import React, { useState, useEffect, useMemo } from 'react'
 import { Link, useParams, useNavigate } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
@@ -688,7 +689,7 @@ function RelatedProducts({ product, tasa, oferta }) {
                   {img ? <img src={img} alt="" loading="lazy" onError={e => { e.currentTarget.hidden = true }} /> : null}
                 </div>
                 <div className="pd-discovery-info">
-                  <span className="pd-discovery-brand">{p.house}{p.ml ? ' · ' + p.ml + ' ml' : ''}</span>
+                  <span className="pd-discovery-brand">{p.house}{p.ml ? ' (' + p.ml + ' ml)' : ''}</span>
                   <h3>{name}</h3>
                   {dayPrice || price.special ? <span className="pd-discovery-promo">Oferta en divisas</span> : promo?.count >= 2 ? <span className="pd-discovery-promo">Participa en combo</span> : null}
                   <div className="pd-discovery-price">
@@ -955,7 +956,7 @@ export default function ProductDetail() {
                     <div className="pd-img-placeholder"><span className="pd-img-label">{product.house}<br />{product.name}<br />Imagen no disponible</span></div>
                   )}
                   <div className={'pd-photo-ticket' + (product.agotado ? ' pd-photo-ticket--sold' : storePromotion?.count >= 2 ? ' pd-photo-ticket--combo' : '')}>
-                    {product.agotado ? 'Agotado' : storePromotion?.count >= 2 ? 'Combo · divisas' : product._ofertaDelDiaActiva ? 'Oferta del día · divisas' : product.descuento ? 'Descuento · divisas' : product.precioUSD > 0 ? 'Promo divisa' : 'Consultar precio'}
+                    {product.agotado ? 'Agotado' : storePromotion?.count >= 2 ? 'Combo en divisas' : product._ofertaDelDiaActiva ? 'Oferta del día en divisas' : product.descuento ? 'Descuento en divisas' : product.precioUSD > 0 ? 'Promo divisa' : 'Consultar precio'}
                   </div>
                   <button type="button" className="pd-favorite" disabled={wishlistBusy || wishlistStatus!=='ready'} aria-pressed={isWishlisted(product.id)} aria-label={isWishlisted(product.id) ? 'Quitar de favoritos' : 'Guardar en favoritos'} onClick={() => toggleWishlist(product.id)}>
                     <svg width="22" height="22" viewBox="0 0 24 24" fill={isWishlisted(product.id) ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 000-7.78z"/></svg>
@@ -968,9 +969,9 @@ export default function ProductDetail() {
                 <div className="pd-brand-line" style={rv(140)}><p className="pd-house">{product.house}</p>{product.familia && <span className="pd-family-label">{product.familia}</span>}</div>
                 <h1 className="pd-title" style={rv(200)}>{pdCleanName}</h1>
                 <p className="pd-meta" style={rv(260)}>
-                  {[product.ml && `${product.ml} ml`, product.tipo, product.genero].filter(Boolean).join(' · ')}
+                  {formatPresentation(product)}
                 </p>
-                <div className="pd-stock" data-sold={!!product.agotado}><span aria-hidden="true" />{product.agotado ? "Agotado" : "Disponible · Original verificado"}</div>
+                <div className="pd-stock" data-sold={!!product.agotado}><span aria-hidden="true" />{product.agotado ? "Agotado" : "Disponible y de originalidad verificada"}</div>
                 <div className="pd-divider" style={rv(300)}></div>
 
                 {product.precioUSD > 0 && (
@@ -981,13 +982,13 @@ export default function ProductDetail() {
                       </div>
                       <div><div className="pd-price-label">Pago en bolívares</div><strong className="pd-price-bs">{bsLabel}</strong></div>
                     </div>
-                    {!product.agotado && (product._ofertaDelDiaActiva || product.descuento || storePromotion?.count === 1) && <div className="pd-offer-note">{product._ofertaDelDiaActiva ? 'Oferta del día' : storePromotion?.count === 1 ? 'Precio especial' : '−' + product.descuento + '% descuento'} · Solo en divisas</div>}
+                    {!product.agotado && (product._ofertaDelDiaActiva || product.descuento || storePromotion?.count === 1) && <div className="pd-offer-note">{product._ofertaDelDiaActiva ? 'Oferta del día' : storePromotion?.count === 1 ? 'Precio especial' : '−' + product.descuento + '% descuento'} solo en divisas</div>}
                   </div>
                 )}
 
                 {!product.agotado && storePromotion?.count >= 2 && (
                   <Link to={`/promociones/${storePromotion.id}`} className="pd-combo-link">
-                    <span><small>También en combo · Divisas</small><strong>{storePromotion.label}</strong></span><span>Armar combo</span>
+                    <span><small>También en combo en divisas</small><strong>{storePromotion.label}</strong></span><span>Armar combo</span>
                   </Link>
                 )}
 
@@ -1020,7 +1021,7 @@ export default function ProductDetail() {
                               onClick={() => { if (!isActive) navigate(`/tienda/${toSlug(v.house, v.name, v.ml)}`) }}
                             >
                               <span className="pd-size-btn-main">
-                                {v.ml} ml{showTipo ? ` · ${tipoAbbrMap[v.tipo] ?? v.tipo}` : ''}
+                                {v.ml} ml{showTipo ? ` (${tipoAbbrMap[v.tipo] ?? v.tipo})` : ''}
                               </span>
                               <span className="pd-size-btn-sub">
                                 {v.agotado ? 'Agotado' : v.precioUSD > 0 ? `REF: ${v.precioUSD}` : ''}
@@ -1103,7 +1104,7 @@ export default function ProductDetail() {
                   </button>
 
                   <a className="pd-btn-share" style={{textDecoration:'none'}} href={whatsappLink(shareText(shareData),'','')} target="_blank" rel="noopener noreferrer"><WhatsAppIcon/> Compartir por WhatsApp</a>
-                  <p className="pd-trust">Envíos a toda Venezuela · Disponibilidad a confirmar</p>
+                  <p className="pd-trust">Envíos a toda Venezuela. Disponibilidad a confirmar.</p>
                 </div>
 
                 {descripcion && (
@@ -1159,7 +1160,7 @@ export default function ProductDetail() {
               </article>}
               {accords.length > 0 && <article className="pd-olfactory-card pd-olfactory-accords">
                 <h3>Acordes principales</h3>
-                <p className="pd-accord-caption">Intensidad relativa · perfil orientativo</p>
+                <p className="pd-accord-caption">Intensidad relativa, a modo orientativo</p>
                 <div className="pd-accord-list">
                   {accords.map(([nombre,pct],i) => {
                     const label = nombre === 'powder' ? 'atalcado' : nombre

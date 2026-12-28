@@ -10,7 +10,7 @@ const SECTIONS = [
     title: '1. Identificación',
     body: `KiKi Fragancia es una tienda venezolana de perfumería de lujo con sede en CC Todo Tecnología, Local #29, Av. Francisco de Miranda, Los Cortijos, Caracas, Venezuela. Operamos bajo las leyes de la República Bolivariana de Venezuela.
 
-Contacto: @kiki_fragancia (Instagram) · 0414-911-2002 (WhatsApp).`,
+Contacto: @kiki_fragancia (Instagram) o 0414-911-2002 (WhatsApp).`,
   },
   {
     title: '2. Objeto',
@@ -122,7 +122,7 @@ export default function TerminosPage() {
           <header className="terminos-header">
             <h1 className="terminos-title">Términos y condiciones</h1>
             <p>Información sobre tus compras, envíos y privacidad en Kiki Fragancia.</p>
-            <p className="terminos-date">Condiciones comerciales: junio de 2026 · Información de cookies revisada en diciembre de 2026</p>
+            <p className="terminos-date">Condiciones comerciales de junio de 2026. Información de cookies revisada en diciembre de 2026.</p>
           </header>
           <div className="terminos-layout">
             <nav className="terminos-index" aria-label="Contenido de los términos">

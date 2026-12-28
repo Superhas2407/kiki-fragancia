@@ -144,10 +144,10 @@ export default function VitrinaCard({ product, badge = null, ribbon = null, ribb
               aria-label={'Armar combo ' + promotion.name + ': ' + promotion.label + ' en divisas'}
               onClick={e => { e.preventDefault(); e.stopPropagation(); navigate('/promociones/' + promotion.id) }}>
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 3h9l9 9-9 9-9-9z"/><circle cx="7.5" cy="7.5" r="1"/></svg>
-              <span className="vitrina-ticket-copy"><small>COMBO · DIVISAS</small><strong>{promotion.label}</strong></span><span className="vitrina-ticket-arrow" aria-hidden="true">›</span>
+              <span className="vitrina-ticket-copy"><small>COMBO EN DIVISAS</small><strong>{promotion.label}</strong></span><span className="vitrina-ticket-arrow" aria-hidden="true">›</span>
             </button>
           : promotion ? <span className="vitrina-status-chip vitrina-status-chip--special"><span className="vitrina-ticket-copy"><small>PROMO DIVISAS</small><strong>{promotion.label}</strong></span></span>
-          : effectiveDiscount ? <span className="vitrina-status-chip vitrina-status-chip--discount"><span className="vitrina-ticket-copy"><small>DESCUENTO · DIVISAS</small><strong>−{effectiveDiscount}%</strong></span></span>
+          : effectiveDiscount ? <span className="vitrina-status-chip vitrina-status-chip--discount"><span className="vitrina-ticket-copy"><small>DESCUENTO EN DIVISAS</small><strong>−{effectiveDiscount}%</strong></span></span>
           : ribbon || badge ? <span className="vitrina-status-chip vitrina-status-chip--other">{ribbon || badge}</span>
           : product.precioUSD > 0 ? <span className="vitrina-status-chip vitrina-status-chip--divisa"><span className="vitrina-status-divisa-mark" aria-hidden="true">$</span><span>PROMO DIVISA</span></span>
           : null
@@ -229,7 +229,7 @@ export default function VitrinaCard({ product, badge = null, ribbon = null, ribb
             {product.house}
           </span>
           <span className="vitrina-meta">
-            {({'Eau de Parfum': 'EDP', 'Eau de Toilette': 'EDT', 'Eau de Cologne': 'EDC', 'Parfum': 'PDM'})[product.tipo] ?? product.tipo} · {product.ml}ml
+            {({'Eau de Parfum': 'EDP', 'Eau de Toilette': 'EDT', 'Eau de Cologne': 'EDC', 'Parfum': 'PDM'})[product.tipo] ?? product.tipo} de {product.ml} ml
           </span>
         </div>
         <h3 className="vitrina-name">{displayName}</h3>
@@ -260,7 +260,7 @@ export default function VitrinaCard({ product, badge = null, ribbon = null, ribb
             <div className="vitrina-price kf-dual-card-price">
               <div className="vitrina-price-disc-block">
                 {promotion?.count >= 2 && <span className="vitrina-price-context">Precio individual</span>}
-                {!modernPreview && effectiveDiscount && <span className="vitrina-price-badge">−{effectiveDiscount}% · DIVISAS</span>}
+                {!modernPreview && effectiveDiscount && <span className="vitrina-price-badge">−{effectiveDiscount}% EN DIVISAS</span>}
                 <span className="vitrina-price-usd vitrina-price-usd--big">{hasRange ? 'Desde ' : ''}REF: {priceUsd}</span>
                 {priceUsd < minPrice && <del className="kf-price-original">REF: {minPrice}</del>}
                 <span className="kf-secondary-price">{hasRange ? 'Desde ' : ''}{formatBs(minPrice, tasa)}</span>

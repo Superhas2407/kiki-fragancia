@@ -23,9 +23,9 @@ const MEGA_CATS = [
   { label: 'Hombre',    to: '/tienda?genero=Masculino', img: '/silhouettes/mega-hombre.jpeg',    sub: 'Fragancias masculinas'  },
   { label: 'Mujer',     to: '/tienda?genero=Femenino',  img: '/silhouettes/mega-mujer.jpeg',     sub: 'Fragancias femeninas'   },
   { label: 'Unisex',    to: '/tienda?genero=Unisex',    img: '/silhouettes/mega-unisex.jpeg',    sub: 'Para todos'             },
-  { label: 'Árabes',    to: '/tienda?tipo=arabes',      img: '/silhouettes/mega-arabes.jpeg',    sub: 'Oud · Amaderado · Ámbar'},
+  { label: 'Árabes',    to: '/tienda?tipo=arabes',      img: '/silhouettes/mega-arabes.jpeg',    sub: 'Oud, maderas y ámbar'},
   { label: 'Diseñador', to: '/tienda?tipo=disenador',   img: '/silhouettes/mega-disenador.jpeg', sub: 'Marcas de lujo'         },
-  { label: 'Nicho',     to: '/tienda?tipo=nicho',       img: '/silhouettes/mega-nicho.jpeg',     sub: 'Exclusivo · Artesanal'  },
+  { label: 'Nicho',     to: '/tienda?tipo=nicho',       img: '/silhouettes/mega-nicho.jpeg',     sub: 'Exclusivo y artesanal'  },
 ]
 
 const CartIcon = ({ size = 18 }) => (

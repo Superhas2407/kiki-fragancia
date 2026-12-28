@@ -116,7 +116,7 @@ export default function Testimonials() {
                   <div className="testimonial-avatar">{t.initials}</div>
                   <div>
                     <p className="testimonial-name">{t.name}</p>
-                    <p className="testimonial-source">Google Reviews · Kiki Fragancia</p>
+                    <p className="testimonial-source">Reseña de Kiki Fragancia en Google</p>
                   </div>
                 </div>
               </motion.div>

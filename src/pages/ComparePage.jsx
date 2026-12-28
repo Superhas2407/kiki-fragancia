@@ -1,3 +1,4 @@
+import { formatLabels } from '../lib/storefront-copy'
 import {useEffect,useState} from 'react'
 import {Link,useSearchParams} from 'react-router-dom'
 import {Helmet} from 'react-helmet-async'
@@ -19,7 +20,7 @@ import '../components/ProductCompare.css'
 const url=p=>'/tienda/'+toSlug(p.house,p.name,p.ml)
 const notAvailable='Sin información'
 const traits=(p,facet)=>compareTraits(p,facet,acordesByProduct,notesLookup)
-const labels=values=>values.map(t=>t.label).join(' · ')
+const labels=values=>formatLabels(values.map(t=>t.label))
 const strings=v=>Array.isArray(v)?v.filter(x=>typeof x==='string'&&x.trim()):typeof v==='string'?v.split(',').map(x=>x.trim()).filter(Boolean):[]
 function Photo({p}){const src=resolveProductImage(p,320);return <div className="kcmp-photo">{src?<img src={src} alt={p.name} loading="lazy"/>:<CompareIcon/>}</div>}
 function Chips({items}){return items.length?<div className="kcmp-chips">{items.map(t=><span key={t.value}>{t.label}</span>)}</div>:<span className="kcmp-missing">{notAvailable}</span>}
@@ -85,12 +86,12 @@ export default function ComparePage(){
   const available=selected.filter(p=>!p.agotado).length
   return <><Helmet><title>Comparar perfumes | Kiki Fragancia</title><meta name="robots" content="noindex,follow"/></Helmet><main className="kcmp-page kcmp-editorial">
     <Link className="kcmp-back" to={compareUrl(ids,'/tienda')}>← Volver al catálogo</Link>
-    <header className="kcmp-heading"><div><h1>Comparar fragancias</h1>{selected.length>0?<p>{selected.length} {selected.length===1?'fragancia seleccionada':'fragancias seleccionadas'} · {available} {available===1?'disponible':'disponibles'}</p>:<p>Elige dos o tres perfumes para descubrir sus diferencias.</p>}</div>{ids.length>0&&<button type="button" className="kcmp-text-button" onClick={()=>{update([]);setQuery('');setPickerOpen(true)}}>Limpiar</button>}</header>
+    <header className="kcmp-heading"><div><h1>Comparar fragancias</h1>{selected.length>0?<p>{selected.length} {selected.length===1?'fragancia seleccionada':'fragancias seleccionadas'}; {available} {available===1?'está disponible':'están disponibles'}</p>:<p>Elige dos o tres perfumes para descubrir sus diferencias.</p>}</div>{ids.length>0&&<button type="button" className="kcmp-text-button" onClick={()=>{update([]);setQuery('');setPickerOpen(true)}}>Limpiar</button>}</header>
     {ids.length>selected.length&&<div className="kcmp-notice">Algunas fragancias ya no están disponibles en el catálogo. <button type="button" onClick={()=>update(selected.map(p=>String(p.id)))}>Quitar referencias no encontradas</button></div>}
     {ids.length<COMPARE_LIMIT&&<div className="kcmp-picker">
       {selected.length>0&&!pickerOpen?<button type="button" className="kcmp-add-trigger" onClick={()=>setPickerOpen(true)}><span aria-hidden="true">+</span> Añadir fragancia <small>{selected.length}/{COMPARE_LIMIT}</small></button>:<>
       <div className="kcmp-picker-title"><label htmlFor="kcmp-search">{selected.length?'Añadir otra fragancia':'Selecciona tus fragancias'}</label>{selected.length>0&&<button type="button" className="kcmp-text-button" onClick={()=>{setPickerOpen(false);setQuery('')}}>Cerrar</button>}</div><input id="kcmp-search" type="search" value={query} maxLength={100} placeholder="Buscar por nombre o marca" onChange={e=>setQuery(e.target.value)}/>
-      {query.trim()&&<div className="kcmp-results">{results.length?results.map(p=><button type="button" key={p.id} onClick={()=>add(p.id)}><Photo p={p}/><span><strong>{p.name}</strong><small>{p.house}{p.ml?' · '+p.ml+' ml':''}</small></span><b aria-hidden="true">+</b></button>):<p>No encontramos coincidencias nuevas.</p>}</div>}</>}
+      {query.trim()&&<div className="kcmp-results">{results.length?results.map(p=><button type="button" key={p.id} onClick={()=>add(p.id)}><Photo p={p}/><span><strong>{p.name}</strong><small>{p.house}{p.ml?' ('+p.ml+' ml)':''}</small></span><b aria-hidden="true">+</b></button>):<p>No encontramos coincidencias nuevas.</p>}</div>}</>}
     </div>}
     {!selected.length?<div className="kcmp-empty"><CompareIcon/><h2>Elige tus fragancias</h2><p>Busca por marca o nombre, o selecciona perfumes directamente en la tienda.</p><Link className="kcmp-primary" to="/tienda">Explorar catálogo</Link></div>:<>
       {selected.length===1&&<p className="kcmp-notice">Añade otra fragancia para comparar sus características.</p>}

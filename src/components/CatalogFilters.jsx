@@ -92,7 +92,7 @@ export function CatalogFilterPanel({mobile=false,pool,discoveryPool,discovery,on
   },[pool,selectedMarcas])
   const types=TYPES.map(([value,label])=>({label,value,count:pool.filter(p=>p.tipo===value).length})).filter(o=>o.count||selectedTipos.includes(o.value))
   return <div className={'kf-filter-panel'+(mobile?' kf-filter-panel-mobile':'')}>
-    {!mobile&&<header className="kf-filter-heading"><div><h2><CatalogIcon name="filter" size={21}/>Filtros</h2><p>{resultCount} fragancias{filterCount?' · '+filterCount+' filtros':''}</p></div>{hasFilters&&<button type="button" onClick={clearFilters}>Limpiar</button>}</header>}
+    {!mobile&&<header className="kf-filter-heading"><div><h2><CatalogIcon name="filter" size={21}/>Filtros</h2><p>{resultCount} fragancias{filterCount?' con '+filterCount+(filterCount===1?' filtro':' filtros'):''}</p></div>{hasFilters&&<button type="button" onClick={clearFilters}>Limpiar</button>}</header>}
     <div className="kf-filter-body">
       <Section title="Género" count={urlGenero?1:0} defaultOpen={!mobile}>
         <div className="kf-filter-pills">{GENDERS.map(o=><Pill key={o.value} label={o.label} active={(urlGenero||'')===o.value} onClick={()=>setParam('genero',o.value||null)}/>)}</div>

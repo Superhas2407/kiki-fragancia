@@ -1,3 +1,4 @@
+import { formatPresentation } from '../lib/storefront-copy'
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useIndexProducts } from '../context/SanityProductsContext'
@@ -83,7 +84,7 @@ export default function OfertaDelDia() {
           <div className="odd-info">
             <p className="odd-house">{product.house}</p>
             <h2 className="odd-name">{product.name}</h2>
-            <p className="odd-sub">{product.ml ? `${product.ml}ml` : ''}{product.familia ? ` · ${product.familia}` : ''}{product.genero ? ` · ${product.genero}` : ''}</p>
+            <p className="odd-sub">{formatPresentation(product, { useFamily: true })}</p>
             <div className="odd-price-row">
               {precioOriginal && <span className="odd-price-original">{precioOriginal}</span>}
               <span className="odd-price">{precio}</span><span className="odd-dual-bs">{precioBs}</span>

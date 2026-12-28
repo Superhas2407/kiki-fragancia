@@ -26,7 +26,7 @@ function ProductTile({product,detail,onRemove,disabled}){
   const src=resolveProductImage(product,320),url='/tienda/'+toSlug(product.house,product.name,product.ml)
   return <article className="kf-account-product">
     <Link to={url} className="kf-account-product-photo">{src?<img src={src} alt={product.name} loading="lazy"/>:<span>{product.house}</span>}</Link>
-    <div className="kf-account-product-copy"><span>{product.house}{product.ml?' · '+product.ml+' ml':''}</span><Link to={url}>{product.name}</Link>
+    <div className="kf-account-product-copy"><span>{product.house}{product.ml?' ('+product.ml+' ml)':''}</span><Link to={url}>{product.name}</Link>
     {product.agotado&&<small>Agotado</small>}{detail&&<small>{detail}</small>}
     {onRemove&&<button type="button" disabled={disabled} onClick={onRemove}>Quitar de favoritos</button>}</div>
   </article>

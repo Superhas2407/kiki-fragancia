@@ -108,7 +108,7 @@ export default function CartDrawer() {
                 </Link>
                 <div className="kf-cart-item">
                   <div className="kf-cart-item-top">
-                    <div><small>{item.house}{item.ml ? ' · ' + item.ml + ' ml' : ''}</small><Link to={`/tienda/${slug}`} onClick={close}>{item.name}</Link></div>
+                    <div><small>{item.house}{item.ml ? ' (' + item.ml + ' ml)' : ''}</small><Link to={`/tienda/${slug}`} onClick={close}>{item.name}</Link></div>
                     <button className="kf-cart-icon kf-cart-trash" onClick={() => removeItem(item.id)} aria-label={'Eliminar ' + item.name}><TrashIcon /></button>
                   </div>
                   {item.contactState!=='available' && <span className="kf-cart-status">{stockText(item)}</span>}
@@ -130,7 +130,7 @@ export default function CartDrawer() {
       {!!items.length && <footer className="kf-cart-footer">
         {pricing.applied.length > 0 && <div className="kf-cart-saving">
           <div><strong>Promociones aplicadas</strong><span>Ahorras ${pricing.savings}</span></div>
-          <ul>{pricing.applied.map((p,i) => <li key={p.id + '-' + i}>{p.label} · {p.count} por ${p.price}{p.count > 1 && <small style={{display:'block'}}>{p.products.map(id=>nameById.get(String(id))).filter(Boolean).join(' + ')}</small>}</li>)}</ul>
+          <ul>{pricing.applied.map((p,i) => <li key={p.id + '-' + i}>{p.label}: {p.count} por ${p.price}{p.count > 1 && <small style={{display:'block'}}>{p.products.map(id=>nameById.get(String(id))).filter(Boolean).join(' + ')}</small>}</li>)}</ul>
         </div>}
         {hasComboItems && <p className="kf-cart-footnote">Cada combo requiere modelos distintos. Las unidades que no completen otro combo conservan su precio individual.</p>}
         {pricing.savings > 0 && <div className="kf-cart-subtotal"><span>Subtotal individual</span><span>REF {pricing.subtotal}</span></div>}

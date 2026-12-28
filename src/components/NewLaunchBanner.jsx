@@ -74,7 +74,7 @@ export default function NewLaunchBanner() {
 
           <div className="nlb-content">
             <h2 className="nlb-title">Nuevos en<br />KiKi Fragancia</h2>
-            <p className="nlb-name">{launch.house.toUpperCase()} · {launch.name.toUpperCase()}</p>
+            <p className="nlb-name">{launch.name.toUpperCase()} DE {launch.house.toUpperCase()}</p>
             <div className="nlb-ctas">
               <Link to={`/tienda/${launch.slug}`} className="nlb-btn-primary">
                 Compra ahora

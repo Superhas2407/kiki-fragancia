@@ -13,7 +13,7 @@ function MobileTicker({ showPromos = false }) {
         <span>Originales verificadas</span><span className="ann-mobile-dot">✦</span>
       </span>)}
     </span>
-    <span className="ann-mobile-static">{showPromos ? 'Ver promociones' : 'Envíos a Venezuela · Originales verificadas'}</span>
+    <span className="ann-mobile-static">{showPromos ? 'Ver promociones' : 'Envíos a Venezuela de fragancias originales verificadas'}</span>
   </>
 }
 
@@ -49,7 +49,7 @@ export default function AnnouncementBar() {
           <div className="ann-marquee-track">
             {[0, 1, 2, 3, 4, 5].map(i => (
               <div key={i} className="ann-marquee-content" aria-hidden={i > 0}>
-                {promotions.length > 0 && <><Link to="/promociones" className="ann-label" tabIndex={i === 0 ? 0 : -1}>Promociones en Kiki · Ver promos</Link><span className="ann-dot">✦</span></>}
+                {promotions.length > 0 && <><Link to="/promociones" className="ann-label" tabIndex={i === 0 ? 0 : -1}>Ver promociones en Kiki</Link><span className="ann-dot">✦</span></>}
                 <span className="ann-label">Envíos en Venezuela</span>
                 <span className="ann-dot">✦</span>
                 <span className="ann-label">Originales Verificadas</span>

@@ -43,7 +43,7 @@ function FeaturedCard({ product }) {
     </Link>
     <button type="button" className="kf-featured-heart" aria-label={saved ? 'Quitar de favoritos' : 'Guardar en favoritos'} aria-pressed={saved} disabled={busy || status !== 'ready'} onClick={() => toggle(product.id)}><Heart/></button>
     <div className="kf-featured-product-copy">
-      <span className="kf-featured-brand">{product.house}{product.ml ? ` · ${product.ml} ml` : ''}</span>
+      <span className="kf-featured-brand">{product.house}{product.ml ? ` (${product.ml} ml)` : ''}</span>
       <Link className="kf-featured-product-name" to={productUrl(product)}>{product.name}</Link>
       <PriceTag product={product}/>
       <button className="kf-featured-add" type="button" onClick={() => { addItem(product); setAdded(true) }} aria-label={`Agregar ${product.name} al carrito`}>{added ? 'Agregado ✓' : 'Agregar al carrito'}<span aria-hidden="true">+</span></button>

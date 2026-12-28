@@ -1,3 +1,4 @@
+import { genderPhrase } from '../lib/storefront-copy'
 import { useState, useMemo, useEffect, useRef, Component } from 'react'
 import {createPortal} from 'react-dom'
 import { Link, useSearchParams, useNavigate } from 'react-router-dom'
@@ -239,10 +240,9 @@ export default function Tienda() {
 
   const LABEL_MAP   = { Masculino: 'Hombre', Femenino: 'Mujer', Unisex: 'Unisex' }
   const TIPO_MAP    = { arabes: 'Árabes', disenador: 'Diseñador', nicho: 'Nicho' }
-  const sectionTitle = [
-    urlTipo   ? TIPO_MAP[urlTipo]     : null,
-    urlGenero ? LABEL_MAP[urlGenero]  : null,
-  ].filter(Boolean).join(' · ') || 'Fragancias'
+  const sectionTitle = TIPO_MAP[urlTipo] && LABEL_MAP[urlGenero]
+    ? ({ arabes: 'Fragancias árabes', disenador: 'Fragancias de diseñador', nicho: 'Fragancias de nicho' })[urlTipo] + ' ' + genderPhrase(urlGenero)
+    : TIPO_MAP[urlTipo] || LABEL_MAP[urlGenero] || 'Fragancias'
 
   const panelProps = {pool:basePool,discoveryPool:contextPool,discovery,onToggleDiscovery:toggleDiscovery,selectedMarcas,toggleMarca,selectedTipos,toggleTipo,urlGenero,urlTipo,urlColeccion,setParam,priceRange,priceBounds,setPriceRange:handlePriceChange,stock,setStock,promos:soloPromociones,togglePromos,hasFilters,clearFilters,filterCount:activeFilterCount,resultCount:filtered.length}
   const activeChips=[...basicChips,...Object.entries(discovery).flatMap(([key,values])=>values.map(value=>({key:key+':'+value,label:key==='familia'?FAMILIES.find(f=>f[0]===value)?.[1]||value:key==='volumen'?value+' ml':value,onRemove:()=>toggleDiscovery(key,value)})))]
@@ -330,7 +330,7 @@ export default function Tienda() {
 
               <div className="tienda-main-pad">
                 <CatalogToolbar query={searchQuery} setQuery={setSearchQuery} sort={sortBy} setSort={setSortBy} count={filtered.length} activeCount={activeFilterCount} onOpen={()=>setDrawerOpen(true)} stock={stock} setStock={setStock} promos={soloPromociones} togglePromos={togglePromos} discovery={discovery} onToggleDiscovery={toggleDiscovery}/>
-                <div className="kf-catalog-help">{soloPromociones&&<span>Combos seleccionados · Pago en divisas</span>}<Link to="/promociones">Ver promociones</Link><a href="https://wa.me/584149112002?text=Hola%2C%20me%20gustar%C3%ADa%20asesor%C3%ADa%20para%20elegir%20una%20fragancia" target="_blank" rel="noopener noreferrer">Asesoría por WhatsApp</a></div>
+                <div className="kf-catalog-help">{soloPromociones&&<span>Combos seleccionados con pago en divisas</span>}<Link to="/promociones">Ver promociones</Link><a href="https://wa.me/584149112002?text=Hola%2C%20me%20gustar%C3%ADa%20asesor%C3%ADa%20para%20elegir%20una%20fragancia" target="_blank" rel="noopener noreferrer">Asesoría por WhatsApp</a></div>
               </div>
 
               {/* Banner colección activa */}
