@@ -19118,7 +19118,8 @@ export const products = [
     ],
     "ml": 100,
     "precioUSD": 230,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "agotado": true
   },
   {
     "id": 670,

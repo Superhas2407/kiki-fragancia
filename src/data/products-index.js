@@ -5577,6 +5577,31 @@ export const products = [
     "ml": 100,
     "precioUSD": 70,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-071a8d4cf06a19584f3c719cb36d2aec2819adbf-3024x4032-webp",
+        "_type": "reference"
+      }
+    },
+    "acordes": [
+      {
+        "label": "cálido especiado",
+        "pct": 30
+      },
+      {
+        "label": "cítrico",
+        "pct": 25
+      },
+      {
+        "label": "amaderado",
+        "pct": 35
+      },
+      {
+        "label": "ámbar",
+        "pct": 15
+      }
+    ],
     "agotado": true
   },
   {
@@ -5589,7 +5614,28 @@ export const products = [
     "genero": "Femenino",
     "ml": 80,
     "precioUSD": 195,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-86007114a70e38a424407deef763deb5b2728a6c-397x707-png",
+        "_type": "reference"
+      }
+    },
+    "acordes": [
+      {
+        "label": "floral",
+        "pct": 90
+      },
+      {
+        "label": "avainillado",
+        "pct": 80
+      },
+      {
+        "label": "fresco",
+        "pct": 65
+      }
+    ]
   },
   {
     "id": 445,
@@ -5653,6 +5699,27 @@ export const products = [
     "ml": 80,
     "precioUSD": 140,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-aac1a34bdeb363e7d3cbb639722a37601aa15be6-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
+    "acordes": [
+      {
+        "label": "floral",
+        "pct": 80
+      },
+      {
+        "label": "frutal",
+        "pct": 60
+      },
+      {
+        "label": "amaderado",
+        "pct": 40
+      }
+    ],
     "agotado": true
   },
   {
@@ -5665,7 +5732,28 @@ export const products = [
     "genero": "Femenino",
     "ml": 80,
     "precioUSD": 195,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-5affa862ec75aa7d8369e4723f363215ac9d7218-1086x1448-png",
+        "_type": "reference"
+      }
+    },
+    "acordes": [
+      {
+        "label": "avainillado",
+        "pct": 80
+      },
+      {
+        "label": "dulce",
+        "pct": 50
+      },
+      {
+        "label": "floral",
+        "pct": 30
+      }
+    ]
   },
   {
     "id": 451,
@@ -5678,6 +5766,27 @@ export const products = [
     "ml": 100,
     "precioUSD": 90,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-4dd24c1c71a0cdd5b73d9a93a928b3e274ef2b5f-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
+    "acordes": [
+      {
+        "label": "cítrico",
+        "pct": 90
+      },
+      {
+        "label": "amaderado",
+        "pct": 50
+      },
+      {
+        "label": "fresco",
+        "pct": 30
+      }
+    ],
     "agotado": true
   },
   {
@@ -5691,6 +5800,27 @@ export const products = [
     "ml": 100,
     "precioUSD": 165,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-7befb3f6ada53af60f2e90cfc277c82f08a686b8-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
+    "acordes": [
+      {
+        "label": "marino",
+        "pct": 70
+      },
+      {
+        "label": "amaderado",
+        "pct": 50
+      },
+      {
+        "label": "acuático",
+        "pct": 30
+      }
+    ],
     "agotado": true
   },
   {
@@ -5704,6 +5834,27 @@ export const products = [
     "ml": 100,
     "precioUSD": 95,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-abd390edc4c5c67a0d384b987b3f0ac179cd2cb1-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
+    "acordes": [
+      {
+        "label": "frutal",
+        "pct": 80
+      },
+      {
+        "label": "floral",
+        "pct": 50
+      },
+      {
+        "label": "verde",
+        "pct": 40
+      }
+    ],
     "agotado": true
   },
   {
@@ -5716,7 +5867,28 @@ export const products = [
     "genero": "Masculino",
     "ml": 125,
     "precioUSD": 80,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-5b6dba256449a815a13df25a4b1f755d12ceff75-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
+    "acordes": [
+      {
+        "label": "cítrico",
+        "pct": 85
+      },
+      {
+        "label": "frutal",
+        "pct": 50
+      },
+      {
+        "label": "cálido especiado",
+        "pct": 35
+      }
+    ]
   },
   {
     "id": 455,
@@ -5729,6 +5901,27 @@ export const products = [
     "ml": 125,
     "precioUSD": 130,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-35352906560ad339f23dc5ffb29c2184afd0c6ac-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
+    "acordes": [
+      {
+        "label": "aromático",
+        "pct": 85
+      },
+      {
+        "label": "avainillado",
+        "pct": 55
+      },
+      {
+        "label": "fresco",
+        "pct": 35
+      }
+    ],
     "agotado": true
   },
   {
@@ -5741,7 +5934,32 @@ export const products = [
     "genero": "Masculino",
     "ml": 100,
     "precioUSD": 80,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-69b2daecc31f62651cbc9a11c00ab264fe49bbb5-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
+    "acordes": [
+      {
+        "label": "cítrico",
+        "pct": 85
+      },
+      {
+        "label": "aromático",
+        "pct": 65
+      },
+      {
+        "label": "fresco",
+        "pct": 45
+      },
+      {
+        "label": "floral",
+        "pct": 25
+      }
+    ]
   },
   {
     "id": 457,
@@ -5753,7 +5971,28 @@ export const products = [
     "genero": "Masculino",
     "ml": 100,
     "precioUSD": 75,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-da49d9dfcf572c438d80746eadec88109eac60eb-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
+    "acordes": [
+      {
+        "label": "aromático",
+        "pct": 75
+      },
+      {
+        "label": "powder",
+        "pct": 55
+      },
+      {
+        "label": "terroso",
+        "pct": 35
+      }
+    ]
   },
   {
     "id": 458,
@@ -5766,6 +6005,31 @@ export const products = [
     "ml": 100,
     "precioUSD": 270,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-34fb3d9e4f899899fb3e4fa646343fdeacf8d2f4-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
+    "acordes": [
+      {
+        "label": "cuero",
+        "pct": 85
+      },
+      {
+        "label": "cálido especiado",
+        "pct": 55
+      },
+      {
+        "label": "ámbar",
+        "pct": 45
+      },
+      {
+        "label": "ahumado",
+        "pct": 25
+      }
+    ],
     "agotado": true
   },
   {
@@ -5778,7 +6042,28 @@ export const products = [
     "genero": "Femenino",
     "ml": 75,
     "precioUSD": 40,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-aa1faa1c182e0414246567743c76008948f0b3e0-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
+    "acordes": [
+      {
+        "label": "cítrico",
+        "pct": 85
+      },
+      {
+        "label": "floral",
+        "pct": 50
+      },
+      {
+        "label": "frutal",
+        "pct": 35
+      }
+    ]
   },
   {
     "id": 461,
@@ -5790,7 +6075,28 @@ export const products = [
     "genero": "Femenino",
     "ml": 100,
     "precioUSD": 45,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-4d038f62e918ef7bebea75e4d321ccb1c223945c-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
+    "acordes": [
+      {
+        "label": "dulce",
+        "pct": 85
+      },
+      {
+        "label": "ámbar",
+        "pct": 55
+      },
+      {
+        "label": "floral",
+        "pct": 35
+      }
+    ]
   },
   {
     "id": 462,
@@ -5802,7 +6108,28 @@ export const products = [
     "genero": "Femenino",
     "ml": 80,
     "precioUSD": 70,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-0836f238415788bdd8c206b0271ef0f4a886edbc-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
+    "acordes": [
+      {
+        "label": "powder",
+        "pct": 55
+      },
+      {
+        "label": "floral",
+        "pct": 35
+      },
+      {
+        "label": "frutal",
+        "pct": 25
+      }
+    ]
   },
   {
     "id": 463,
@@ -5814,7 +6141,28 @@ export const products = [
     "genero": "Femenino",
     "ml": 100,
     "precioUSD": 50,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-b0dbea278a7511190701a3acd42556b09c1b35c7-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
+    "acordes": [
+      {
+        "label": "floral",
+        "pct": 85
+      },
+      {
+        "label": "floral",
+        "pct": 65
+      },
+      {
+        "label": "powder",
+        "pct": 45
+      }
+    ]
   },
   {
     "id": 464,
@@ -5826,7 +6174,28 @@ export const products = [
     "genero": "Unisex",
     "ml": 100,
     "precioUSD": 60,
-    "categoria": "arabes"
+    "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-4f749bbac742ffb8df497f1606323f05c9802d3b-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
+    "acordes": [
+      {
+        "label": "cítrico",
+        "pct": 85
+      },
+      {
+        "label": "avainillado",
+        "pct": 55
+      },
+      {
+        "label": "fresco",
+        "pct": 35
+      }
+    ]
   },
   {
     "id": 465,
@@ -5839,6 +6208,27 @@ export const products = [
     "ml": 100,
     "precioUSD": 60,
     "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-d8b15a82e2141ff40780a7b5b99a377a743bf210-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
+    "acordes": [
+      {
+        "label": "frutal",
+        "pct": 85
+      },
+      {
+        "label": "dulce",
+        "pct": 55
+      },
+      {
+        "label": "cítrico",
+        "pct": 35
+      }
+    ],
     "agotado": true
   },
   {
@@ -5851,7 +6241,28 @@ export const products = [
     "genero": "Femenino",
     "ml": 75,
     "precioUSD": 55,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-dfb54f4058227d5379570e0177daf8c0b8ad1ccb-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
+    "acordes": [
+      {
+        "label": "floral",
+        "pct": 85
+      },
+      {
+        "label": "amaderado",
+        "pct": 55
+      },
+      {
+        "label": "verde",
+        "pct": 35
+      }
+    ]
   },
   {
     "id": 467,
@@ -5863,7 +6274,28 @@ export const products = [
     "genero": "Femenino",
     "ml": 100,
     "precioUSD": 40,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-af7cf1d6ec000647bd73e00a3a58b562c3c34b22-3264x4352-jpg",
+        "_type": "reference"
+      }
+    },
+    "acordes": [
+      {
+        "label": "avainillado",
+        "pct": 80
+      },
+      {
+        "label": "powder",
+        "pct": 55
+      },
+      {
+        "label": "floral",
+        "pct": 35
+      }
+    ]
   },
   {
     "id": 468,
@@ -5875,7 +6307,28 @@ export const products = [
     "genero": "Femenino",
     "ml": 100,
     "precioUSD": 40,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-f8346eb08a18aeaa7ccbcbee32b36dbae2ed0933-1536x2048-jpg",
+        "_type": "reference"
+      }
+    },
+    "acordes": [
+      {
+        "label": "dulce",
+        "pct": 85
+      },
+      {
+        "label": "amaderado",
+        "pct": 55
+      },
+      {
+        "label": "frutal",
+        "pct": 45
+      }
+    ]
   },
   {
     "id": 469,
@@ -5888,6 +6341,31 @@ export const products = [
     "ml": 100,
     "precioUSD": 25,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-f4a6881b3eb5251f7e1dc6df94f39171ec4f0de7-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
+    "acordes": [
+      {
+        "label": "dulce",
+        "pct": 95
+      },
+      {
+        "label": "avainillado",
+        "pct": 75
+      },
+      {
+        "label": "powder",
+        "pct": 55
+      },
+      {
+        "label": "cítrico",
+        "pct": 35
+      }
+    ],
     "agotado": true
   },
   {
@@ -5900,7 +6378,28 @@ export const products = [
     "genero": "Femenino",
     "ml": 80,
     "precioUSD": 30,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-5fe33d259378b9c28a10d7a1ad383bfa8310d259-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
+    "acordes": [
+      {
+        "label": "floral",
+        "pct": 85
+      },
+      {
+        "label": "cítrico",
+        "pct": 55
+      },
+      {
+        "label": "dulce",
+        "pct": 35
+      }
+    ]
   },
   {
     "id": 471,
@@ -5913,6 +6412,13 @@ export const products = [
     "ml": 100,
     "precioUSD": 30,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-d972e315939ffb3bc8931cb15d48c4301cb18c43-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -5926,6 +6432,13 @@ export const products = [
     "ml": 80,
     "precioUSD": 30,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-45519eb9174b32fe0c0acd373abdbf63284fa006-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -5939,6 +6452,13 @@ export const products = [
     "ml": 80,
     "precioUSD": 30,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-ff6751a337ef7624399d402af968710cdc6b5222-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -5951,7 +6471,14 @@ export const products = [
     "genero": "Femenino",
     "ml": 80,
     "precioUSD": 30,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-8eaa80bf5baf8af1d9ecf8274dab61d9003b5b7a-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 475,
@@ -5963,7 +6490,14 @@ export const products = [
     "genero": "Unisex",
     "ml": 120,
     "precioUSD": 140,
-    "categoria": "nicho"
+    "categoria": "nicho",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-1d585d28fc1d3b28569ac2773b0ee6602c5867b6-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 476,
@@ -5976,6 +6510,13 @@ export const products = [
     "ml": 100,
     "precioUSD": 60,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-205912890e24e0e135995acd157d9c8f239c1cf6-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -5989,6 +6530,13 @@ export const products = [
     "ml": 100,
     "precioUSD": 100,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-7a623fbf81dd5cb1c868a9fbee8ebd7beeb05db0-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -6002,6 +6550,13 @@ export const products = [
     "ml": 100,
     "precioUSD": 180,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-bc65e352c393656e39def0697953f450779841c9-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -6015,6 +6570,13 @@ export const products = [
     "ml": 75,
     "precioUSD": 35,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-952a1bb4ceb40890edf29138d2ba42ff0e7e6c5d-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -6028,6 +6590,13 @@ export const products = [
     "ml": 200,
     "precioUSD": 85,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-9b9effeab8336f806090ac6ade52250f99d3debf-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -6040,7 +6609,14 @@ export const products = [
     "genero": "Masculino",
     "ml": 100,
     "precioUSD": 50,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-f8b2a3d3c022b7dc65dbb27c030ebf9c1987788b-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 482,
@@ -6053,6 +6629,13 @@ export const products = [
     "ml": 125,
     "precioUSD": 30,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-ae63177f1e40b226cf7e8f27f18c55d4b203b92d-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -6066,6 +6649,13 @@ export const products = [
     "ml": 125,
     "precioUSD": 50,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-745fe5fbe1f400c8b20c9524f30b1e7210b66c3a-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -6079,6 +6669,13 @@ export const products = [
     "ml": 100,
     "precioUSD": 35,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-903067eb0d09998c1457b61b3d110f3abe7fc590-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "variantIds": [
       485
     ]
@@ -6094,6 +6691,13 @@ export const products = [
     "ml": 200,
     "precioUSD": 45,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-ca983470a1a7f55f461dee8c996907f0726755e3-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "variantIds": [
       484
     ],
@@ -6109,7 +6713,14 @@ export const products = [
     "genero": "Masculino",
     "ml": 100,
     "precioUSD": 50,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-ec7d105947336f25952b56c4ab8154a251d7cfbf-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 487,
@@ -6122,6 +6733,13 @@ export const products = [
     "ml": 100,
     "precioUSD": 50,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-4e0e0a9a8921ae80e11918d0c83258a95dfda322-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "variantIds": [
       521
     ]
@@ -6137,6 +6755,13 @@ export const products = [
     "ml": 90,
     "precioUSD": 25,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-01e5987abff2fc2f4fa1777f724ac0b317228e18-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -6149,7 +6774,14 @@ export const products = [
     "genero": "Masculino",
     "ml": 100,
     "precioUSD": 75,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-26df6e4c4e5f8eb4be9aa2e6efcc17c022b079b9-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 490,
@@ -6162,6 +6794,13 @@ export const products = [
     "ml": 100,
     "precioUSD": 115,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-1e58ee0111fa65fc07da78ee7759ec2ed8d4151e-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -6175,6 +6814,13 @@ export const products = [
     "ml": 100,
     "precioUSD": 65,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-14d973f7cb394b7790fd0006e9a7087602550eff-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -6187,7 +6833,14 @@ export const products = [
     "genero": "Femenino",
     "ml": 80,
     "precioUSD": 180,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-2093a279db8270842147e1fe4a89c1355017e2fa-1086x1448-png",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 493,
@@ -6199,7 +6852,14 @@ export const products = [
     "genero": "Femenino",
     "ml": 80,
     "precioUSD": 195,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-4e91d625d50bbb86e532a7e460e24ee3e4043328-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 494,
@@ -6212,6 +6872,13 @@ export const products = [
     "ml": 150,
     "precioUSD": 160,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-3679e42d269d002e2b361a06662a9030f3828adb-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -6224,7 +6891,14 @@ export const products = [
     "genero": "Femenino",
     "ml": 100,
     "precioUSD": 125,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-7212550ac00670fece4c3c22f2b6fbeb5170871a-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 496,
@@ -6236,7 +6910,14 @@ export const products = [
     "genero": "Femenino",
     "ml": 100,
     "precioUSD": 150,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-6ffd8c8aec14bc44434e44d7b6911cf648cf554b-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 497,
@@ -6249,6 +6930,13 @@ export const products = [
     "ml": 100,
     "precioUSD": 150,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-182b4d0858897da754f63c3d6978d8e26afe4272-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -6261,7 +6949,14 @@ export const products = [
     "genero": "Femenino",
     "ml": 100,
     "precioUSD": 65,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-1fa8f3b2f526294816184120feae57ab061afcfd-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 499,
@@ -6274,6 +6969,13 @@ export const products = [
     "ml": 100,
     "precioUSD": 140,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-e16e83390d52ddf4a57c55a33183a989b6ad9365-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -6286,7 +6988,14 @@ export const products = [
     "genero": "Masculino",
     "ml": 100,
     "precioUSD": 145,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-7c89c322780ab7a07d33e38416b2c90fddd8fe22-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 501,
@@ -6298,7 +7007,14 @@ export const products = [
     "genero": "Masculino",
     "ml": 100,
     "precioUSD": 150,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-aa0133f2e3e8ec91a1374625f4c05b0505082691-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 502,
@@ -6310,7 +7026,14 @@ export const products = [
     "genero": "Masculino",
     "ml": 100,
     "precioUSD": 155,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-a05692812a2c39c299309ab9ff5c44583999968e-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 503,
@@ -6323,6 +7046,13 @@ export const products = [
     "ml": 100,
     "precioUSD": 115,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-6c9c5741a87dac0b1e6f67c1b2b9e3fb1bb2d417-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -6336,6 +7066,13 @@ export const products = [
     "ml": 100,
     "precioUSD": 170,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-63e91f2cc1f0684ddf613ff137e13beab8a3b1e4-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -6348,7 +7085,14 @@ export const products = [
     "genero": "Masculino",
     "ml": 100,
     "precioUSD": 160,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-e71f5ea06ce566126bf664f4fdc95e0b7c02e322-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 506,
@@ -6361,6 +7105,13 @@ export const products = [
     "ml": 100,
     "precioUSD": 75,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-da2bcd82db117b7bdeb9f0827383fe32b9fcc46a-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -6374,6 +7125,13 @@ export const products = [
     "ml": 100,
     "precioUSD": 55,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-b1987728f982319d0add7bf72c283eeefbcbf5ef-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -6387,6 +7145,13 @@ export const products = [
     "ml": 100,
     "precioUSD": 110,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-034e75f4ee7e286b6ce5498dc377fce27d46778a-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -6400,6 +7165,13 @@ export const products = [
     "ml": 100,
     "precioUSD": 90,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-50b711463b3b6279fbd0bf24919153c24fdaed86-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -6413,6 +7185,13 @@ export const products = [
     "ml": 125,
     "precioUSD": 90,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-2a03bae6126ae08bea1d80211603a33ee0ee10f9-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -6425,7 +7204,14 @@ export const products = [
     "genero": "Femenino",
     "ml": 125,
     "precioUSD": 90,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-97da6b6f05dd78e6509a21f307e22736719fd6bc-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 512,
@@ -6437,7 +7223,14 @@ export const products = [
     "genero": "Masculino",
     "ml": 125,
     "precioUSD": 90,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-a225bd226b30391cac12684fbedad01c35c38008-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 513,
@@ -6449,7 +7242,14 @@ export const products = [
     "genero": "Masculino",
     "ml": 100,
     "precioUSD": 120,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-3d5cb6f65b872266bfe0a9ec55a132352990181d-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 514,
@@ -6461,7 +7261,14 @@ export const products = [
     "genero": "Femenino",
     "ml": 100,
     "precioUSD": 80,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-f9344b7e1d38c51e80654555254b09f45a661658-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 515,
@@ -6474,6 +7281,13 @@ export const products = [
     "ml": 100,
     "precioUSD": 75,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-5e0d9b8f7bc6f44c72aaafa272da07331c530977-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "variantIds": [
       480
     ]
@@ -6489,6 +7303,13 @@ export const products = [
     "ml": 100,
     "precioUSD": 20,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-6196ee482d3d61ebf96157222c3856cb0c7e8ec8-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -6502,6 +7323,13 @@ export const products = [
     "ml": 100,
     "precioUSD": 20,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-bdd0766dcaf9b8c8a9d19193f3b7c868d48f4ce2-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -6514,7 +7342,14 @@ export const products = [
     "genero": "Masculino",
     "ml": 100,
     "precioUSD": 35,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-30333d8b4bf8f561c5ef539795a8f0f2e6dc5c4f-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 519,
@@ -6526,7 +7361,14 @@ export const products = [
     "genero": "Masculino",
     "ml": 75,
     "precioUSD": 50,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-8d4d30d4e597da87dc5c4082adfebbe82f8d1922-1536x2048-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 520,
@@ -6539,6 +7381,13 @@ export const products = [
     "ml": 200,
     "precioUSD": 45,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-f6520efce65721859776c226c3c4dc4b345c0a21-1536x2048-jpg",
+        "_type": "reference"
+      }
+    },
     "variantIds": [
       404
     ]
@@ -6553,7 +7402,14 @@ export const products = [
     "genero": "Masculino",
     "ml": 200,
     "precioUSD": 65,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-1debb181fa20dcd5bf0ec9ddea4186a09294ea93-1536x2048-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 522,
@@ -6565,7 +7421,14 @@ export const products = [
     "genero": "Masculino",
     "ml": 100,
     "precioUSD": 50,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-df7e33ed6ed77b0ba823ca84e72567f14c383fc0-1536x2048-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 523,
@@ -6578,6 +7441,13 @@ export const products = [
     "ml": 100,
     "precioUSD": 45,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-a8949bf6ce438ce3b41a878997fd4152ffd5ecb8-1536x2048-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -6590,7 +7460,14 @@ export const products = [
     "genero": "Masculino",
     "ml": 125,
     "precioUSD": null,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-583e6955ccec06b84e3c71010f468a95d228ba63-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 525,
@@ -6603,6 +7480,13 @@ export const products = [
     "ml": 200,
     "precioUSD": 55,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-55f077a66b7e06f9e25abe5eeb7d38ca95f42dcb-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -6616,6 +7500,13 @@ export const products = [
     "ml": 100,
     "precioUSD": 35,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-c259ebcadd787fa5687b0fa3890a7fb1393755c3-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -6628,7 +7519,14 @@ export const products = [
     "genero": "Masculino",
     "ml": 100,
     "precioUSD": 45,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-52afad33d7c6ff22ae622b897d2c9a8f085bccb9-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 528,
@@ -6641,6 +7539,13 @@ export const products = [
     "ml": 125,
     "precioUSD": 30,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-27fbd539beea77c635c52843a22e1747376ac585-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -6653,7 +7558,14 @@ export const products = [
     "genero": "Masculino",
     "ml": 125,
     "precioUSD": 55,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-6fbbe9f7a9017afe58d38ff404f004d0aea48024-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 530,
@@ -6665,7 +7577,14 @@ export const products = [
     "genero": "Femenino",
     "ml": 200,
     "precioUSD": 65,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-44aabedd1ae08bfc3aaec9b1962cdd3ad9cdd7c2-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 531,
@@ -6677,7 +7596,14 @@ export const products = [
     "genero": "Femenino",
     "ml": 100,
     "precioUSD": 50,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-00e45bf7e1ce2b0322de11cd2e7806560afc65b1-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 532,
@@ -6689,7 +7615,14 @@ export const products = [
     "genero": "Femenino",
     "ml": 100,
     "precioUSD": 70,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-47ecb31c3e3c74799ecc49c945282e1cd4aed8a4-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 533,
@@ -6701,7 +7634,14 @@ export const products = [
     "genero": "Femenino",
     "ml": 100,
     "precioUSD": 55,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-c0e85c2542398b64750a019f8d7b1d75448cf464-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 534,
@@ -6713,7 +7653,14 @@ export const products = [
     "genero": "Femenino",
     "ml": 200,
     "precioUSD": 55,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-9f04cd46d066a2823385dc47c8d11dbef89550f6-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 535,
@@ -6726,6 +7673,13 @@ export const products = [
     "ml": 100,
     "precioUSD": 95,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-f5f1d2512a89b3b1474e93a057480668dfa1596c-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -6738,7 +7692,14 @@ export const products = [
     "genero": "Femenino",
     "ml": 100,
     "precioUSD": 40,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-aa0dbaa5616dfd6155cdc926097a4c15a6fd8d20-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 537,
@@ -6751,6 +7712,13 @@ export const products = [
     "ml": 75,
     "precioUSD": 40,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-04881707d75baa177faf341e4b04fec4dc18acab-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -6763,7 +7731,14 @@ export const products = [
     "genero": "Femenino",
     "ml": 80,
     "precioUSD": 30,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-cfaa6e5125dc8e40abe4b2b3765da6b5fb5ce9cc-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 539,
@@ -6776,6 +7751,13 @@ export const products = [
     "ml": 80,
     "precioUSD": 25,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-91e8ca47c9db45e0a977dc69d66d4e990fd6c98c-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "variantIds": [
       12
     ],
@@ -6792,6 +7774,13 @@ export const products = [
     "ml": 100,
     "precioUSD": 40,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-cd6b08081d87ee828792493d2ef21256aa71c956-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -6804,7 +7793,14 @@ export const products = [
     "genero": "Unisex",
     "ml": 100,
     "precioUSD": 40,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-c87b132b7228de5e7de052b418c561feb5af0986-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 542,
@@ -6817,6 +7813,13 @@ export const products = [
     "ml": 100,
     "precioUSD": 40,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-88f934c2218c30d234e1f6dbe1104e0c91d26e3b-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -6830,6 +7833,13 @@ export const products = [
     "ml": 100,
     "precioUSD": 35,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-89be84f139d0e173a199652b5506d1ec0621722e-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -6842,7 +7852,14 @@ export const products = [
     "genero": "Femenino",
     "ml": 100,
     "precioUSD": 40,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-6e85abec221dd61f70407681e5d013beda6c9d2d-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 545,
@@ -6854,7 +7871,14 @@ export const products = [
     "genero": "Femenino",
     "ml": 100,
     "precioUSD": 40,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-46c5a24126e7556be907c06993c067e87687ae8b-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 546,
@@ -6867,6 +7891,13 @@ export const products = [
     "ml": 100,
     "precioUSD": 30,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-143190a71c697a49280d3d28b4fd2f941e699fc3-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -6879,7 +7910,14 @@ export const products = [
     "genero": "Femenino",
     "ml": 100,
     "precioUSD": 35,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-bbe7c549d16afde078e9da005450129ae75f3412-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 548,
@@ -6892,6 +7930,13 @@ export const products = [
     "ml": 100,
     "precioUSD": 85,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-27bd74768b4fbe1267e0b25dfadc95cd5a959246-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -6904,7 +7949,14 @@ export const products = [
     "genero": "Masculino",
     "ml": 90,
     "precioUSD": 140,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-2a34cd4db78b51fed6a44b85625e045966b49ab4-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 550,
@@ -6916,7 +7968,14 @@ export const products = [
     "genero": "Masculino",
     "ml": 90,
     "precioUSD": 120,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-39fc7a0428f62c0a9039c06307432f4774972aa4-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 551,
@@ -6928,7 +7987,14 @@ export const products = [
     "genero": "Masculino",
     "ml": 100,
     "precioUSD": 45,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-11b550f9557c241e2433ad3a607c133e48ce8d05-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 552,
@@ -6940,7 +8006,14 @@ export const products = [
     "genero": "Masculino",
     "ml": 100,
     "precioUSD": 45,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-c77de0930f361333d3e21bd647daaa8d8bd26e58-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 553,
@@ -6952,7 +8025,14 @@ export const products = [
     "genero": "Masculino",
     "ml": 100,
     "precioUSD": 45,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-1df012c5d5030cfaff4c9823cf5d7e039542488b-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 554,
@@ -6964,7 +8044,14 @@ export const products = [
     "genero": "Masculino",
     "ml": 100,
     "precioUSD": 60,
-    "categoria": "arabes"
+    "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-9de2f93ec19fbc6260ecb1b0368adf66b4bef0ae-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 555,
@@ -6977,6 +8064,13 @@ export const products = [
     "ml": 100,
     "precioUSD": 60,
     "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-d575e0a077c56b25592b3a85158bcffea1b7978c-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -6989,7 +8083,14 @@ export const products = [
     "genero": "Masculino",
     "ml": 100,
     "precioUSD": 60,
-    "categoria": "arabes"
+    "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-534e5c119aa1f3abfee17ab8fda2943f228c34d4-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 557,
@@ -7001,7 +8102,14 @@ export const products = [
     "genero": "Unisex",
     "ml": 100,
     "precioUSD": 60,
-    "categoria": "arabes"
+    "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-50d2b7eea9d7bcffd36e58ac99c89a198d95bd12-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 558,
@@ -7013,7 +8121,14 @@ export const products = [
     "genero": "Unisex",
     "ml": 100,
     "precioUSD": 45,
-    "categoria": "arabes"
+    "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-7c22a163dd8f51717d0c0071340d9b108ce5202f-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 559,
@@ -7026,6 +8141,13 @@ export const products = [
     "ml": 125,
     "precioUSD": 170,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-eec48069f591c169529b678e483c8c25b6cbb7e0-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -7039,6 +8161,13 @@ export const products = [
     "ml": 100,
     "precioUSD": 45,
     "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-39f29d6597f5a9af2ba8537ea4826df1be0701e8-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -7051,7 +8180,14 @@ export const products = [
     "genero": "Unisex",
     "ml": 100,
     "precioUSD": 55,
-    "categoria": "arabes"
+    "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-b7bb71786b10ea64b71fa34e20f52fb703aa35f5-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 562,
@@ -7064,6 +8200,13 @@ export const products = [
     "ml": 100,
     "precioUSD": 55,
     "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-085530ea3d96027b9619b8d52315f841923aca35-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -7077,6 +8220,13 @@ export const products = [
     "ml": 100,
     "precioUSD": 40,
     "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-223f1a8e3073728c2f7a9621adab97f7bafec2c0-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -7089,7 +8239,14 @@ export const products = [
     "genero": "Masculino",
     "ml": 100,
     "precioUSD": 55,
-    "categoria": "arabes"
+    "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-c327e59d7ede61e982b322c5a950ce968c446944-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 565,
@@ -7102,6 +8259,13 @@ export const products = [
     "ml": 100,
     "precioUSD": 40,
     "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-ac31947f140fe364dfb784b9e70088439518a07d-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -7114,7 +8278,14 @@ export const products = [
     "genero": "Masculino",
     "ml": 75,
     "precioUSD": 65,
-    "categoria": "arabes"
+    "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-72a8bdf9d874b1410f17744a6aa69080946bcaf6-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 567,
@@ -7127,6 +8298,13 @@ export const products = [
     "ml": 100,
     "precioUSD": 50,
     "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-7f2d4822a6ab5bc5a8405f6b884526019bd5638f-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -7139,7 +8317,14 @@ export const products = [
     "genero": "Unisex",
     "ml": 55,
     "precioUSD": 75,
-    "categoria": "arabes"
+    "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-b080e1086c87b6837589c6a63d41bb69c7c35802-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 569,
@@ -7151,7 +8336,14 @@ export const products = [
     "genero": "Unisex",
     "ml": 100,
     "precioUSD": 35,
-    "categoria": "arabes"
+    "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-7e497c8c132492c2411e3a1f19a22e5195a55ed6-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 570,
@@ -7163,7 +8355,14 @@ export const products = [
     "genero": "Unisex",
     "ml": 75,
     "precioUSD": 55,
-    "categoria": "arabes"
+    "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-d970b3ce653678b56d966710e1d50873da5c3221-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 571,
@@ -7175,7 +8374,14 @@ export const products = [
     "genero": "Femenino",
     "ml": 100,
     "precioUSD": 50,
-    "categoria": "arabes"
+    "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-a14c7aea403212f683ffb550a265e5d6fb0afed5-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 572,
@@ -7187,7 +8393,14 @@ export const products = [
     "genero": "Unisex",
     "ml": 100,
     "precioUSD": 50,
-    "categoria": "arabes"
+    "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-cf201c8c4ed22f2780428f45f0e1c9048d7122ad-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 573,
@@ -7199,7 +8412,14 @@ export const products = [
     "genero": "Unisex",
     "ml": 100,
     "precioUSD": 30,
-    "categoria": "arabes"
+    "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-0a1664f6ae9ca06a0b0b13adb976cff64cad20b8-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 574,
@@ -7212,6 +8432,13 @@ export const products = [
     "ml": 105,
     "precioUSD": 40,
     "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-04b1925d38faad5ca1dd01e73f2174a89af6b0f4-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "variantIds": [
       594
     ],
@@ -7227,7 +8454,14 @@ export const products = [
     "genero": "Unisex",
     "ml": 100,
     "precioUSD": 55,
-    "categoria": "arabes"
+    "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-31da50f294d07ff528acac8efa00b8ba473d7f51-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 576,
@@ -7240,6 +8474,13 @@ export const products = [
     "ml": 100,
     "precioUSD": 45,
     "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-038f75b05f6816c5711c7b453da2e248ce58831c-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -7252,7 +8493,14 @@ export const products = [
     "genero": "Unisex",
     "ml": 100,
     "precioUSD": 30,
-    "categoria": "arabes"
+    "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-5ddba2ffa170f7e5acde762464d86a54ddaf5d00-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 578,
@@ -7264,7 +8512,14 @@ export const products = [
     "genero": "Femenino",
     "ml": 100,
     "precioUSD": 90,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-fd9aef84a0aa6e3be10cdb991d00f236c3519a20-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 579,
@@ -7276,7 +8531,14 @@ export const products = [
     "genero": "Masculino",
     "ml": 100,
     "precioUSD": 150,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-b3c4d040af3f4198f7ce17eee8c204db23ac2e38-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 580,
@@ -7288,7 +8550,14 @@ export const products = [
     "genero": "Femenino",
     "ml": 100,
     "precioUSD": 165,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-68a747ffdbf41d986c0204e86ca2de6270108330-1086x1448-png",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 581,
@@ -7301,6 +8570,13 @@ export const products = [
     "ml": 100,
     "precioUSD": 120,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-d7d84f92328e4116c1a5af8c61a30bbf799b8b78-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -7314,6 +8590,13 @@ export const products = [
     "ml": 100,
     "precioUSD": 110,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-ea6c775c1dc1690820078e7feae8fcced41fc6ad-1086x1448-png",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -7339,7 +8622,14 @@ export const products = [
     "genero": "Masculino",
     "ml": 100,
     "precioUSD": 55,
-    "categoria": "arabes"
+    "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-66ae4289e5d65dd6c7413be314e3361d4a749a5f-1086x1448-png",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 585,
@@ -7351,7 +8641,14 @@ export const products = [
     "genero": "Unisex",
     "ml": 120,
     "precioUSD": 75,
-    "categoria": "arabes"
+    "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-8f42b48896127873bd09055cfd70a3df16e84c65-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 586,
@@ -7364,6 +8661,13 @@ export const products = [
     "ml": 100,
     "precioUSD": 70,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-470efa4f9db26ff18cb5073d85e07caa65a8eaff-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "variantIds": [
       284
     ],
@@ -7380,6 +8684,13 @@ export const products = [
     "ml": 100,
     "precioUSD": 25,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-f2aabd6c04f1c6bfb38bd408f63aaf22fcde115e-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -7393,6 +8704,13 @@ export const products = [
     "ml": 100,
     "precioUSD": 25,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-9ec00b9c36b82bbf67bf73ba8606a8980bd17c11-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -7406,6 +8724,13 @@ export const products = [
     "ml": 100,
     "precioUSD": 30,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-814e528f1009125ae11acf6c3991f87402ac076c-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -7419,6 +8744,13 @@ export const products = [
     "ml": 100,
     "precioUSD": 25,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-e1e6c47ada527f5292a51eed9473ca5fc56d972e-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -7432,6 +8764,13 @@ export const products = [
     "ml": 100,
     "precioUSD": 50,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-87f5177b9eab19cc40e6328a16b87230ce8bb2af-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -7444,7 +8783,14 @@ export const products = [
     "genero": "Masculino",
     "ml": 100,
     "precioUSD": 65,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-1018120ab87c879529ce9c5a502a7724264567bb-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 593,
@@ -7457,6 +8803,13 @@ export const products = [
     "ml": 150,
     "precioUSD": 40,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-63e5c31bd3410b20d4123280d1179d17eae9d5bc-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -7470,6 +8823,13 @@ export const products = [
     "ml": 75,
     "precioUSD": 45,
     "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-065c51bf98390f7e8df670e65c7b8420ebfc46fe-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "variantIds": [
       574
     ]
@@ -7485,6 +8845,13 @@ export const products = [
     "ml": 100,
     "precioUSD": 155,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-3b76dae4e87f64632995cb3abba314fa795f2077-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "variantIds": [
       335
     ]
@@ -7499,7 +8866,14 @@ export const products = [
     "genero": "Femenino",
     "ml": 125,
     "precioUSD": 90,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-75d46673738ae6e904ffe419e0c687a4201f7b5e-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 597,
@@ -7511,7 +8885,14 @@ export const products = [
     "genero": "Masculino",
     "ml": 100,
     "precioUSD": 205,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-46f2e504ce36a7b73a1ae93c696f33fdef6ae18b-1086x1448-png",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 598,
@@ -7523,7 +8904,14 @@ export const products = [
     "genero": "Femenino",
     "ml": 100,
     "precioUSD": 65,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-52644ac9f43763fd793c9fff7f065c7858a012dc-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 599,
@@ -7535,7 +8923,14 @@ export const products = [
     "genero": "Femenino",
     "ml": 100,
     "precioUSD": 65,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-f499dd23a33f088d60b64b4667a933d969149d5c-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 600,
@@ -7547,7 +8942,14 @@ export const products = [
     "genero": "Femenino",
     "ml": 100,
     "precioUSD": 95,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-711ea3776397e94bd20a1b69567dc1869cc831bc-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 601,
@@ -7559,7 +8961,14 @@ export const products = [
     "genero": "Femenino",
     "ml": 100,
     "precioUSD": 140,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-e22b5cb91c5020f666e5965644e395f20d0fc18d-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 602,
@@ -7571,7 +8980,14 @@ export const products = [
     "genero": "Femenino",
     "ml": 80,
     "precioUSD": 240,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-0bd2ca9533dac88589410b7a57c83714e8f71336-1086x1448-png",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 603,
@@ -7584,6 +9000,13 @@ export const products = [
     "ml": 100,
     "precioUSD": 110,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-fb7f085dce944c2a0ba0ee331f32f8434429c776-1086x1448-png",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -7597,6 +9020,13 @@ export const products = [
     "ml": 100,
     "precioUSD": 125,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-f0a1da9c1f0ce04a7b3babe5e5a7ee9b7e1800b6-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -7609,7 +9039,14 @@ export const products = [
     "genero": "Masculino",
     "ml": 100,
     "precioUSD": 45,
-    "categoria": "arabes"
+    "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-b5906db041ef9d9d8220ccb4cd8530a43aa4c6b1-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 606,
@@ -7621,7 +9058,14 @@ export const products = [
     "genero": "Femenino",
     "ml": 100,
     "precioUSD": 40,
-    "categoria": "arabes"
+    "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-781030b6ad29e49017bbff00fc03a88ec4ddf8a8-1086x1448-png",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 607,
@@ -7633,7 +9077,14 @@ export const products = [
     "genero": "Femenino",
     "ml": 100,
     "precioUSD": 40,
-    "categoria": "arabes"
+    "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-aaff1ac890b0934ad1ac370c53c2609a5f22f64e-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 608,
@@ -7645,7 +9096,14 @@ export const products = [
     "genero": "Unisex",
     "ml": 100,
     "precioUSD": 25,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-36fdf6ee45a9dd9c041db46dd9fae005b4ffa6e5-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 609,
@@ -7658,6 +9116,13 @@ export const products = [
     "ml": 200,
     "precioUSD": 35,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-bbc7a843e3ccae608810e7bd6d5926f2da725f06-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -7670,7 +9135,14 @@ export const products = [
     "genero": "Femenino",
     "ml": 100,
     "precioUSD": 50,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-42c8f6a1831eb190061ae136f9c6c0ec5995b451-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 611,
@@ -7683,6 +9155,13 @@ export const products = [
     "ml": 100,
     "precioUSD": 55,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-1ae54f998d2bdb1c7dfdc8809bdbf40d96551b6e-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -7695,7 +9174,14 @@ export const products = [
     "genero": "Femenino",
     "ml": 100,
     "precioUSD": 50,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-19b3f1874e8386b0892b5840b00acfc6c66cc15d-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 613,
@@ -7707,7 +9193,14 @@ export const products = [
     "genero": "Femenino",
     "ml": 80,
     "precioUSD": 25,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-562fc04ac6c96514450b732626bade29076d31d3-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 614,
@@ -7720,6 +9213,13 @@ export const products = [
     "ml": 80,
     "precioUSD": 25,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-4f8ba8ad3c02fdf13add13b41d28f7ac5f0f3309-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -7732,7 +9232,14 @@ export const products = [
     "genero": "Femenino",
     "ml": 100,
     "precioUSD": 30,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-4bdfb99fb6793c200b32f2b6fc325ec9aeff02c8-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 616,
@@ -7745,6 +9252,13 @@ export const products = [
     "ml": 100,
     "precioUSD": 30,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-45ad7c7685580ecd67281ee78081f7a21ccfad64-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -7758,6 +9272,13 @@ export const products = [
     "ml": 75,
     "precioUSD": 40,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-337d3ffb1aed377c89726a662dd0596cbf092ea6-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -7770,7 +9291,14 @@ export const products = [
     "genero": "Masculino",
     "ml": 100,
     "precioUSD": 60,
-    "categoria": "arabes"
+    "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-5a7f496c129aea2c7c63df2624603101ee2b4e9d-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 619,
@@ -7783,6 +9311,13 @@ export const products = [
     "ml": 120,
     "precioUSD": 40,
     "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-0be82c906577799b7ac91369343369c37109dbac-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -7795,7 +9330,14 @@ export const products = [
     "genero": "Unisex",
     "ml": 120,
     "precioUSD": 40,
-    "categoria": "arabes"
+    "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-3b433b480e15ead8a6c1962b800f94e249eb8b18-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 621,
@@ -7807,7 +9349,14 @@ export const products = [
     "genero": "Unisex",
     "ml": 100,
     "precioUSD": 50,
-    "categoria": "arabes"
+    "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-3e5ef30260095aad687e55216619e459207a8637-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 622,
@@ -7819,7 +9368,14 @@ export const products = [
     "genero": "Masculino",
     "ml": 100,
     "precioUSD": 45,
-    "categoria": "arabes"
+    "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-15b97c2bad7953edffd7c99aef3bda1e151e395f-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 623,
@@ -7831,7 +9387,14 @@ export const products = [
     "genero": "Femenino",
     "ml": 100,
     "precioUSD": 50,
-    "categoria": "arabes"
+    "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-001e5189263029bc799eaf3820b4337d0ed2f73a-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 624,
@@ -7844,6 +9407,13 @@ export const products = [
     "ml": 80,
     "precioUSD": 150,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-e4943f66343a32b9f0f3629a4aab3a3ac8744dc0-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "agotado": true
   },
   {
@@ -7856,7 +9426,14 @@ export const products = [
     "genero": "Masculino",
     "ml": 75,
     "precioUSD": 40,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-8396aac15408a59fbe838a76e1f40b4ce2c1284b-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 626,
@@ -7868,7 +9445,14 @@ export const products = [
     "genero": "Femenino",
     "ml": 100,
     "precioUSD": 35,
-    "categoria": "arabes"
+    "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-afa0d460c6d51b0bf68a66f2eb3a1a61cb5b1fcb-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 627,
@@ -7880,7 +9464,14 @@ export const products = [
     "genero": "Femenino",
     "ml": 100,
     "precioUSD": 55,
-    "categoria": "arabes"
+    "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-17688f55f34fd711ce896c87447506b5203e79c2-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 628,
@@ -7892,7 +9483,14 @@ export const products = [
     "genero": "Femenino",
     "ml": 100,
     "precioUSD": 45,
-    "categoria": "arabes"
+    "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-4d3a0d8542cd6a39f63c650df7900ac4fbd957f3-1086x1448-png",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 629,
@@ -7904,7 +9502,14 @@ export const products = [
     "genero": "Masculino",
     "ml": 100,
     "precioUSD": 35,
-    "categoria": "arabes"
+    "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-140253cf71b2d1c98fc4f262439c1ca312fd7a82-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 630,
@@ -7916,7 +9521,14 @@ export const products = [
     "genero": "Unisex",
     "ml": 100,
     "precioUSD": 50,
-    "categoria": "arabes"
+    "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-4db85462807ce283a98d15f077ee1e9d4e5e8d97-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 631,
@@ -7928,7 +9540,14 @@ export const products = [
     "genero": "Masculino",
     "ml": 100,
     "precioUSD": 45,
-    "categoria": "arabes"
+    "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-dc188185b4688097a0f9756342a541d0db371f95-1086x1448-png",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 632,
@@ -7940,7 +9559,14 @@ export const products = [
     "genero": "Femenino",
     "ml": 100,
     "precioUSD": 45,
-    "categoria": "arabes"
+    "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-fdb75d600217c359935f5ae893ccb18d7c962687-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 633,
@@ -7953,6 +9579,13 @@ export const products = [
     "ml": 150,
     "precioUSD": 45,
     "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-8b5ee4d21469b8333027180dd4060f7b32b935a8-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
     "variantIds": [
       2
     ]
@@ -7967,7 +9600,14 @@ export const products = [
     "genero": "Masculino",
     "ml": 100,
     "precioUSD": 50,
-    "categoria": "arabes"
+    "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-f37ae09514975f974af8cbefa11972b4e7abb5e7-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 635,
@@ -7979,7 +9619,14 @@ export const products = [
     "genero": "Femenino",
     "ml": 100,
     "precioUSD": 50,
-    "categoria": "arabes"
+    "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-ee4051538049f01ae4346e5facb70e7b2e14096f-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 636,
@@ -7991,7 +9638,14 @@ export const products = [
     "genero": "Masculino",
     "ml": 100,
     "precioUSD": 50,
-    "categoria": "arabes"
+    "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-5a967b65b1dd936023f9c60f91ab6fbf46c6da86-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 637,
@@ -8003,7 +9657,14 @@ export const products = [
     "genero": "Masculino",
     "ml": 100,
     "precioUSD": 65,
-    "categoria": "arabes"
+    "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-41fba77f30adc38abe914cdd5bb071a124b472b5-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 638,
@@ -8015,7 +9676,14 @@ export const products = [
     "genero": "Masculino",
     "ml": 100,
     "precioUSD": 60,
-    "categoria": "arabes"
+    "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-eb548a14feda70e7862d5480ea52a95bfafc8495-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 639,
@@ -8027,7 +9695,14 @@ export const products = [
     "genero": "Femenino",
     "ml": 100,
     "precioUSD": 60,
-    "categoria": "arabes"
+    "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-d885238831ef96dab266b5a4cd26283871c17285-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 640,
@@ -8039,7 +9714,14 @@ export const products = [
     "genero": "Femenino",
     "ml": 100,
     "precioUSD": 45,
-    "categoria": "arabes"
+    "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-88048af099598f2ee6a6946c009876e193c9a131-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 641,
@@ -8051,7 +9733,14 @@ export const products = [
     "genero": "Femenino",
     "ml": 100,
     "precioUSD": 50,
-    "categoria": "arabes"
+    "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-ce888652568581253baa7b7631cacb08870e5db4-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 642,
@@ -8063,7 +9752,14 @@ export const products = [
     "genero": "Femenino",
     "ml": 100,
     "precioUSD": 40,
-    "categoria": "arabes"
+    "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-52d1ebb12105d59fa8730451dbf91fbedada6d8c-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 643,
@@ -8075,7 +9771,14 @@ export const products = [
     "genero": "Unisex",
     "ml": 100,
     "precioUSD": 50,
-    "categoria": "arabes"
+    "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-963b1ab3b6c917f82450706a5fd89dcb98d54798-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 644,
@@ -8087,7 +9790,14 @@ export const products = [
     "genero": "Masculino",
     "ml": 100,
     "precioUSD": 65,
-    "categoria": "arabes"
+    "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-ce84a6319bd467231e4bdf9abf3cb8ac700bb4e3-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 645,
@@ -8099,7 +9809,14 @@ export const products = [
     "genero": "Unisex",
     "ml": 100,
     "precioUSD": 75,
-    "categoria": "arabes"
+    "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-9dc5b9cb55a9ed46af1a32dd013c13ed14a997c5-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 646,
@@ -8111,7 +9828,14 @@ export const products = [
     "genero": "Masculino",
     "ml": 100,
     "precioUSD": 65,
-    "categoria": "arabes"
+    "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-503b1def9300f64402596f3bb2d6d594d7570fbf-1086x1448-png",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 647,
@@ -8124,6 +9848,13 @@ export const products = [
     "ml": 100,
     "precioUSD": 75,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-59da70893da971e639d1ed8585ea43c033fe9a0c-1086x1448-png",
+        "_type": "reference"
+      }
+    },
     "variantIds": [
       333
     ]
@@ -8139,6 +9870,13 @@ export const products = [
     "ml": 100,
     "precioUSD": 105,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-e4c16d49a7ef093fccfe5f441367cadb107bf423-1086x1448-png",
+        "_type": "reference"
+      }
+    },
     "variantIds": [
       649
     ]
@@ -8154,6 +9892,13 @@ export const products = [
     "ml": 100,
     "precioUSD": 75,
     "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-bbbb52ed6ffa3d8bffe0f29a80d58e54759531d0-1086x1448-png",
+        "_type": "reference"
+      }
+    },
     "variantIds": [
       648
     ]
@@ -8168,7 +9913,14 @@ export const products = [
     "genero": "Masculino",
     "ml": 100,
     "precioUSD": 65,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-1f879ec75d35e11f9629a5c2f0b19498a037e8bd-1086x1448-png",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 651,
@@ -8180,7 +9932,14 @@ export const products = [
     "genero": "Femenino",
     "ml": 100,
     "precioUSD": 65,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-a2bc4deaa04fa4240460e1c841917d658f91bba7-1086x1448-png",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 652,
@@ -8192,7 +9951,14 @@ export const products = [
     "genero": "Femenino",
     "ml": 100,
     "precioUSD": 65,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-9a18ff706e8ae1033357ca09ac0cd713567a6540-1086x1448-png",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 653,
@@ -8204,7 +9970,14 @@ export const products = [
     "genero": "Femenino",
     "ml": 100,
     "precioUSD": 70,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-79969b86436e543baab247b7d925954cf03c2e2e-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 654,
@@ -8216,7 +9989,14 @@ export const products = [
     "genero": "Unisex",
     "ml": 100,
     "precioUSD": 40,
-    "categoria": "arabes"
+    "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-4404bee3828d4d3a4314d7050c7bef6d3823073b-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 655,
@@ -8228,7 +10008,14 @@ export const products = [
     "genero": "Femenino",
     "ml": 80,
     "precioUSD": 80,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-db0a72a65b4d743f45fcd990b9a52d6b8494b1a3-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 656,
@@ -8240,7 +10027,14 @@ export const products = [
     "genero": "Femenino",
     "ml": 80,
     "precioUSD": 80,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-37d35a0e29fe8095cfd2d5f95c3a0853d216fb9c-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 657,
@@ -8252,7 +10046,14 @@ export const products = [
     "genero": "Femenino",
     "ml": 80,
     "precioUSD": 90,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-5d89ca9df47b5f0a1bef3fb2b4d21b56b467147a-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 658,
@@ -8264,7 +10065,14 @@ export const products = [
     "genero": "Unisex",
     "ml": 80,
     "precioUSD": 90,
-    "categoria": "arabes"
+    "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-3cb4644aaeddcbffcc165f8b26e7563a5597a7f2-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 659,
@@ -8276,7 +10084,14 @@ export const products = [
     "genero": "Masculino",
     "ml": 100,
     "precioUSD": 55,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-34792cc75418fa80b56ff6e35693b044c1c15689-1086x1448-png",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 660,
@@ -8288,7 +10103,14 @@ export const products = [
     "genero": "Masculino",
     "ml": 100,
     "precioUSD": 65,
-    "categoria": "arabes"
+    "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-99696cef9bb6dbe205e5715006fb68dde2fc37b6-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 661,
@@ -8300,7 +10122,14 @@ export const products = [
     "genero": "Masculino",
     "ml": 100,
     "precioUSD": 50,
-    "categoria": "arabes"
+    "categoria": "arabes",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-1d135302a6fbdf91eed4475a8fcfdfd6225a6973-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 662,
@@ -8312,7 +10141,14 @@ export const products = [
     "genero": "Femenino",
     "ml": 100,
     "precioUSD": 55,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-fd0686cf44bb56998cb769b32e76b20a1d35ec85-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 663,
@@ -8324,7 +10160,14 @@ export const products = [
     "genero": "Femenino",
     "ml": 100,
     "precioUSD": 210,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-79e9d391268bbd1805a1dab79fa6e970e7c55346-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 664,
@@ -8336,7 +10179,14 @@ export const products = [
     "genero": "Femenino",
     "ml": 90,
     "precioUSD": 170,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-5358c366523ab723f2222561bea2268708b809d8-1086x1448-png",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 665,
@@ -8348,7 +10198,14 @@ export const products = [
     "genero": "Masculino",
     "ml": 90,
     "precioUSD": 130,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-efb1a61c5893e03b465ae4ae131f4d3350190909-1086x1448-png",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 666,
@@ -8360,7 +10217,14 @@ export const products = [
     "genero": "Femenino",
     "ml": 90,
     "precioUSD": 190,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-8aab71b1ab9f9b26621e60dd81d4e5ee85d82585-1086x1448-png",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 667,
@@ -8372,7 +10236,14 @@ export const products = [
     "genero": "Masculino",
     "ml": 100,
     "precioUSD": 170,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-61a3c5f445b535627885a765e2d66d5419d6a538-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 668,
@@ -8384,7 +10255,14 @@ export const products = [
     "genero": "Femenino",
     "ml": 100,
     "precioUSD": 130,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-d3308b89088c29b155b328d1cc7a54766c0b6907-3024x4032-jpg",
+        "_type": "reference"
+      }
+    }
   },
   {
     "id": 669,
@@ -8396,7 +10274,15 @@ export const products = [
     "genero": "Masculino",
     "ml": 100,
     "precioUSD": 230,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-50731a965d671b270381de3d4a2c238d19af932a-3024x4032-jpg",
+        "_type": "reference"
+      }
+    },
+    "agotado": true
   },
   {
     "id": 670,
@@ -8408,6 +10294,13 @@ export const products = [
     "genero": "Masculino",
     "ml": 100,
     "precioUSD": 200,
-    "categoria": "disenador"
+    "categoria": "disenador",
+    "sanityImage": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-f4889bc770e84dd1cd16e71a4c746fe892d8e6f2-1086x1448-png",
+        "_type": "reference"
+      }
+    }
   }
 ]
