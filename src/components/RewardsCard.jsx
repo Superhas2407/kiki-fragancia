@@ -17,6 +17,7 @@ async function rpc(name){
 function MemberCard({member,progress,tiered,state,unavailable,enabled,busy,join,copy,feedback}){
  const tier=progress?.tier
  return <div className={'kfrw-card kfrw-club-card kfrw-tier-'+(tier?.id??'intro')}>
+  <span className="kfrw-tier-art" aria-hidden="true"/>
   <div className="kfrw-brand"><img src="/logo vector letras.svg" alt="Kiki Fragancia"/><span>REWARDS</span></div>
   <div className="kfrw-main">
    <div className="kfrw-member-title">
@@ -44,9 +45,13 @@ function TierJourney({progress}){
    </div>:<p className="kfrw-subtle">Explora los cuatro niveles y sus condiciones. Se calculan según compras verificadas en los últimos 12 meses.</p>}
   <div className="kfrw-tier-selector" role="group" aria-label="Explorar niveles">
    {TIERS.map(t=><button type="button" key={t.id} aria-pressed={active.id===t.id} className={'kfrw-tier-option kfrw-tier-'+t.id} onClick={()=>setSelected(t.id)}>
-    <span className="kfrw-tier-swatch"><span>KIKI</span><strong>{t.name}</strong></span>
-    <span className="kfrw-tier-threshold">{t.thresholdCents?money(t.thresholdCents):'Desde el registro'}</span>
-    {current?.id===t.id&&<span className="kfrw-tier-marker">Tu nivel</span>}
+    <span className="kfrw-tier-swatch">
+     <span className="kfrw-tier-art" aria-hidden="true"/>
+     <span className="kfrw-tier-brand"><img src="/logo vector letras.svg" alt="" aria-hidden="true"/><span>REWARDS</span></span>
+     <span className="kfrw-tier-name"><strong>{t.name}</strong><span>1 punto / {money(t.centsPerPoint)}</span></span>
+    </span>
+    <span className="kfrw-tier-meta"><span className="kfrw-tier-threshold">{t.thresholdCents?'Desde '+money(t.thresholdCents):'Desde el registro'}</span><span className="kfrw-tier-indicator" aria-hidden="true"/></span>
+    {current?.id===t.id&&<span className="kfrw-tier-marker">Tu nivel actual</span>}
    </button>)}
   </div>
   <div className="kfrw-tier-detail" aria-live="polite">
@@ -66,8 +71,8 @@ function RewardCatalog({balance}){
   <div className="kfrw-reward-grid">{REWARDS_CATALOG.map(r=>{
    const status=hasBalance?rewardProgress(balance,r.points):null
    return <article key={r.points} className={'kfrw-reward-item kfrw-reward-'+r.kind+(status?.reached?' kfrw-reward-reached':'')}>
-    <div className="kfrw-reward-face">{r.kind==='discount'?<strong>${r.amount}</strong>:<strong>{r.points===10?'Muestra':'Decant'}</strong>}<span>{r.kind==='discount'?'Descuento':'Regalo'}</span></div>
-    <div className="kfrw-reward-body"><h4>{r.label}</h4><strong>{r.points} pts</strong>
+    <div className="kfrw-reward-face">{r.kind==='discount'?<><strong>${r.amount}</strong><span>Descuento</span></>:<><span className="kfrw-reward-giftmark" aria-hidden="true"/><span>Regalo</span></>}</div>
+    <div className="kfrw-reward-body"><h4>{r.kind==='gift'?r.label:'Descuento en compras'}</h4><strong>{r.points} <span>pts</span></strong>
      {status&&<><progress value={status.percent} max="100" aria-label={'Progreso hacia '+r.label}/><small>{status.reached?'Puntos suficientes':'Faltan '+formatPoints(status.remaining)+' pts'}</small></>}
     </div>
    </article>

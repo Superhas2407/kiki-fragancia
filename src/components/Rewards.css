@@ -73,3 +73,82 @@
 .kfrw-club .kfrw-history{margin-top:0}
 @media(max-width:480px){.kfrw-club{gap:22px}.kfrw-club .kfrw-club-card{min-height:215px;padding:20px;gap:22px}.kfrw-club-card .kfrw-main{gap:14px}.kfrw-tier-selector{gap:5px;grid-template-columns:repeat(2,minmax(0,1fr))}.kfrw-tier-option{min-height:0}.kfrw-tier-swatch{aspect-ratio:2.1;min-height:48px}.kfrw-reward-grid{grid-template-columns:1fr}.kfrw-reward-item{min-height:74px;grid-template-columns:100px minmax(0,1fr)}.kfrw-reward-face strong{font-size:25px}.kfrw-reward-gift .kfrw-reward-face strong{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.kfrw-tier-option{transition:none}}
+
+
+/* Membership collection: genuine brand mark, distinct materials and one active indicator. */
+.kfrw-club .kfrw-tier-selector{gap:clamp(9px,1.8vw,17px);margin:17px 0 19px}
+.kfrw-club .kfrw-tier-option{border:0;border-radius:9px;padding:0 0 4px;gap:9px;min-height:0;overflow:visible;outline:none;appearance:none;-webkit-tap-highlight-color:transparent}
+.kfrw-club .kfrw-tier-option[aria-pressed=true],.kfrw-club .kfrw-tier-option:hover{border:0;background:transparent}
+.kfrw-club .kfrw-tier-option:focus-visible{outline:2px solid #aa874b;outline-offset:5px}
+.kfrw-club .kfrw-tier-swatch{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:1.58;min-height:0;overflow:hidden;padding:clamp(10px,1.5vw,17px);border:0;border-radius:8px;box-shadow:inset 0 0 0 1px #ffffff24,0 5px 11px #00000018;transition:transform .2s ease,box-shadow .2s ease;background:var(--tier-bg);color:var(--tier-ink)}
+.kfrw-club .kfrw-tier-swatch::after{content:none}
+.kfrw-club .kfrw-tier-art{position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
+.kfrw-club .kfrw-tier-swatch .kfrw-tier-brand{display:flex;flex-direction:column;align-items:flex-start;gap:4px;font-size:7px;font-weight:650;letter-spacing:.16em;line-height:1.1}
+.kfrw-club .kfrw-tier-brand img{width:min(100%,118px);height:auto;display:block;object-fit:contain;object-position:left center}
+.kfrw-club .kfrw-tier-option:is(.kfrw-tier-classic,.kfrw-tier-gold) .kfrw-tier-brand img{filter:brightness(0)}
+.kfrw-club .kfrw-tier-name{display:grid;gap:5px;letter-spacing:normal;line-height:1.12}
+.kfrw-club .kfrw-tier-name strong{font:650 clamp(18px,2.4vw,28px)/1.05 var(--kf-experience-display,system-ui,sans-serif);letter-spacing:-.012em;color:var(--tier-ink);text-shadow:none}
+.kfrw-club .kfrw-tier-name>span{font-size:clamp(9px,1vw,11px);font-weight:550;letter-spacing:normal;color:var(--tier-muted)}
+.kfrw-club .kfrw-tier-meta{display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:23px;padding:0 2px}
+.kfrw-club .kfrw-tier-threshold{font-size:12px;font-weight:550;padding:0;white-space:normal}
+.kfrw-club .kfrw-tier-indicator{width:15px;height:15px;flex:none;border:1px solid var(--rw-line);border-radius:50%;display:grid;place-items:center;background:transparent}
+.kfrw-club .kfrw-tier-option[aria-pressed=true] .kfrw-tier-indicator{background:#a48144;border-color:#a48144}
+.kfrw-club .kfrw-tier-option[aria-pressed=true] .kfrw-tier-indicator::after{content:'';width:6px;height:3px;border-left:1.5px solid white;border-bottom:1.5px solid white;transform:rotate(-45deg) translateY(-1px)}
+.kfrw-club .kfrw-tier-option[aria-pressed=true] .kfrw-tier-threshold{color:var(--ink);font-weight:700}
+.kfrw-club .kfrw-tier-option[aria-pressed=true] .kfrw-tier-swatch{box-shadow:inset 0 0 0 1px #ffffff36,0 8px 16px #00000022}
+.kfrw-club .kfrw-tier-marker{font-size:10px;padding:0 2px;margin-top:-5px}
+@media(hover:hover) and (pointer:fine){.kfrw-club .kfrw-tier-option:hover .kfrw-tier-swatch{transform:translateY(-3px);box-shadow:inset 0 0 0 1px #ffffff30,0 9px 16px #00000024}}
+
+/* Classic — ivory stationery with an architectural arch and an engraved edge. */
+.kfrw-tier-classic{--tier-bg:#e8dfcc;--tier-ink:#322b21;--tier-muted:#5e5547;--tier-accent:#a48c60}
+.kfrw-tier-classic .kfrw-tier-swatch,.kfrw-club-card.kfrw-tier-classic{background:linear-gradient(110deg,#f1eadc 0%,#e8dfcc 56%,#dcd0b7 100%)}
+.kfrw-tier-classic .kfrw-tier-art{background:repeating-linear-gradient(0deg,#79674807 0px,#79674807 1px,transparent 1px,transparent 4px)}
+.kfrw-tier-classic .kfrw-tier-art::before{content:'';position:absolute;width:62%;height:145%;right:-11%;top:7%;border:1px solid #ad946b80;border-radius:50% 50% 0 0;box-shadow:0 0 0 6px #ad946b19,0 0 0 12px #ad946b28,0 0 0 18px #ad946b13;transform:rotate(12deg)}
+.kfrw-tier-classic .kfrw-tier-art::after{content:'';position:absolute;bottom:0;right:0;width:35%;height:5px;background:#ae9260}
+
+/* Gold — champagne bands, matte rather than yellow or mirror-like foil. */
+.kfrw-tier-gold{--tier-bg:#c6a36a;--tier-ink:#2d2216;--tier-muted:#483822;--tier-accent:#73552a}
+.kfrw-tier-gold .kfrw-tier-swatch,.kfrw-club-card.kfrw-tier-gold{background:linear-gradient(117deg,#d9bd85 0%,#c6a36a 57%,#b18c52 100%)}
+.kfrw-tier-gold .kfrw-tier-art{background:repeating-linear-gradient(0deg,#3a25170a 0px,#3a25170a 1px,transparent 1px,transparent 3px)}
+.kfrw-tier-gold .kfrw-tier-art::before{content:'';position:absolute;width:47%;height:180%;right:-12%;top:-40%;transform:rotate(34deg);background:linear-gradient(90deg,#ffffff19 0%,#ffffff19 28%,#573a1f20 28%,#573a1f20 32%,#f1d49c30 32%,#f1d49c30 67%,#62451c22 67%,#62451c22 70%,#fff0cd23 70%);border-inline:1px solid #77572565}
+.kfrw-tier-gold .kfrw-tier-art::after{content:'';position:absolute;right:0;bottom:12%;width:24%;height:1px;background:#77572580}
+
+/* Black — graphite and a precise diagonal gold inlay. */
+.kfrw-tier-black{--tier-bg:#101113;--tier-ink:#f9f1df;--tier-muted:#d7c9b0;--tier-accent:#c6a36a}
+.kfrw-tier-black .kfrw-tier-swatch,.kfrw-club-card.kfrw-tier-black{background:linear-gradient(118deg,#242527 0%,#151618 45%,#101113 100%)}
+.kfrw-tier-black .kfrw-tier-art{background:repeating-linear-gradient(135deg,#ffffff05 0px,#ffffff05 1px,transparent 1px,transparent 4px)}
+.kfrw-tier-black .kfrw-tier-art::before{content:'';position:absolute;inset:-55% -26% -55% auto;width:52%;transform:rotate(32deg);border-left:2px solid #c6a36a;box-shadow:-5px 0 0 #ffffff0b,-11px 0 0 #c6a36a2b;background:#00000046}
+.kfrw-tier-black .kfrw-tier-art::after{content:'';position:absolute;width:21%;height:3px;bottom:0;right:0;background:#c6a36a}
+
+/* Privé — burgundy velvet and a restrained Art Deco fan. */
+.kfrw-tier-prive{--tier-bg:#38232e;--tier-ink:#fff0e6;--tier-muted:#ead4ce;--tier-accent:#d8b582}
+.kfrw-tier-prive .kfrw-tier-swatch,.kfrw-club-card.kfrw-tier-prive{background:linear-gradient(125deg,#4f293a 0%,#38232e 48%,#211722 100%)}
+.kfrw-tier-prive .kfrw-tier-art::before{content:'';position:absolute;width:72%;aspect-ratio:1;right:-22%;top:-40%;background:repeating-conic-gradient(from 0deg at 50% 50%,#d8b58265 0deg,#d8b58265 .7deg,transparent .7deg,transparent 12deg);border:1px solid #d8b58255;border-radius:50%;transform:rotate(14deg);mask-image:linear-gradient(130deg,#000,transparent 86%)}
+.kfrw-tier-prive .kfrw-tier-art::after{content:'';position:absolute;inset:5px;border:1px solid #d8b58255;border-radius:4px;clip-path:polygon(0 0,100% 0,100% 100%,62% 100%,62% 98%,98% 98%,98% 2%,2% 2%,2% 39%,0 39%)}
+
+/* Main card carries the same collection's design language. */
+.kfrw-club-card.kfrw-tier-intro{background:linear-gradient(115deg,#171717,#0e0e0e)}
+.kfrw-club-card::after{content:none}
+.kfrw-club-card .kfrw-tier-art{opacity:.85}
+.kfrw-club-card .kfrw-main,.kfrw-club-card .kfrw-brand,.kfrw-club-card .kfrw-code{position:relative}
+.kfrw-club-card.kfrw-tier-intro .kfrw-tier-art{background:linear-gradient(126deg,transparent 68%,#c3a36b55 68%,#c3a36b55 68.5%,transparent 68.5%,transparent 71%,#c3a36b28 71%,#c3a36b28 71.3%,transparent 71.3%)}
+
+/* Rewards as vouchers, not miniature product cards. */
+.kfrw-club .kfrw-reward-grid{gap:12px}
+.kfrw-club .kfrw-reward-item{border:0;border-radius:8px;min-height:100px;grid-template-columns:minmax(82px,34%) minmax(0,1fr);background:var(--rw-surface);box-shadow:inset 0 0 0 1px var(--rw-line);position:relative}
+.kfrw-club .kfrw-reward-face{background:linear-gradient(130deg,#202020,#111);color:#e4c28b;border-right:1px dashed #c3a36b8c;position:relative;gap:7px}
+.kfrw-club .kfrw-reward-face strong{font-size:clamp(25px,3vw,36px);font-weight:650}
+.kfrw-club .kfrw-reward-face span{font-size:9px;letter-spacing:.09em}
+.kfrw-club .kfrw-reward-gift .kfrw-reward-face{background:linear-gradient(130deg,#e9e0cb,#d6c39c);color:#4e3b25;border-right-color:#9b8058}
+.kfrw-reward-giftmark{height:25px;width:20px;border:1.5px solid currentColor;border-radius:2px;position:relative;margin-top:5px;background:linear-gradient(90deg,transparent 45%,currentColor 45%,currentColor 52%,transparent 52%)}
+.kfrw-reward-giftmark::before{content:'';position:absolute;inset:-4px -3px auto;height:6px;border:1.5px solid currentColor;border-radius:1px;background:#e2d3b5}
+.kfrw-reward-giftmark::after{content:'';position:absolute;width:10px;height:8px;border:1.5px solid currentColor;border-radius:6px 6px 0 6px;top:-12px;left:0;transform:rotate(30deg);box-shadow:6px 1px 0 -1px #e2d3b5}
+.kfrw-club .kfrw-reward-body{padding:14px 14px 14px 17px;gap:6px}
+.kfrw-club .kfrw-reward-body h4{font-size:12px;font-weight:550;color:var(--rw-muted);line-height:1.4}
+.kfrw-club .kfrw-reward-body>strong{font:650 23px/1 var(--kf-experience-display,system-ui,sans-serif)}
+.kfrw-club .kfrw-reward-body>strong span{font-size:12px;font-weight:600}
+.kfrw-club .kfrw-reward-reached{box-shadow:inset 0 0 0 1px #aa874b}
+@media(max-width:650px){.kfrw-club .kfrw-tier-selector{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 11px}.kfrw-club .kfrw-tier-swatch{padding:12px;aspect-ratio:1.67}.kfrw-club .kfrw-tier-brand img{width:min(100%,105px)}.kfrw-club .kfrw-tier-name strong{font-size:22px}.kfrw-club .kfrw-tier-name>span{font-size:10px}}
+@media(max-width:360px){.kfrw-club .kfrw-tier-swatch{padding:9px}.kfrw-club .kfrw-tier-name strong{font-size:19px}.kfrw-club .kfrw-tier-brand img{width:min(100%,88px)}.kfrw-club .kfrw-tier-threshold{font-size:10px}}
+@media(max-width:480px){.kfrw-club .kfrw-reward-item{grid-template-columns:100px minmax(0,1fr);min-height:82px}.kfrw-club .kfrw-reward-face strong{font-size:29px}}
+@media(prefers-reduced-motion:reduce){.kfrw-club .kfrw-tier-swatch{transition:none}}
