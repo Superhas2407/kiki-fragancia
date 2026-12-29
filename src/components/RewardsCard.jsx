@@ -1,6 +1,7 @@
-import {useEffect,useState} from 'react'
+import {useEffect,useState,useRef} from 'react'
 import {parseRewardsStatus,isRewardsUnconfigured} from '../lib/rewards'
 import {TIERS,REWARDS_CATALOG,tierProgress,POINT_UNITS,rewardProgress,tierPrivileges} from '../lib/rewards-tiers'
+import RedemptionPreview from './RedemptionPreview'
 import './Rewards.css'
 
 const formatPoints=n=>n.toLocaleString('es-VE')
@@ -83,6 +84,10 @@ function TierJourney({progress}){
 }
 
 function RewardCatalog({balance}){
+ const [selection,setSelection]=useState(null)
+ const panel=useRef(null),buttons=useRef({})
+ useEffect(()=>{if(selection!==null&&panel.current){panel.current.focus({preventScroll:true});panel.current.scrollIntoView({block:'nearest',behavior:'auto'})}},[selection])
+ function close(){const old=selection;setSelection(null);buttons.current[old]?.focus()}
  const hasBalance=Number.isSafeInteger(balance)&&balance>=0
  const next=hasBalance?REWARDS_CATALOG.find(r=>r.points>balance):null
  return <section className="kfrw-catalog" aria-label="Catálogo de recompensas">
@@ -91,13 +96,15 @@ function RewardCatalog({balance}){
   {hasBalance&&!next&&<p className="kfrw-subtle">Tienes puntos suficientes para todas las recompensas previstas. El canje aún no está disponible.</p>}
   <div className="kfrw-reward-grid">{REWARDS_CATALOG.map(r=>{
    const status=hasBalance?rewardProgress(balance,r.points):null
-   return <article key={r.points} className={'kfrw-reward-item kfrw-reward-'+r.kind+(status?.reached?' kfrw-reward-reached':'')}>
-    <div className="kfrw-reward-face">{r.kind==='discount'?<><strong>${r.amount}</strong><span>Descuento</span></>:<><span className="kfrw-reward-giftmark" aria-hidden="true"/><span>Regalo</span></>}</div>
-    <div className="kfrw-reward-body"><h4>{r.kind==='gift'?r.label:'Descuento en compras'}</h4><strong>{r.points} <span>pts</span></strong>
+   return <button type="button" key={r.points} ref={el=>{buttons.current[r.points]=el}} aria-label={'Ver condiciones de '+r.label+', '+r.points+' puntos'} aria-expanded={selection===r.points} aria-controls={selection===r.points?"kfrw-selected-redemption":undefined} onClick={()=>setSelection(r.points)} className={'kfrw-reward-item kfrw-reward-pick kfrw-reward-'+r.kind+(status?.reached?' kfrw-reward-reached':'')}>
+    <span className="kfrw-reward-face">{r.kind==='discount'?<><strong>${r.amount}</strong><span>Descuento</span></>:<><span className="kfrw-reward-giftmark" aria-hidden="true"/><span>Regalo</span></>}</span>
+    <span className="kfrw-reward-body"><span className="kfrw-reward-title">{r.kind==='gift'?r.label:'Descuento en compras'}</span><strong>{r.points} <span>pts</span></strong>
      {status&&<><progress value={status.percent} max="100" aria-label={'Progreso hacia '+r.label}/><small>{status.reached?'Puntos suficientes':'Faltan '+formatPoints(status.remaining)+' pts'}</small></>}
-    </div>
-   </article>
+     <span className="kfrw-reward-more">Ver condiciones</span>
+    </span>
+   </button>
   })}</div>
+  {selection!==null&&<div className="kfrw-redemption-panel" id="kfrw-selected-redemption" ref={panel} tabIndex={-1} aria-label="Simulación de canje"><button className="kfrw-redemption-close" type="button" onClick={close}>Cerrar</button><RedemptionPreview key={selection} reward={REWARDS_CATALOG.find(r=>r.points===selection)}/></div>}
   <p className="kfrw-subtle kfrw-catalog-note">Catálogo previsto, sujeto a condiciones de canje y disponibilidad. Los puntos todavía no se pueden aplicar al carrito.</p>
  </section>
 }

@@ -1,0 +1,9 @@
+# Stage 6: redemption preview, not production authorization
+
+Approved point costs are unchanged. The following **proposed** eligible subtotal minimums require the owner's explicit approval and verification against margins:
+10 pts sample $35; 25 pts $3 discount $35; 40 pts $5 discount $60; 60 pts decant $70; 80 pts $10 discount $100; 120 pts $15 discount $150; 160 pts $20 discount $200.
+Discount cap: 10% of eligible subtotal; no stacking with promos or other discounts; one reward per purchase. Gift inventory requires validation. No customer or production data are modified. No coupon/token is generated.
+
+Customer: choose a reward, see conditions, simulate using fabricated points and subtotal. Kiki Desk: staff-facing simulator also uses fictitious data and never queries a customer or performs a redemption. Existing staff authorization and purchase workflows are unchanged.
+
+Future backend: require explicit policy approval and an isolated DB. Use server-side catalog, authenticated member, immutable ledger, exact point units (6000/point), verified eligibility and inventory; reserve units FIFO against unexpired awards, serialize with awards/reversals by member locking. Distinguish reserved, consumed, cancelled and expired; bind to unique order/payment receipt and idempotency key. Confirm only once on verified payment; cancel/expire reservations without restoring expired awards; reverse or invalidate reservations on source award reversal according to a reviewed policy. Never trust the preview, browser price, customer-entered paid amount, or client-generated token. Staff authorization checked by server. Test concurrent requests, retries, races with reversals and expiry, duplicate checkout, failure paths, refunds and unauthorized access. No automatic production migration, checkout discounts, reservation or gift allocation in this phase.
