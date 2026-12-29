@@ -34,14 +34,6 @@ const LAUNCHES = [
     desktop: '/hero/khamrah-waha-desktop.webp',
     mobile: '/hero/khamrah-waha-mobile.webp',
   },
-  {
-    // slug confirmado — id 463 en products-enriched.js (BHARARA, 100ml, $45)
-    slug: 'bharara-rome-la-bomba-100ml',
-    house: 'Bharara',
-    name: 'Rome La Bomba',
-    desktop: '/hero/rome-la-bomba-desktop.webp',
-    mobile: '/hero/rome-la-bomba-mobile.webp',
-  },
 ]
 
 export default function NewLaunchBanner() {
@@ -74,7 +66,7 @@ export default function NewLaunchBanner() {
 
           <div className="nlb-content">
             <h2 className="nlb-title">Nuevos en<br />KiKi Fragancia</h2>
-            <p className="nlb-name">{launch.house.toUpperCase()} · {launch.name.toUpperCase()}</p>
+            <p className="nlb-name">{launch.name.toUpperCase()} DE {launch.house.toUpperCase()}</p>
             <div className="nlb-ctas">
               <Link to={`/tienda/${launch.slug}`} className="nlb-btn-primary">
                 Compra ahora

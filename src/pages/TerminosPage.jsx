@@ -1,3 +1,4 @@
+import {contactMessage,whatsappLink} from '../lib/whatsapp-messages'
 import { Link, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
 import { useCookieConsent, setCookieConsent } from '../lib/cookie-consent'
@@ -9,7 +10,7 @@ const SECTIONS = [
     title: '1. Identificación',
     body: `KiKi Fragancia es una tienda venezolana de perfumería de lujo con sede en CC Todo Tecnología, Local #29, Av. Francisco de Miranda, Los Cortijos, Caracas, Venezuela. Operamos bajo las leyes de la República Bolivariana de Venezuela.
 
-Contacto: @kiki_fragancia (Instagram) · 0414-911-2002 (WhatsApp).`,
+Contacto: @kiki_fragancia (Instagram) o 0414-911-2002 (WhatsApp).`,
   },
   {
     title: '2. Objeto',
@@ -92,7 +93,7 @@ const SECTION_IDS = ['identificacion','objeto','productos','precios','pedidos','
 function CookiePreferences() {
   const consent = useCookieConsent()
   return <div className="kf-privacy-panel" aria-label="Preferencias de cookies">
-    <h3>Controla tus preferencias</h3>
+    <h3>Preferencias de cookies</h3>
     <div className="kf-privacy-option"><div><strong>Esenciales</strong><p>Sesión, carrito, favoritos y preferencias de navegación.</p></div><span className="kf-privacy-status">Siempre disponibles</span></div>
     <div className="kf-privacy-option"><div><strong>Medición y publicidad</strong><p>Vercel Analytics, Speed Insights y el píxel de Meta.</p></div><span className="kf-privacy-status" data-enabled={consent === 'accepted'}>{consent === 'accepted' ? 'Permitidas' : 'No permitidas'}</span></div>
     <p className="kf-privacy-current" role="status">{consent === 'accepted' ? 'Preferencia guardada: opcionales aceptadas.' : consent === 'rejected' ? 'Preferencia guardada: solo esenciales.' : 'Aún no has guardado una preferencia.'}</p>
@@ -121,7 +122,7 @@ export default function TerminosPage() {
           <header className="terminos-header">
             <h1 className="terminos-title">Términos y condiciones</h1>
             <p>Información sobre tus compras, envíos y privacidad en Kiki Fragancia.</p>
-            <p className="terminos-date">Condiciones comerciales: junio de 2026 · Información de cookies revisada en diciembre de 2026</p>
+            <p className="terminos-date">Condiciones comerciales de junio de 2026. Información de cookies revisada en diciembre de 2026.</p>
           </header>
           <div className="terminos-layout">
             <nav className="terminos-index" aria-label="Contenido de los términos">
@@ -137,9 +138,9 @@ export default function TerminosPage() {
                 </section>
               ))}
               <div className="terminos-help">
-                <h2>¿Tienes alguna duda?</h2>
+                <h2>Consultas sobre tu compra</h2>
                 <p>Escríbenos para aclarar cualquier consulta sobre tu compra.</p>
-                <a href={`https://wa.me/584149112002?text=${encodeURIComponent('Hola! Tengo una duda sobre los términos y condiciones de la tienda.')}`} target="_blank" rel="noopener noreferrer" className="terminos-wa-link">Hablar por WhatsApp →</a>
+                <a href={whatsappLink(contactMessage('terms'),'terminos')} target="_blank" rel="noopener noreferrer" className="terminos-wa-link">Hablar por WhatsApp</a>
               </div>
             </div>
           </div>

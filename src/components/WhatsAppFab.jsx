@@ -1,30 +1,6 @@
+import {contactMessage,whatsappLink} from '../lib/whatsapp-messages'
 import { useLocation } from 'react-router-dom'
 import { useCartContext } from '../context/CartContext'
-import { allProducts } from '../data/all-products'
-
-const WA_NUMBER = '584149112002'
-
-const MESSAGES = {
-  default: encodeURIComponent('Hola! Entré a la tienda y me gustaría que me ayuden a elegir una fragancia 🙌'),
-}
-
-function buildUrl(msg, ref) {
-  return `https://wa.me/${WA_NUMBER}?text=${msg}&ref=${ref}`
-}
-
-function useWaUrl() {
-  const { pathname } = useLocation()
-  const productMatch = pathname.match(/^\/tienda\/(\d+)$/)
-  if (productMatch) {
-    const id = Number(productMatch[1])
-    const p = allProducts.find(x => x.id === id)
-    if (p) {
-      const msg = encodeURIComponent(`Hola! Me interesa el *${p.house} ${p.name}*${p.ml ? ' ' + p.ml + 'ml' : ''}${p.precioUSD ? ' (REF $' + p.precioUSD + ')' : ''}. ¿Tienen disponibilidad?`)
-      return buildUrl(msg, `fab_detalle_${id}`)
-    }
-  }
-  return buildUrl(MESSAGES.default, 'fab_general')
-}
 
 const WhatsAppIcon = () => (
   <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -34,15 +10,15 @@ const WhatsAppIcon = () => (
 
 export default function WhatsAppFab() {
   const { drawerOpen } = useCartContext()
-  const waUrl = useWaUrl()
+  const waUrl = whatsappLink(contactMessage('general'),'fab_general')
   const { pathname } = useLocation()
-  const isCombo = pathname.startsWith('/promociones/') || pathname.startsWith('/tienda/')
 
-  if (drawerOpen) return null
+  // Keep product, account and shopping controls clear. Inline contact and the footer remain available.
+  if (drawerOpen || pathname !== '/') return null
 
   return (
     <a
-      className={isCombo ? "whatsapp-fab--combo" : undefined}
+      className="kf-wa-fab"
       href={waUrl}
       target="_blank"
       rel="noopener noreferrer"
@@ -60,10 +36,10 @@ export default function WhatsAppFab() {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        boxShadow: '0 4px 20px rgba(37,211,102,0.35)',
+        boxShadow: '0 4px 14px rgba(0,0,0,0.18)',
         textDecoration: 'none',
         transition: 'transform 0.2s ease, box-shadow 0.2s ease',
-        animation: 'wa-pulse 2.8s ease-in-out infinite',
+        animation: 'none',
       }}
       onClick={() => { if (window.fbq) window.fbq('track', 'Contact') }}
       onMouseEnter={e => {

@@ -20,7 +20,7 @@ export default {
     { name: 'eligibleProducts', title: 'Perfumes participantes', type: 'array',
       of: [{ type: 'reference', to: [{ type: 'product' }] }],
       options: { layout: 'tags' },
-      description: 'Selecciona cada presentación exacta. El cliente podrá combinarlas o repetirlas.',
+      description: 'Selecciona cada presentación exacta. Cada combo exige modelos distintos; el mismo modelo puede participar en otro combo completo.',
       validation: Rule => Rule.required().min(1).unique() },
     { name: 'startsAt', title: 'Fecha de inicio (opcional)', type: 'datetime',
       description: 'Si se indica, no se ofrecerá la promoción antes de esta fecha.' },

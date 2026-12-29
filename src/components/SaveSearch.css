@@ -1,0 +1,8 @@
+.kf-save-search{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 20px;font:inherit;font-size:12px;color:var(--ink-mute)}
+.kf-save-search button{background:var(--raised);color:var(--ink);border:1px solid var(--line);padding:10px 13px;cursor:pointer;font:inherit}
+.kf-save-search button:disabled{opacity:.45;cursor:default}
+.kf-save-search form{display:flex;align-items:end;flex-wrap:wrap;gap:8px}
+.kf-save-search label{display:grid;gap:6px;font-size:12px}
+.kf-save-search input{min-width:150px;max-width:100%;font:inherit;padding:10px;background:var(--raised);border:1px solid var(--line);color:var(--ink)}
+.kf-save-search a{color:var(--ink-mute)}
+.kf-save-search p{margin:0}

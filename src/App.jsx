@@ -1,5 +1,6 @@
 import { Component, lazy, Suspense, useEffect } from 'react'
 import './retail-polish.css'
+import './experience-system.css'
 import { useCookieConsent } from './lib/cookie-consent'
 import { BrowserRouter, Routes, Route, useLocation, Navigate } from 'react-router-dom'
 import { HelmetProvider } from 'react-helmet-async'
@@ -20,10 +21,14 @@ import GlobalSidebar from './components/GlobalSidebar'
 import WhatsAppFab from './components/WhatsAppFab'
 import AnnouncementBar from './components/AnnouncementBar'
 import ConsentBanner from './components/ConsentBanner'
-import InstallBanner from './components/InstallBanner'
+import {InstallProvider} from './components/InstallBanner'
+import {RecentViewsProvider} from './context/RecentViewsContext'
 import OfertaDelDia from './components/OfertaDelDia'
 const WishlistDrawer  = lazy(() => import('./components/WishlistDrawer'))
 const Tienda          = lazy(() => import('./pages/Tienda'))
+const MyAccount      = lazy(() => import('./pages/MyAccount'))
+const ComparePage    = lazy(() => import('./pages/ComparePage'))
+const FragranceGuide = lazy(() => import('./pages/FragranceGuide'))
 const ArmarCombo      = lazy(() => import('./pages/ArmarCombo'))
 const ProductDetail   = lazy(() => import('./pages/ProductDetail'))
 const TerminosPage    = lazy(() => import('./pages/TerminosPage'))
@@ -109,6 +114,9 @@ function AppShell() {
             <Routes>
               <Route path="/" element={<Landing />} />
               <Route path="/tienda" element={<Tienda />} />
+              <Route path="/mi-cuenta" element={<MyAccount />} />
+              <Route path="/comparar" element={<ComparePage />} />
+              <Route path="/descubre" element={<FragranceGuide />} />
               <Route path="/promociones" element={<PromotionsPage />} />
               <Route path="/promociones/:promoId" element={<ArmarCombo />} />
               <Route path="/tienda/:id" element={<ProductDetail />} />
@@ -121,7 +129,6 @@ function AppShell() {
       <Suspense fallback={null}><WishlistDrawer /></Suspense>
       <WhatsAppFab />
       <ConsentBanner />
-      <InstallBanner />
       <OfertaDelDia />
       <BottomNav />
     </>
@@ -145,7 +152,7 @@ export default function App() {
                 } />
                 <Route path="*" element={
                   <SanityProductsProvider><PromotionsProvider><WishlistProvider><CurrencyProvider><ThemeProvider>
-                    <AppShell />
+                    <InstallProvider><RecentViewsProvider><AppShell /></RecentViewsProvider></InstallProvider>
                   </ThemeProvider></CurrencyProvider></WishlistProvider></PromotionsProvider></SanityProductsProvider>
                 } />
               </Routes>

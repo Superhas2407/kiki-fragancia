@@ -36,19 +36,18 @@ const OCASIONES = [
 
 export default function QuickOcasion() {
   return (
-    <section className="occasion-section" aria-labelledby="occasion-heading">
+    <section className="occasion-section kf-occasion-index" aria-labelledby="occasion-heading">
       <div className="occasion-heading">
-        <div><h2 id="occasion-heading">Una fragancia para cada momento</h2><p>Encuentra opciones para tu día y tus planes.</p></div>
-        <Link to="/tienda">Ver toda la tienda <span aria-hidden="true">→</span></Link>
+        <div><h2 id="occasion-heading">Fragancias por ocasión</h2><p>Encuentra opciones para tu día y tus planes.</p></div>
+        <Link to="/tienda">Ver toda la tienda</Link>
       </div>
       <div className="qg-section qo-section">
       {OCASIONES.map(o => (
         <Link key={o.key} to={o.href} className="qg-tile">
           <picture className="qg-picture">
-            <source media="(max-width: 767px)" srcSet={responsiveSrcSet(o.imgMobile) || o.imgMobile} sizes="(max-width: 767px) 50vw, 25vw" type="image/webp" />
-            <img src={responsiveImage(o.img)} srcSet={responsiveSrcSet(o.img)} sizes="(max-width: 767px) 50vw, 25vw" decoding="async" alt={o.label} className="qg-img" loading="lazy" style={o.objPos ? { objectPosition: o.objPos } : undefined} />
+            <source media="(max-width: 767px)" srcSet={responsiveSrcSet(o.imgMobile) || o.imgMobile} sizes="(max-width: 430px) 22vw, 94px" type="image/webp" />
+            <img src={responsiveImage(o.img, 480)} srcSet={responsiveSrcSet(o.img)} sizes="(max-width: 767px) 42vw, (max-width: 1099px) 24vw, 18vw" decoding="async" alt="" className="qg-img" loading="lazy" />
           </picture>
-          <div className="qg-overlay" />
           <div className="qg-label-wrap">
             <span className="qg-label">{o.label}</span>
           </div>

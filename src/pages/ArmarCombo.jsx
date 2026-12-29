@@ -1,3 +1,4 @@
+import {comboConsultation,whatsappLink} from '../lib/whatsapp-messages'
 import { useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
@@ -6,25 +7,60 @@ import { useCartContext } from '../context/CartContext'
 import { promotionForProduct } from '../data/store-promotions'
 import { usePromotions, usePromotionsStatus } from '../context/PromotionsContext'
 import { getComboSelection, adjustComboSelection } from '../lib/combo-selection'
+import {getCampaignArtwork,artworkStockNotice} from '../components/RomeCampaign'
+import { responsiveImage, responsiveSrcSet } from '../lib/responsiveImages'
+import './ArmarCombo.css'
 
 const priceText = price => '$' + Number(price).toLocaleString('en-US', { maximumFractionDigits: 2 })
-const WhatsAppUrl = 'https://wa.me/584149112002?text=' + encodeURIComponent('Hola! Me gustaría consultar disponibilidad de un combo de perfumes.')
+
+
+function SelectionProgress({ total, needed, selectionText }) {
+  return <>
+    <div className="combo-progress-row"><strong aria-live="polite">{selectionText}</strong><span>{total}/{needed}</span></div>
+    <div className="combo-progress combo-progress--segments" role="progressbar" aria-label="Fragancias seleccionadas" aria-valuemin={0} aria-valuemax={needed} aria-valuenow={Math.min(total, needed)}>
+      {Array.from({length:needed},(_,index)=><span key={index} className={index<total?'is-filled':''} />)}
+    </div>
+  </>
+}
+
+function ComboHeading({ promo, eligible }) {
+  const artwork = getCampaignArtwork({...promo, products:eligible})
+  return <header className={'combo-heading'+(artwork?' combo-heading--art':'')+(artwork?.theme==='wine'?' combo-heading--guess':artwork?.theme==='teal'?' combo-heading--odyssey':artwork?.theme==='blush'?' combo-heading--yara':artwork?.theme==='denim'?' combo-heading--versace':'')}>
+    {artwork && <picture className="combo-heading-art">
+      <source media="(max-width: 767px)" srcSet={responsiveSrcSet(artwork.mobile)||artwork.mobile} sizes="45vw" />
+      <img src={responsiveImage(artwork.desktop,960)} srcSet={responsiveSrcSet(artwork.desktop)} sizes="(max-width: 767px) 45vw, 65vw" alt={artwork.alt} decoding="async" />
+    </picture>}
+    <div className="combo-heading-copy">
+      <h1>{artwork?.title||promo.name}</h1>
+      <div className="combo-heading-price">
+        <span>{promo.count} perfumes por</span>
+        <strong>{priceText(promo.price)}</strong>
+        <small>Exclusivo en divisas</small>
+      </div>
+      <p>Elige {promo.count} fragancias diferentes. Una unidad de cada modelo por combo.</p>
+      {artwork?.unavailableCount>0 && <p className="combo-artwork-stock">{artworkStockNotice(artwork)}</p>}
+    </div>
+  </header>
+}
 
 function SelectionList({ chosen, remaining, adjust }) {
   return <div className="combo-selection-list">
-    {chosen.map(({ product, quantity }) => (
+    {chosen.map(({ product }) => (
       <div className="combo-selection-row" key={product.id}>
         <div className="combo-selection-thumb">
           {resolveProductImage(product, 240) && <img src={resolveProductImage(product, 240)} alt="" />}
         </div>
         <div className="combo-selection-text">
           <span>{product.name}</span>
-          <small>{quantity} {quantity === 1 ? 'unidad' : 'unidades'} · {product.ml} ml</small>
+          <small>Presentación de {product.ml} ml seleccionada</small>
         </div>
-        <button type="button" className="combo-remove" aria-label={'Quitar una unidad de ' + product.name} onClick={() => adjust(product.id, -1)}>−</button>
+        <button type="button" className="combo-remove" aria-label={'Quitar ' + product.name} onClick={() => adjust(product.id, -1)}>−</button>
       </div>
     ))}
-    {remaining > 0 && <p className="combo-selection-empty">{remaining === 1 ? 'Falta elegir 1 fragancia' : 'Faltan por elegir ' + remaining + ' fragancias'}.</p>}
+    {remaining > 0 && <div className="combo-selection-empty">
+      <span className="combo-slot-icon" aria-hidden="true">+</span>
+      <span>{remaining === 1 ? 'Elige otra fragancia' : 'Elige ' + remaining + ' fragancias'}<small>{remaining === 1 ? 'Modelo diferente al seleccionado' : 'Modelos diferentes entre sí'}</small></span>
+    </div>}
   </div>
 }
 
@@ -43,11 +79,11 @@ function ComboBuilder({ promoId }) {
   const needed = promo?.count || 0
   const remaining = Math.max(0, needed - total)
   const complete = needed > 0 && total === needed
-  const canAdd = complete
+  const canAdd = complete && eligible.length >= needed
   const normalizedQuery = query.trim().toLocaleLowerCase('es')
   const visible = eligible.filter(p => !normalizedQuery || (p.name + ' ' + p.house + ' ' + p.ml).toLocaleLowerCase('es').includes(normalizedQuery))
 
-  if (!promo) return <main className="combo-builder combo-builder-empty">
+  if (!promo || eligible.length < needed) return <main className="combo-builder combo-builder-empty">
     <div className="combo-empty-state">
       <h1>{status === 'loading' ? 'Consultando la promoción…' : status === 'error' ? 'No pudimos verificar esta promoción' : 'Esta promoción no está disponible'}</h1>
       <Link to="/promociones" className="combo-back">← Ver promociones</Link>
@@ -64,31 +100,20 @@ function ComboBuilder({ promoId }) {
     // Revalidate against the currently eligible Sanity products, then use the existing cart pricing.
     const verified = getComboSelection(selection, eligible)
     if (verified.total !== promo.count) return
-    verified.chosen.forEach(({ product, quantity }) => addItem(product, quantity))
+    verified.chosen.forEach(({ product }) => addItem(product, 1))
     setSelection({})
     setAdded(true)
     setDrawerOpen(true)
   }
 
   const selectionText = added ? 'Combo añadido al carrito' : complete ? '¡Tu combo está listo!' : total + ' de ' + needed + ' elegidos'
-  const progress = Math.min(100, needed ? total / needed * 100 : 0)
   const ctaText = canAdd ? 'Agregar combo al carrito' : complete ? 'Agregar combo al carrito' : remaining === 1 ? 'Elige 1 fragancia más' : 'Elige ' + remaining + ' fragancias más'
 
-  return <main className="combo-builder">
+  return <main className="combo-builder combo-editorial">
     <Helmet><title>{promo.name} | KiKi Fragancia</title></Helmet>
     <div className="combo-inner">
       <Link to="/promociones" className="combo-back"><span aria-hidden="true">←</span> Promociones</Link>
-      <header className="combo-heading">
-        <div>
-          <h1>{promo.name}</h1>
-          <p>Elige {needed} fragancias participantes. Puedes combinar o repetir modelos según disponibilidad.</p>
-        </div>
-        <div className="combo-heading-price">
-          <span>{needed} perfumes por</span>
-          <strong>{priceText(promo.price)}</strong>
-          <small>Exclusivo en divisas</small>
-        </div>
-      </header>
+      <ComboHeading promo={promo} eligible={eligible} />
       {promo.conditions && <details className="combo-terms">
         <summary>Condiciones de la promoción</summary>
         <p>{promo.conditions}</p>
@@ -97,12 +122,11 @@ function ComboBuilder({ promoId }) {
         <section className="combo-options" aria-label="Fragancias participantes">
           <div className="combo-options-heading">
             <h2>Elige tus fragancias</h2>
-            <span>{eligible.length} {eligible.length === 1 ? 'modelo' : 'modelos'}</span>
+            <span>{eligible.length} {eligible.length === 1 ? 'modelo disponible' : 'modelos disponibles'}</span>
           </div>
           <div className="combo-selection-mobile">
-            <div className="combo-progress-row"><strong>{selectionText}</strong><span>{total}/{needed}</span></div>
-            <div className="combo-progress" role="progressbar" aria-label="Fragancias seleccionadas" aria-valuemin={0} aria-valuemax={needed} aria-valuenow={Math.min(total, needed)}><span style={{ width: progress + '%' }} /></div>
-            {chosen.length > 0 && <SelectionList chosen={chosen} remaining={remaining} adjust={adjust} />}
+            <SelectionProgress total={total} needed={needed} selectionText={selectionText} />
+            <SelectionList chosen={chosen} remaining={remaining} adjust={adjust} />
           </div>
           {eligible.length >= 6 && <label className="combo-search">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m16.5 16.5 4 4"/></svg>
@@ -112,41 +136,37 @@ function ComboBuilder({ promoId }) {
           {!eligible.length ? <p className="combo-no-results">No hay modelos participantes disponibles en el catálogo.</p> : !visible.length ? <p className="combo-no-results">No encontramos coincidencias. Prueba otra búsqueda.</p> : <div className="combo-products">
             {visible.map(p => {
               const quantity = quantities[p.id] || 0
-              const disabled = total >= needed
+              const disabled = !quantity && total >= needed
               const img = resolveProductImage(p, 480)
               return <article key={p.id} className={'combo-product' + (quantity ? ' combo-product--selected' : '')}>
-                <div className="combo-product-photo">
-                  {img && <img src={img} srcSet={productImageSrcSet(p)} sizes="(max-width: 767px) 44vw, 23vw" alt={p.name} loading="lazy" decoding="async" />}
-                  {quantity > 0 && <span className="combo-product-check" aria-label="Seleccionado">✓</span>}
-                </div>
-                <div className="combo-product-info">
-                  <span className="combo-product-meta">{p.house} · {p.ml} ml</span>
-                  <h3>{p.name}</h3>
-                  {quantity === 0 ? <button type="button" className="combo-choose" disabled={disabled} onClick={() => adjust(p.id, 1)} aria-label={'Elegir ' + p.name}>Elegir <span aria-hidden="true">+</span></button> :
-                    <div className="combo-stepper">
-                      <button type="button" aria-label={'Quitar ' + p.name} onClick={() => adjust(p.id, -1)}>−</button>
-                      <span aria-live="polite">{quantity}</span>
-                      <button type="button" aria-label={'Agregar otra unidad de ' + p.name} disabled={disabled} onClick={() => adjust(p.id, 1)}>+</button>
-                    </div>}
-                </div>
+                <button type="button" className="combo-product-hit" aria-pressed={Boolean(quantity)} aria-label={'Seleccionar ' + p.name} disabled={disabled} onClick={() => adjust(p.id, quantity ? -1 : 1)}>
+                <span className="combo-product-photo">
+                  {img ? <img src={img} srcSet={productImageSrcSet(p)} sizes="(max-width: 767px) 44vw, 23vw" alt={p.name} loading="lazy" decoding="async" /> : <span className="combo-photo-empty">Sin foto</span>}
+                  <span className={'combo-product-check'+(quantity?' is-selected':'')} aria-hidden="true">{quantity?'✓':'+'}</span>
+                </span>
+                <span className="combo-product-info">
+                  <span className="combo-product-meta">{p.house} ({p.ml} ml)</span>
+                  <span className="combo-product-name">{p.name}</span>
+                  <span className="combo-choose" aria-hidden="true">{quantity?'Quitar selección':'Elegir'}{quantity ? <span>−</span> : null}</span>
+                </span>
+                </button>
               </article>
             })}
           </div>}
-          <p className="combo-note">Sujeto a disponibilidad. <a href={WhatsAppUrl} target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a></p>
+          <p className="combo-note">Sujeto a disponibilidad. <a href={whatsappLink(comboConsultation(promo,chosen),'combo_'+promo.id)} target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a></p>
         </section>
         <aside className="combo-summary">
-          <h2>Tu combo</h2>
-          <div className="combo-progress-row"><strong aria-live="polite">{selectionText}</strong><span>{total}/{needed}</span></div>
-          <div className="combo-progress" role="progressbar" aria-label="Fragancias seleccionadas" aria-valuemin={0} aria-valuemax={needed} aria-valuenow={Math.min(total, needed)}><span style={{ width: progress + '%' }} /></div>
+          <div className="combo-summary-heading"><h2>Tu combo</h2><span>{needed} perfumes</span></div>
+          <SelectionProgress total={total} needed={needed} selectionText={selectionText} />
           <SelectionList chosen={chosen} remaining={remaining} adjust={adjust} />
           <div className="combo-summary-price"><span>Precio promocional</span><strong>{priceText(promo.price)}</strong></div>
           <button type="button" className="combo-add" disabled={!canAdd} onClick={addCombo}>{ctaText}</button>
           {added && <button type="button" className="combo-view-cart" onClick={() => setDrawerOpen(true)}>Ver carrito</button>}
-          <small>Pago en divisas · Sujeto a disponibilidad</small>
+          <small>Pago en divisas. Sujeto a disponibilidad.</small>
         </aside>
       </div>
       {!drawerOpen && <div className="combo-mobile-summary">
-        <div className="combo-mobile-summary-copy"><span aria-live="polite">{selectionText}</span><strong>{priceText(promo.price)}</strong></div>
+        <div className="combo-mobile-summary-copy"><span aria-live="polite">{selectionText}</span><strong>{priceText(promo.price)}</strong><small>En divisas</small></div>
         {added ? <button type="button" className="combo-add" onClick={() => setDrawerOpen(true)}>Ver carrito</button> : <button type="button" className="combo-add" disabled={!canAdd} onClick={addCombo}>{ctaText}</button>}
       </div>}
     </div>

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import {canDisplayComboArtwork, unavailableArtworkModels} from '../src/lib/campaign-availability.js'
 import { getRetailPrice, formatBs } from '../src/lib/retail-prices.js'
 import { calculateCartPromotions } from '../src/lib/cart-promotions.js'
 import { readFileSync } from 'node:fs'
@@ -20,7 +21,7 @@ assert.match(api,/no-store/)
 assert.doesNotMatch(api,/token\s*:/)
 const store=readFileSync('src/pages/Tienda.jsx','utf8')
 assert.doesNotMatch(home,/landing-sticky-cta|showingPromos/)
-assert.match(home,/<Hero\s*\/>\s*<BlackFridaySection\s*\/>\s*<QuickGenero\s*\/>/)
+assert.match(home,/<Hero\s*\/>\s*<BlackFridaySection\s*\/>[\s\S]*?<QuickGenero\s*\/>/)
 assert.match(promo,/if\s*\(!campaigns\.length && !full\)\s*return null/)
 assert.match(promo,/buildPromotionCards\(products, promotions\)/)
 assert.match(promo,/resolveProductImage\(p, 480\)/)
@@ -38,7 +39,7 @@ assert.match(ann,/ann-mobile-content/)
 assert.match(promo,/usePromotionsStatus/)
 assert.match(ann,/promotions\.length > 0/)
 assert.doesNotMatch(ann,/Black Friday/)
-assert.match(store,/promotion\.id === requestedPromotion/)
+assert.match(store,/requestedPromotion\s*&&\s*promo\.id\s*!==\s*requestedPromotion/)
 assert.doesNotMatch(promo,/promo-campaign--featured|shown\[0\]/)
 assert.match(promo,/shown\.map\(campaign => <CampaignCard/)
 assert.match(promo,/<details className="promo-campaign-details">/)
@@ -49,17 +50,18 @@ assert.match(styles,/@media \(max-width: 767px\)/)
 assert.doesNotMatch(promo,/<img[^>]+logo/i)
 const now='2026-12-19T12:00:00Z'
 const rows=[
- {id:'combo',name:'Combo',active:true,count:3,priceUSD:60,productIds:[1,2,3]},
+ {id:'combo',name:'Combo',active:true,count:3,priceUSD:60,productIds:[1,2,3,8]},
  {id:'one',name:'Especial',active:true,count:1,priceUSD:20,productIds:[4]},
  {id:'sold-out',name:'Agotado',active:true,count:2,priceUSD:50,productIds:[5]},
  {id:'expired',name:'Vencido',active:true,count:2,priceUSD:50,productIds:[6],endsAt:'2026-12-01'},
  {id:'inactive',name:'Inactiva',active:false,count:2,priceUSD:50,productIds:[7]},
  {id:'missing',name:'Sin producto',active:true,count:2,priceUSD:50,productIds:[99]}
 ]
-const products=[{id:1},{id:2,agotado:true},{id:3},{id:4},{id:5,agotado:true},{id:6},{id:7}]
+const products=[{id:1},{id:2,agotado:true},{id:3},{id:4},{id:5,agotado:true},{id:6},{id:7},{id:8}]
 const cards=buildPromotionCards(products,sanitizePromotions(rows,now))
 assert.deepEqual(cards.map(p=>p.id),['combo','one'])
-assert.deepEqual(cards[0].products.map(p=>p.id),[1,3])
+assert.deepEqual(buildPromotionCards(products.filter(p=>p.id!==8),sanitizePromotions(rows,now)).map(p=>p.id),['one'])
+assert.deepEqual(cards[0].products.map(p=>p.id),[1,3,8])
 assert.equal(cards[0].price,60)
 assert.equal(cards[0].count,3)
 assert.deepEqual(buildPromotionCards(products,[]),[])
@@ -83,13 +85,16 @@ selection=adjustComboSelection(selection,eligible,1,1,2)
 selection=adjustComboSelection(selection,eligible,1,1,2)
 selection=adjustComboSelection(selection,eligible,2,1,2)
 assert.equal(getComboSelection(selection,eligible).total,2)
-assert.deepEqual(selection,{1:2})
+assert.deepEqual(selection,{1:1,2:1})
+assert.equal(getComboSelection({1:99},eligible).total,1)
+assert.equal(getComboSelection({1:1},[{id:1,agotado:true}]).total,0)
 selection=adjustComboSelection(selection,eligible,1,-1,2)
-selection=adjustComboSelection(selection,eligible,2,1,2)
+assert.deepEqual(selection,{2:1})
+selection=adjustComboSelection(selection,eligible,1,1,2)
 assert.deepEqual(selection,{1:1,2:1})
 assert.equal(getComboSelection(selection,[{id:1}]).total,1)
 assert.deepEqual(adjustComboSelection(selection,[{id:1}],2,1,2),{1:1})
-console.log('Combo selection caps, repeats, removal and live eligibility validated.')
+console.log('Combo selection caps, no repeats, removal and live eligibility validated.')
 
 assert.match(header,/mobile-theme-toggle/)
 assert.match(header,/Cambiar a modo claro/)
@@ -129,3 +134,64 @@ assert.doesNotMatch(detail,/ACORDES_POR_PRODUTO_FALLBACK|DEFAULT_CUANDO/)
 const retailRate=readFileSync('api/retail-rate.js','utf8')
 assert.match(retailRate,/tasaManual/)
 assert.doesNotMatch(retailRate,/token\s*:|dolarapi/)
+
+const comboStyles=readFileSync('src/pages/ArmarCombo.css','utf8')
+const editorialCampaign=readFileSync('src/components/RomeCampaign.jsx','utf8')
+assert.match(comboPage,/getCampaignArtwork\(\{\.\.\.promo, products:eligible\}\)/)
+assert.match(editorialCampaign,/isRomeCampaignReady\(campaign\)\|\|isGuessCampaignReady\(campaign\)/)
+assert.match(comboPage,/aria-pressed=\{Boolean\(quantity\)\}/)
+assert.match(comboPage,/const disabled = !quantity && total >= needed/)
+assert.match(comboPage,/adjust\(p.id, quantity \? -1 : 1\)/)
+assert.match(comboPage,/combo-progress--segments/)
+assert.match(comboPage,/role="progressbar"/)
+assert.match(comboStyles,/\.combo-heading-art img[\s\S]*?object-fit: contain/)
+assert.match(comboStyles,/\.combo-product-photo img[\s\S]*?object-fit: contain/)
+assert.match(comboStyles,/@media \(max-width: 767px\)/)
+assert.match(comboStyles,/prefers-reduced-motion: reduce/)
+console.log('Editorial combo: campaign artwork, intact images, accessible full-card selection, progress, mobile tray and reduced motion verified.')
+
+assert.match(editorialCampaign,/isRomeFemmeCampaignReady\(campaign\)/)
+assert.match(editorialCampaign,/rome-femme-campaign-desktop\.webp/)
+assert.match(editorialCampaign,/rome-femme-campaign-mobile\.webp/)
+assert.match(promo,/filtered\.find\(isRomeFemmeCampaignReady\)/)
+assert.match(promo,/getCampaignArtwork\(campaign\)/)
+
+assert.match(promo,/featured\.filter\(p => p\.id !== spotlight\.id\)/)
+assert.match(promo,/spotlight \? otherCampaigns : otherCampaigns\.slice\(0, 3\)/)
+assert.match(promo,/kf-editorial-offer-photo--campaign/)
+
+// A sold-out bottle never hides artwork if there are enough distinct live participants.
+const artworkCombo={id:'rome-man-collection',active:true,count:2,productIds:[636,65,634],products:[{id:636,agotado:true},{id:65},{id:634}]}
+assert.equal(canDisplayComboArtwork(artworkCombo),true)
+assert.equal(unavailableArtworkModels(artworkCombo,[636,65,634]),1)
+assert.equal(canDisplayComboArtwork({...artworkCombo,products:[{id:65},{id:65},{id:999}]}),false)
+assert.equal(canDisplayComboArtwork({...artworkCombo,active:false}),false)
+assert.equal(canDisplayComboArtwork({...artworkCombo,products:[{id:65},{id:634,agotado:true}]}),false)
+assert.match(editorialCampaign,/canDisplayComboArtwork\(campaign\)/)
+assert.match(comboPage,/artworkStockNotice\(artwork\)/)
+
+assert.match(editorialCampaign,/isOdysseyCampaignReady\(campaign\)/)
+assert.match(editorialCampaign,/odyssey-campaign-desktop\.webp/)
+assert.match(editorialCampaign,/odyssey-campaign-mobile\.webp/)
+assert.match(editorialCampaign,/ODYSSEY_MODELS=\[36,42,39,43\]/)
+assert.match(promo,/filtered\.find\(isOdysseyCampaignReady\)/)
+const odysseyCombo={id:'navidad-odyssey',active:true,count:2,productIds:[36,42,39,43,50],products:[{id:36},{id:42},{id:39},{id:43},{id:50,agotado:true}]}
+assert.equal(canDisplayComboArtwork(odysseyCombo),true)
+assert.equal(unavailableArtworkModels(odysseyCombo,[36,42,39,43]),0)
+assert.equal(canDisplayComboArtwork({...odysseyCombo,products:[{id:36},{id:39}]}),true)
+assert.equal(canDisplayComboArtwork({...odysseyCombo,products:[{id:36}]}),false)
+
+assert.match(editorialCampaign,/isYaraCampaignReady\(campaign\)/)
+assert.match(editorialCampaign,/isVersaceCampaignReady\(campaign\)/)
+assert.match(promo,/filtered\.find\(isYaraCampaignReady\)/)
+assert.match(promo,/filtered\.find\(isVersaceCampaignReady\)/)
+assert.match(editorialCampaign,/YARA_MODELS=\[202,203,204\]/)
+assert.match(editorialCampaign,/VERSACE_MODELS=\[246,625\]/)
+assert.match(comboPage,/combo-heading--yara/)
+assert.match(comboPage,/combo-heading--versace/)
+const yaraCombo={id:'promo-yara-collection',active:true,count:2,productIds:[202,203,204],products:[{id:202},{id:203},{id:204,agotado:true}]}
+assert.equal(canDisplayComboArtwork(yaraCombo),true)
+assert.equal(unavailableArtworkModels(yaraCombo,[202,203,204]),1)
+const versaceCombo={id:'navidad-versace-jeans',active:true,count:2,productIds:[246,625],products:[{id:246},{id:625}]}
+assert.equal(canDisplayComboArtwork(versaceCombo),true)
+assert.equal(canDisplayComboArtwork({...versaceCombo,products:[{id:246}]}),false)

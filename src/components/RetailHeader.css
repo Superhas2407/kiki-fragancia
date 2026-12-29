@@ -1,0 +1,138 @@
+/* Retail desktop header: an editorial wordmark at the center, a single, grouped
+   navigation row on the left, and the shopping tools together on the right.
+   Keep the existing 76px height and leave the mobile shell unchanged. */
+@media (min-width: 1024px) {
+  .kiki-header.on-landing .header-inner {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-rows: 76px;
+    column-gap: clamp(14px, 1.6vw, 28px);
+    padding-inline: clamp(20px, 2.5vw, 48px);
+  }
+  .kiki-header.on-landing .kiki-logo {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+  }
+  .kiki-header.on-landing .kiki-logo-img {
+    width: clamp(174px, 16vw, 252px);
+    height: auto;
+    max-height: 31px;
+    object-position: center;
+  }
+  .kiki-header.on-landing .home-header-nav {
+    grid-column: 1;
+    grid-row: 1;
+    display: flex;
+    align-self: center;
+    justify-self: start;
+    justify-content: flex-start;
+    align-items: center;
+    gap: clamp(12px, 1.5vw, 28px);
+    width: max-content;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .kiki-header.on-landing .kf-header-primary,
+  .kiki-header.on-landing .kf-header-categories {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    min-width: 0;
+    gap: clamp(10px, 1.35vw, 25px);
+  }
+  .kiki-header.on-landing .kf-header-primary {
+    position: relative;
+    padding-right: clamp(12px, 1.5vw, 28px);
+  }
+  .kiki-header.on-landing .kf-header-primary::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 0;
+    width: 1px;
+    height: 22px;
+    transform: translateY(-50%);
+    background: #b69a6955;
+    pointer-events: none;
+  }
+  .kiki-header.on-landing .home-header-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0;
+    font: 500 clamp(13px, 1.08vw, 16px)/1.25 'KikiGotham',var(--font-s),Arial,sans-serif;
+    letter-spacing: 0;
+    white-space: nowrap;
+    color: #f0ece5;
+  }
+  .kiki-header.on-landing .kf-header-primary a {
+    font-weight: 650;
+    color: #faf7f1;
+  }
+  .kiki-header.on-landing .home-header-nav a:hover { color: #dfb978; }
+  .kiki-header.on-landing .home-header-nav .header-promo-link { color: #e8bdcd; }
+  .kiki-header.on-landing .home-header-nav a:focus-visible,
+  .kiki-header.on-landing .header-icon-btn:focus-visible,
+  .kiki-header.on-landing .theme-toggle-btn:focus-visible {
+    outline: 2px solid #dfb978;
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+  .kiki-header.on-landing .header-util-right {
+    grid-column: 3;
+    grid-row: 1;
+    margin-right: 0;
+    justify-self: end;
+    gap: clamp(3px, .55vw, 9px);
+    min-width: 0;
+  }
+  .kiki-header.on-landing .header-util-right .header-icon-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .kiki-header.on-landing .header-util-right .header-icon-btn svg {
+    width: 23px;
+    height: 23px;
+    flex-shrink: 0;
+  }
+  .kiki-header.on-landing .theme-toggle-btn {
+    font-size: 22px;
+    color: #f8f3e9;
+    border-color: transparent;
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .kiki-header.on-landing .theme-toggle-btn:hover {
+    border-color: #a98c5b;
+    color: #dfb978;
+  }
+}
+@media (min-width: 1280px) {
+  .kiki-header.on-landing .header-search-trigger {
+    width: clamp(164px, 13vw, 212px);
+    gap: 9px;
+    justify-content: flex-start !important;
+    padding: 8px 5px !important;
+    border: 0 !important;
+    border-bottom: 1px solid #b69a6970 !important;
+    border-radius: 0;
+    background: transparent !important;
+  }
+  .kiki-header.on-landing .home-search-label {
+    font-size: 13px;
+    color: #e8e2d9;
+    font-weight: 500;
+  }
+  .kiki-header.on-landing .header-search-trigger svg { width: 21px; height: 21px; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .kiki-header.on-landing .header-inner { gap: 14px; padding-inline: 20px; }
+  .kiki-header.on-landing .home-header-nav { gap: 9px; }
+  .kiki-header.on-landing .kf-header-primary,
+  .kiki-header.on-landing .kf-header-categories { gap: 8px; }
+  .kiki-header.on-landing .kf-header-primary { padding-right: 9px; }
+  .kiki-header.on-landing .home-header-nav a { font-size: 13px; }
+  .kiki-header.on-landing .header-util-right { gap: 2px; }
+  .kiki-header.on-landing .header-search-trigger { width: 44px; }
+  .kiki-header.on-landing .home-search-label { display: none; }
+}

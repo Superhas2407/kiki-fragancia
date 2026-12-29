@@ -1,0 +1,10 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {currencyToCents,memberCode,receiptRef,validateSale,parseRewardsStatus,isRewardsUnconfigured} from '../src/lib/rewards.js'
+test('exact decimal cents and boundaries',()=>{assert.equal(currencyToCents('12,34'),1234);assert.equal(currencyToCents('0.01'),1);assert.equal(currencyToCents('100000'),10000000);for(const v of ['0','-10','1.234','1e2','100000.01','abc','1,2.3'])assert.equal(currencyToCents(v),null)})
+test('member and receipt are canonical and validated',()=>{assert.equal(memberCode('kf-0123456789abcdef'),'KF-0123456789ABCDEF');assert.equal(memberCode('x'),null);assert.equal(receiptRef('store-001'),'STORE-001');assert.equal(receiptRef('abc with spaces'),null)})
+test('sale needs verified checkbox, exact member, ref, channel, amount',()=>{const input={code:'KF-0123456789ABCDEF',receipt:'store-001',channel:'store',amount:'42.50',verified:true};assert.deepEqual(validateSale(input),{p_code:input.code,p_receipt:'STORE-001',p_amount_cents:4250,p_channel:'store'});assert.equal(validateSale({...input,verified:false}),null);assert.equal(validateSale({...input,channel:'other'}),null)})
+test('unconfigured and disabled is not a fictional zero balance',()=>assert.deepEqual(parseRewardsStatus({enabled:false,pointsPerUsd:null,member:null}),{enabled:false,pointsPerUsd:null,member:null}))
+test('reject fabricated or malformed points status',()=>{assert.throws(()=>parseRewardsStatus({enabled:true,pointsPerUsd:null,member:null}));assert.throws(()=>parseRewardsStatus({enabled:false,member:{code:'KF-0123456789ABCDEF',balance:-2,history:[]}}));assert.throws(()=>parseRewardsStatus({enabled:false}))})
+test('zero balance is real only for returned member',()=>assert.equal(parseRewardsStatus({enabled:true,pointsPerUsd:1,member:{code:'KF-0123456789ABCDEF',balance:0,history:[]}}).member.balance,0))
+test('distinguish absent migration from network errors',()=>{assert.equal(isRewardsUnconfigured({code:'PGRST202'}),true);assert.equal(isRewardsUnconfigured({code:'500'}),false)})

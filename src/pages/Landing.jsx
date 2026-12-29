@@ -3,12 +3,14 @@ import DeferredSection from '../components/DeferredSection'
 import { lazy, Suspense } from 'react'
 import { Helmet } from 'react-helmet-async'
 import Hero from '../components/Hero'
-import NewLaunchBanner from '../components/NewLaunchBanner'
 import BestsellerRow from '../components/BestsellerRow'
 import QuickGenero from '../components/QuickGenero'
 import { useIndexProducts } from '../context/SanityProductsContext'
 import { toSlug } from '../lib/slugs'
+import './LandingSections.css'
 
+const PersonalDiscovery = lazy(() => import('../components/PersonalDiscovery').then(m=>({default:m.PersonalDiscovery})))
+const RecentlyViewed = lazy(() => import('../components/PersonalDiscovery').then(m=>({default:m.RecentlyViewed})))
 const MustHaveMen   = lazy(() => import('../components/MustHaveMen'))
 const QuickOcasion  = lazy(() => import('../components/QuickOcasion'))
 const MustHaveWomen = lazy(() => import('../components/MustHaveWomen'))
@@ -44,7 +46,7 @@ export default function Landing() {
         <meta property="og:description" content="Más de 300 fragancias árabes, de diseñador y nicho 100% originales. Envío a todo Venezuela." />
         <meta property="og:url" content="https://kikifragancia.com" />
         <meta property="og:type" content="website" />
-        <meta property="og:image" content="https://kikifragancia.com/hero/kiki-hero-desktop.webp" />
+        <meta property="og:image" content="https://kikifragancia.com/hero/kiki-editorial-desktop.webp" />
         <link rel="canonical" href="https://kikifragancia.com" />
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Helmet>
@@ -53,8 +55,8 @@ export default function Landing() {
         <Hero />
         <BlackFridaySection />
         <QuickGenero />
+        <Suspense fallback={null}><div className="kfp-wide"><PersonalDiscovery/><RecentlyViewed/></div></Suspense>
         <BestsellerRow />
-        <NewLaunchBanner />
         <DeferredSection><Suspense fallback={<SectionFallback />}>
           <MustHaveMen />
         </Suspense></DeferredSection>

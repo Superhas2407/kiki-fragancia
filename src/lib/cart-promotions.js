@@ -23,9 +23,44 @@ export function calculateCartPromotions(items, currency = 'usd', promotions = []
       }
       continue
     }
-    const count = Math.floor(units.length / promo.count)
-    for (let n = 0; n < count; n++) {
-      const group = units.slice(n * promo.count, (n + 1) * promo.count)
+    // A model can contribute at most one unit to each complete combo.
+    const byModel = new Map()
+    for (const unit of units) {
+      const key = String(unit.id)
+      if (!byModel.has(key)) byModel.set(key, [])
+      byModel.get(key).push(unit)
+    }
+    const buckets = [...byModel.values()]
+    // Find the maximum number of complete groups of distinct models.
+    let low = 0, high = Math.floor(units.length / promo.count)
+    while (low < high) {
+      const mid = Math.ceil((low + high) / 2)
+      const usable = buckets.reduce((sum, bucket) => sum + Math.min(mid, bucket.length), 0)
+      if (usable >= mid * promo.count) low = mid
+      else high = mid - 1
+    }
+    const count = low
+    if (!count) continue
+    // Choose the most valuable eligible units while respecting the per-model cap.
+    const selected = buckets.flatMap(bucket => bucket.slice(0, count))
+      .sort((a,b) => b.amount - a.amount).slice(0, count * promo.count)
+    const selectedByModel = new Map()
+    for (const unit of selected) {
+      const key = String(unit.id)
+      if (!selectedByModel.has(key)) selectedByModel.set(key, [])
+      selectedByModel.get(key).push(unit)
+    }
+    const groups = Array.from({length: count}, () => ({units: [], total: 0}))
+    // Give each model to different groups, keeping group sizes balanced.
+    for (const modelUnits of selectedByModel.values()) {
+      const targets = [...groups].sort((a,b) => a.units.length - b.units.length || a.total - b.total)
+      modelUnits.forEach((unit,i) => {
+        targets[i].units.push(unit)
+        targets[i].total += unit.amount
+      })
+    }
+    for (const {units: group} of groups) {
+      if (group.length !== promo.count || new Set(group.map(u => String(u.id))).size !== promo.count) continue
       const original = group.reduce((sum, unit) => sum + unit.amount, 0)
       // No aumentar el precio si un combo cuesta más que sus productos sueltos.
       if (original < promo.price) continue

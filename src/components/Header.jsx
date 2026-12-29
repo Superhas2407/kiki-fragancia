@@ -1,5 +1,6 @@
 import { lazy, Suspense, useState, useEffect, useRef, useMemo } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
+import './RetailHeader.css'
 import { useCartContext } from '../context/CartContext'
 import { useWishlist } from '../context/WishlistContext'
 import { useTheme } from '../context/ThemeContext'
@@ -22,9 +23,9 @@ const MEGA_CATS = [
   { label: 'Hombre',    to: '/tienda?genero=Masculino', img: '/silhouettes/mega-hombre.jpeg',    sub: 'Fragancias masculinas'  },
   { label: 'Mujer',     to: '/tienda?genero=Femenino',  img: '/silhouettes/mega-mujer.jpeg',     sub: 'Fragancias femeninas'   },
   { label: 'Unisex',    to: '/tienda?genero=Unisex',    img: '/silhouettes/mega-unisex.jpeg',    sub: 'Para todos'             },
-  { label: 'Árabes',    to: '/tienda?tipo=arabes',      img: '/silhouettes/mega-arabes.jpeg',    sub: 'Oud · Amaderado · Ámbar'},
+  { label: 'Árabes',    to: '/tienda?tipo=arabes',      img: '/silhouettes/mega-arabes.jpeg',    sub: 'Oud, maderas y ámbar'},
   { label: 'Diseñador', to: '/tienda?tipo=disenador',   img: '/silhouettes/mega-disenador.jpeg', sub: 'Marcas de lujo'         },
-  { label: 'Nicho',     to: '/tienda?tipo=nicho',       img: '/silhouettes/mega-nicho.jpeg',     sub: 'Exclusivo · Artesanal'  },
+  { label: 'Nicho',     to: '/tienda?tipo=nicho',       img: '/silhouettes/mega-nicho.jpeg',     sub: 'Exclusivo y artesanal'  },
 ]
 
 const CartIcon = ({ size = 18 }) => (
@@ -247,19 +248,21 @@ export default function Header() {
     setSearchOpen(false)
   }
 
+  const desktopThemeToggle = (
+    <span className="header-mobile-hide">
+      <button onClick={toggle} className="theme-toggle-btn"
+        aria-label={theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}>
+        {theme === 'dark' ? '☀' : '☾'}
+      </button>
+    </span>
+  )
+
   return (
     <>
       <header className={`kiki-header${useRetailHeader ? ' on-landing' : ''}`}>
         <div className="header-inner">
-          {/* LEFT — mobile: hamburger | desktop: currency + theme */}
-          <div className="header-util-left">
-            <span className="header-mobile-hide">
-              <button onClick={toggle} className="theme-toggle-btn"
-                aria-label={theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}>
-                {theme === 'dark' ? '☀' : '☾'}
-              </button>
-            </span>
-          </div>
+          {/* Keep the legacy desktop shell on non-retail routes. */}
+          {!useRetailHeader && <div className="header-util-left">{desktopThemeToggle}</div>}
 
           {/* CENTER — logo */}
           <Link to="/" className="kiki-logo">
@@ -290,12 +293,16 @@ export default function Header() {
           </div>
 
           {useRetailHeader && <nav className="home-header-nav" aria-label="Categorías principales">
-            <Link to="/tienda">Tienda</Link>
-            <Link to="/promociones" className="header-promo-link" aria-current={isPromos ? 'page' : undefined}>Promociones</Link>
-            <Link to="/tienda?genero=Masculino">Hombre</Link>
-            <Link to="/tienda?genero=Femenino">Mujer</Link>
-            <Link to="/tienda?genero=Unisex">Unisex</Link>
-            <Link to="/tienda?tipo=arabes">Árabes</Link>
+            <div className="kf-header-primary" role="group" aria-label="Tienda y promociones">
+              <Link to="/tienda">Tienda</Link>
+              <Link to="/promociones" className="header-promo-link" aria-current={isPromos ? 'page' : undefined}>Promociones</Link>
+            </div>
+            <div className="kf-header-categories" role="group" aria-label="Fragancias por categoría">
+              <Link to="/tienda?genero=Masculino">Hombre</Link>
+              <Link to="/tienda?genero=Femenino">Mujer</Link>
+              <Link to="/tienda?genero=Unisex">Unisex</Link>
+              <Link to="/tienda?tipo=arabes">Árabes</Link>
+            </div>
           </nav>}
 
           {/* RIGHT — currency pill (mobile) + search + wishlist (desktop) + cart */}
@@ -326,11 +333,13 @@ export default function Header() {
               {userMenuOpen && session && (
                 <div className="kf-account-popover">
                   <strong>Mi cuenta</strong><p>{session.user.email}</p>
+                  <button type="button" onClick={() => { setUserMenuOpen(false); navigate('/mi-cuenta') }}>Ir a mi cuenta</button>
                   <button onClick={async () => { await (await getSupabase()).auth.signOut(); setUserMenuOpen(false) }}>Cerrar sesión</button>
                 </div>
               )}
             </span>
             <CartButton />
+            {useRetailHeader && desktopThemeToggle}
           </div>
         </div>
 
@@ -385,6 +394,7 @@ export default function Header() {
           </div>
           {session ? <>
             <p className="mobile-account-email">{session.user.email}</p>
+            <button className="mobile-account-primary" type="button" onClick={() => { setMenuOpen(false); navigate('/mi-cuenta') }}>Ir a mi cuenta</button>
             <button className="mobile-account-primary" onClick={async () => { await (await getSupabase()).auth.signOut(); setMenuOpen(false) }}>Cerrar sesión</button>
           </> : <div className="kf-account-guest"><p>Guarda tus favoritos y accede a ellos desde cualquier dispositivo.</p><button className="mobile-account-primary" onClick={() => { setMenuOpen(false); setAuthInitialTab('login'); setAuthOpen(true) }}>Iniciar sesión</button><button className="kf-account-register" onClick={() => { setMenuOpen(false); setAuthInitialTab('register'); setAuthOpen(true) }}>Crear cuenta</button></div>}
           <div className="mobile-account-setting">

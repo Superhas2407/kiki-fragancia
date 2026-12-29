@@ -1,0 +1,134 @@
+/* Collection campaign cards - intentionally isolated from occasion tiles. */
+.kf-landing .kf-collection-gallery {
+  padding: var(--home-section-y, 44px) var(--home-gutter, 5vw);
+  /* Fine horizontal brass inlays, kept behind the photographic cards. */
+  background:
+    linear-gradient(90deg, #5e472c00, #c8a76da6 18%, #c8a76d70 50%, #c8a76da6 82%, #5e472c00) center 10px / 100% 4px no-repeat,
+    linear-gradient(90deg, #5e472c00, #c8a76d60 24%, #c8a76d60 76%, #5e472c00) center 18px / 100% 2px no-repeat,
+    linear-gradient(90deg, #5e472c00, #c8a76da6 18%, #c8a76d70 50%, #c8a76da6 82%, #5e472c00) center calc(100% - 10px) / 100% 4px no-repeat,
+    linear-gradient(90deg, #5e472c00, #c8a76d60 24%, #c8a76d60 76%, #5e472c00) center calc(100% - 18px) / 100% 2px no-repeat,
+    repeating-linear-gradient(180deg, transparent 0 121px, #c8a76d65 121px 125px, transparent 125px 131px, #c8a76d35 131px 133px, transparent 133px 144px),
+    radial-gradient(ellipse at 50% 0%, #30271f 0%, #1c1815 48%, #111110 100%);
+  color: #f5f0e7;
+  border-top: 1px solid #a7885438;
+  border-bottom: 1px solid #a7885438;
+}
+.kf-collection-heading {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: clamp(14px, 2vw, 28px); margin: 0 0 clamp(18px, 2vw, 28px);
+}
+.kf-landing .kf-collection-heading h2 {
+  margin: 0; font: 650 var(--home-title-size, clamp(27px, 3vw, 44px))/1.12 var(--home-font, inherit);
+  letter-spacing: normal; color: #f5f0e7;
+}
+.kf-collection-all {
+  display: inline-flex; align-items: center; gap: 9px; white-space: nowrap;
+  color: #dfc18a; text-decoration: none;
+  border-bottom: 1px solid #dfc18a86; padding: 5px 0;
+  font-size: 13px; font-weight: 600;
+}
+.kf-collection-all:hover { text-decoration: underline; }
+.kf-collection-grid {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 1.5vw, 24px);
+}
+.kf-collection-tile {
+  display: block; position: relative; min-width: 0; aspect-ratio: 4 / 5;
+  border-radius: 7px; overflow: hidden; isolation: isolate;
+  color: #fff8ec; text-decoration: none; background: #36291e;
+  box-shadow: 0 8px 22px #0005, 0 0 0 1px #dfc18a30;
+  transition: box-shadow .25s ease, transform .25s ease;
+}
+.kf-collection-tile img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center;
+}
+.kf-collection-tile::before {
+  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, transparent 62%, #150f0b18 70%, #150f0bbd 100%);
+}
+.kf-collection-tile::after {
+  content: ''; position: absolute; inset: 8px; z-index: 2; pointer-events: none;
+  border: 1px solid #f3daad72; border-radius: 3px;
+  transition: border-color .25s ease;
+}
+.kf-collection-caption {
+  position: absolute; z-index: 3; inset: auto clamp(17px, 1.65vw, 28px) clamp(17px, 1.65vw, 28px);
+  display: flex; align-items: center; justify-content: space-between; gap: 7px;
+}
+.kf-landing .kf-collection-name {
+  color: #fff8ec; font-size: clamp(21px, 2.15vw, 38px); font-weight: 650;
+  line-height: 1.08; letter-spacing: normal; text-shadow: 0 2px 8px #120c08bb;
+}
+.kf-collection-arrow {
+  display: flex; align-items: center; justify-content: center;
+  width: clamp(34px, 3vw, 48px); height: clamp(34px, 3vw, 48px);
+  box-sizing: border-box; padding: 0; flex: none; border-radius: 50%; border: 1px solid #f3daadbb;
+  color: #ffefd1; background: #1d130e45; line-height: 0;
+  transition: background .25s, color .25s;
+}
+.kf-collection-arrow svg {
+  display: block; width: 50%; height: 50%; flex: none; margin: 0; overflow: visible;
+}
+.kf-collection-tile:focus-visible, .kf-collection-all:focus-visible {
+  outline: 3px solid #b98a40; outline-offset: 3px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .kf-collection-tile:hover { transform: translateY(-3px); box-shadow: 0 14px 28px #0007, 0 0 0 1px #dfc18a9c; }
+  .kf-collection-tile:hover::after { border-color: #f3daad; }
+  .kf-collection-tile:hover .kf-collection-arrow { background: #e9d0a2; color: #21180e; }
+}
+@media (max-width: 899px) {
+  .kf-collection-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .kf-collection-caption { inset: auto 14px 14px; }
+  .kf-landing .kf-collection-name { font-size: clamp(17px, 5vw, 27px); }
+  .kf-collection-arrow { width: 33px; height: 33px; }
+  .kf-collection-tile::after { inset: 6px; }
+}
+@media (max-width: 380px) {
+  .kf-collection-caption { inset: auto 11px 11px; gap: 4px; }
+  .kf-collection-arrow { width: 28px; height: 28px; }
+  .kf-collection-all { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kf-collection-tile, .kf-collection-tile::after, .kf-collection-arrow { transition: none; }
+  .kf-collection-tile:hover { transform: none; }
+}
+
+/* Desktop: a spacious gallery with brass edge detailing, not a striped wall. */
+@media (min-width: 900px) {
+  .kf-landing .kf-collection-gallery {
+    --collection-inset: max(clamp(28px, 4vw, 78px), calc((100% - 1480px) / 2));
+    --collection-rule-width: min(92%, 1480px);
+    padding: clamp(48px, 4.4vw, 76px) var(--collection-inset) clamp(48px, 4.4vw, 76px);
+    background:
+      linear-gradient(90deg, #b99a6300, #b99a63bc 18%, #c5a774b0 82%, #b99a6300) center 17px / var(--collection-rule-width) 3px no-repeat,
+      linear-gradient(90deg, #b99a6300, #b99a634f 18%, #b99a634f 82%, #b99a6300) center 24px / var(--collection-rule-width) 1px no-repeat,
+      linear-gradient(90deg, #b99a6300, #b99a63bc 18%, #c5a774b0 82%, #b99a6300) center calc(100% - 20px) / var(--collection-rule-width) 3px no-repeat,
+      linear-gradient(90deg, #b99a6300, #b99a634f 18%, #b99a634f 82%, #b99a6300) center calc(100% - 26px) / var(--collection-rule-width) 1px no-repeat,
+      radial-gradient(ellipse at 50% 0%, #312820 0%, #201a16 35%, #141311 75%);
+    border-color: #b99a632e;
+  }
+  .kf-collection-heading {
+    align-items: center; margin-bottom: clamp(22px, 2.35vw, 36px);
+  }
+  .kf-landing .kf-collection-heading h2 {
+    display: flex; align-items: center; gap: 16px;
+    font-size: clamp(29px, 3vw, 44px);
+  }
+  .kf-collection-heading h2::before {
+    content: ''; width: 34px; height: 3px; flex: none; background: #c7a76d;
+  }
+  .kf-collection-heading .kf-collection-all {
+    font-size: 14px; padding: 8px 0;
+  }
+  .kf-collection-grid { gap: clamp(15px, 1.45vw, 25px); }
+  .kf-collection-tile {
+    border-radius: 5px;
+    box-shadow: 0 8px 22px #0005, 0 0 0 1px #c7a76d35;
+  }
+  .kf-collection-tile::after { inset: 9px; border-color: #f3daad80; }
+}
+@media (max-width: 899px) {
+  .kf-collection-heading { gap: 12px; }
+}

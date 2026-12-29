@@ -1,3 +1,4 @@
+import { formatPresentation } from '../lib/storefront-copy'
 import React, { useState, useEffect, useMemo } from 'react'
 import { Link, useParams, useNavigate } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
@@ -14,6 +15,13 @@ import { usePromotions } from '../context/PromotionsContext'
 import { NOTES_IMAGES } from '../data/notes-images'
 import { useWishlist } from '../context/WishlistContext'
 import Footer from '../components/Footer'
+import {ProductReviews} from '../components/ProductReviews'
+import {ProductAffinity,RecentlyViewed} from '../components/PersonalDiscovery'
+import {RestockButton} from '../components/RestockWatch'
+import {useRecentViews} from '../context/RecentViewsContext'
+import {productWear} from '../data/wear-index'
+import {useContactStock} from '../hooks/useContactStock'
+import {contactProduct,productConsultation,productShare,shareText,whatsappLink} from '../lib/whatsapp-messages'
 
 // SVG icons per note family — no emoji, consistent with luxury aesthetic
 const NOTE_ICONS = {
@@ -586,450 +594,7 @@ const ACORDES_POR_PRODUCTO = {
   442: [["frutal",90],["dulce",85],["floral",80],["fresco",75]]
 }
 
-const CUANDO_POR_PRODUCTO = {
-  1: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  2: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  3: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  4: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  5: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  6: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  7: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  8: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  9: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  10: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  11: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  12: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  13: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  14: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  15: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  16: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  17: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  18: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  19: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  20: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  21: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  22: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  23: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  24: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  25: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  26: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  27: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  28: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  29: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  30: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  31: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  32: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  33: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  34: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  35: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  36: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  37: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  38: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  39: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  40: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  41: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  42: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  43: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  44: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  45: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  46: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  47: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  48: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  49: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  50: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  51: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  52: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  53: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  54: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  55: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  56: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  57: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  58: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  59: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  60: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  61: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  62: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  63: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  64: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  65: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  66: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  67: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  68: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  69: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  70: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  71: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  72: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  73: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  74: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  75: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  76: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  77: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  78: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  79: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  80: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  81: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  82: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  83: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  84: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  85: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  86: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  87: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  88: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  89: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  90: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  91: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  92: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  93: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  94: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  95: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  96: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  97: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  98: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  99: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  100: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  101: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  102: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  103: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  104: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  105: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  106: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  107: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  108: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  109: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  110: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  111: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  112: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  113: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  114: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  115: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  116: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  117: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  118: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  119: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  120: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  121: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  122: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  123: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  124: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  125: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  126: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  127: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  128: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  129: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  130: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  131: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  132: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  133: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  134: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  135: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  136: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  137: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  138: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  139: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  140: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  141: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  142: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  143: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  144: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  145: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  146: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  147: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  148: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  149: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  150: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  151: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  152: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  153: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  154: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  155: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  156: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  157: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  158: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  159: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  160: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  161: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  162: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  163: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  164: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  165: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  166: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  167: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  168: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  169: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  170: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  171: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  172: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  173: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  174: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  175: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  176: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  177: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  178: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  179: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  180: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  181: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  182: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  183: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  184: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  185: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  186: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  187: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  188: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  189: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  190: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  191: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  192: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  193: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  194: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  195: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  196: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  197: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  198: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  199: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  200: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  201: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  202: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  203: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  204: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  205: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  206: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  207: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  208: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  209: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  210: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  211: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  212: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  213: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  214: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  215: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  216: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  217: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  218: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  219: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  220: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  221: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  222: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  223: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  224: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  225: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  226: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  227: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  228: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  229: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  230: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  231: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  232: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  233: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  234: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  235: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  236: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  237: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  238: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  239: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  240: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  241: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  242: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  243: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  244: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  245: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  246: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  247: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  248: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  249: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  250: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  251: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  252: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  253: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  254: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  255: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  256: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  257: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  258: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  259: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  260: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  261: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  262: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  263: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  264: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  265: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  266: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  267: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  268: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  269: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  270: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  271: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  272: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  273: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  274: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  275: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  276: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  277: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  278: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  279: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  280: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  281: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  282: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  283: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  284: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  285: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  286: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  287: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  288: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  289: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  290: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  291: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  292: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  293: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  294: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  295: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  296: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  297: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  298: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  299: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  300: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  301: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  302: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  303: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  304: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  305: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  306: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  307: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  308: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  309: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  310: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  311: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  312: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  313: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  314: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  315: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  316: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  317: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  318: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  319: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  320: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  321: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  322: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  323: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  324: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  325: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  326: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  327: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  328: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  329: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  330: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  331: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  332: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  333: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  334: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  335: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  336: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  337: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  338: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  339: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  340: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  341: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  342: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  343: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  344: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  345: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  346: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  347: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  348: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  349: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  350: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  351: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  352: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  353: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  354: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  355: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  356: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  357: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  358: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  359: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  360: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  361: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  362: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  363: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  364: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  365: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  366: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  367: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  368: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  369: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  370: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  371: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  372: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  373: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  374: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  375: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  376: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  377: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  378: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  379: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  380: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  381: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  382: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  383: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  384: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  385: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  386: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  387: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  388: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  389: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  390: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  391: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  392: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  393: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  394: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  395: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  396: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  397: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  398: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  399: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  400: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  401: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  402: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  403: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  404: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  405: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  406: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  407: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  408: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  409: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  410: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  411: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  412: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  413: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  414: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  415: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  416: { clima: [["Época seca","sun",true],["Lluviosa","rain",true]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  417: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  418: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  419: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  420: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  421: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  422: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  423: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  424: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  425: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  426: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",true]] },
-  427: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  428: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  429: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  430: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  431: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  432: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  433: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  434: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  435: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  436: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  437: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  438: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  439: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  440: { clima: [["Época seca","sun",false],["Lluviosa","rain",true]], momentos: [["Día","sun",false],["Noche","moon",true]] },
-  441: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] },
-  442: { clima: [["Época seca","sun",true],["Lluviosa","rain",false]], momentos: [["Día","sun",true],["Noche","moon",false]] }
-}
+
 const ACORDE_COLOR = {
   dulce:'#E8566C','cálido especiado':'#D4724A', avainillado:'#D4C07A',
   ámbar:'#C4722A', canela:'#A0522D', amaderado:'#8B6914', seco:'#8B7355',
@@ -1107,7 +672,7 @@ function RelatedProducts({ product, tasa, oferta }) {
       <div className="pd-related-inner">
         <div className="pd-discovery-heading">
           <div>
-            <h2 id="pd-related-heading">También te puede gustar</h2>
+            <h2 id="pd-related-heading">Fragancias similares</h2>
             <p>Descubre fragancias con afinidades a tu elección.</p>
           </div>
         </div>
@@ -1124,7 +689,7 @@ function RelatedProducts({ product, tasa, oferta }) {
                   {img ? <img src={img} alt="" loading="lazy" onError={e => { e.currentTarget.hidden = true }} /> : null}
                 </div>
                 <div className="pd-discovery-info">
-                  <span className="pd-discovery-brand">{p.house}{p.ml ? ' · ' + p.ml + ' ml' : ''}</span>
+                  <span className="pd-discovery-brand">{p.house}{p.ml ? ' (' + p.ml + ' ml)' : ''}</span>
                   <h3>{name}</h3>
                   {dayPrice || price.special ? <span className="pd-discovery-promo">Oferta en divisas</span> : promo?.count >= 2 ? <span className="pd-discovery-promo">Participa en combo</span> : null}
                   <div className="pd-discovery-price">
@@ -1139,7 +704,7 @@ function RelatedProducts({ product, tasa, oferta }) {
         </div>
         <div className="pd-discovery-actions">
           {related.length > 3 && <button type="button" onClick={() => setExpanded(v => !v)} aria-expanded={expanded}>{expanded ? 'Ver menos' : 'Ver más recomendaciones'} <span aria-hidden="true">{expanded ? '−' : '+'}</span></button>}
-          <Link to="/tienda">Explorar la tienda <span aria-hidden="true">→</span></Link>
+          <Link to="/tienda">Explorar la tienda</Link>
         </div>
       </div>
     </section>
@@ -1150,12 +715,13 @@ export default function ProductDetail() {
   const { id } = useParams()
   const navigate = useNavigate()
   const { addItem } = useCartContext()
-  const { toggle: toggleWishlist, isWishlisted } = useWishlist()
+  const { toggle: toggleWishlist, isWishlisted, busy:wishlistBusy, status:wishlistStatus } = useWishlist()
   const promotions = usePromotions()
   const tasa = useTasaCambio()
   const oferta = useOfertaDelDia() // { id, setAt, precio } del producto activo en /kiki-desk, o null
 
   const indexProducts = useIndexProducts()
+  const {record:recordView}=useRecentViews()
 
   // Slug fallback: si ningún producto matchea el slug exacto (típicamente porque
   // el nombre cambió en Sanity y el slug quedó viejo), busca por casa + ml —
@@ -1187,6 +753,7 @@ export default function ProductDetail() {
   }, [id, indexProducts])
   const resolvedNumericId = localProduct?.id ?? (isNaN(numericId) ? null : numericId)
   const liveData = useSanityProduct(resolvedNumericId)
+  const contactRows = useContactStock([resolvedNumericId])
   const [mounted,      setMounted]      = useState(false)
   const [added,        setAdded]        = useState(false)
 
@@ -1249,6 +816,8 @@ export default function ProductDetail() {
     _ofertaDelDiaActiva: true,
   } : rawProduct
   const storePromotion = promotionForProduct(product, promotions)
+  const viewedId=product?.id
+  useEffect(()=>{if(viewedId!=null)recordView(viewedId)},[viewedId,recordView])
 
   // Si el producto se resolvió por un slug viejo (nombre cambiado en Sanity), corrige
   // silenciosamente la URL a la canónica actual — sin recargar ni mostrar "no encontrado".
@@ -1280,30 +849,23 @@ export default function ProductDetail() {
 
   const canonicalUrl = `https://kikifragancia.com/tienda/${toSlug(product.house, product.name, product.ml)}`
 
-  const waPrecio = product.precioUSD > 0 ? ` — REF ${product.precioUSD}` : ''
-  const waMl = product.ml ? ` ${product.ml}ml` : ''
-  const waMsg = encodeURIComponent(
-    `Hola! Me interesa el *${product.house} ${product.name}*${waMl}${waPrecio ? ` (REF $${product.precioUSD})` : ''}. ¿Tienen disponibilidad?\n\n${canonicalUrl}`
-  )
-  const waUrl = `https://wa.me/584149112002?text=${waMsg}&ref=detalle_${product.id}`
-
-  function handleShare() {
-    const shareData = {
-      title: `${product.house} ${product.name}${product.ml ? ` ${product.ml}ml` : ''}`,
-      text: `${product.house} ${product.name}${product.ml ? ` ${product.ml}ml` : ''}${product.precioUSD > 0 ? ` — REF $${product.precioUSD}` : ''} · KiKi Fragancia`,
-      url: canonicalUrl,
-    }
+  const contact = contactProduct(product,contactRows)
+  const waUrl = whatsappLink(productConsultation(contact,canonicalUrl,tasa,promotions,oferta,qty),'detalle_'+product.id)
+  const shareData = productShare(contact,canonicalUrl,tasa,promotions,oferta)
+  async function handleShare() {
     if (navigator.share) {
-      navigator.share(shareData).then(() => {
+      try {
+        await navigator.share(shareData)
         setShareState('shared')
-        setTimeout(() => setShareState('idle'), 2500)
-      }).catch(() => {})
-    } else {
-      navigator.clipboard.writeText(canonicalUrl).then(() => {
-        setShareState('copied')
-        setTimeout(() => setShareState('idle'), 2500)
-      })
+        setTimeout(() => setShareState('idle'),2500)
+        return
+      } catch(error) { if(error?.name==='AbortError')return }
     }
+    try {
+      await navigator.clipboard.writeText(shareText(shareData))
+      setShareState('copied')
+    } catch { setShareState('error') }
+    setTimeout(() => setShareState('idle'),2500)
   }
 
   const descripcion = product.descripcion || (product.description ? product.description.replace(/\*\*/g, '') : null)
@@ -1314,7 +876,8 @@ export default function ProductDetail() {
   const acordes = product._sanityAcordes
     ? product._sanityAcordes.map(a => [a.label, a.pct])
     : (ACORDES_POR_PRODUCTO[product.id] || [])
-  const cuando = product._sanityWhen || CUANDO_POR_PRODUCTO[product.id] || null
+  const wear=productWear({...product,cuandoDia:liveData?.cuandoDia??product.cuandoDia,cuandoNoche:liveData?.cuandoNoche??product.cuandoNoche,cuandoEpocaSeca:liveData?.cuandoEpocaSeca??product.cuandoEpocaSeca,cuandoLluviosa:liveData?.cuandoLluviosa??product.cuandoLluviosa})
+  const cuando=Object.values(wear).some(v=>typeof v==='boolean')?{clima:[['Época seca','sun',wear.dry??null],['Lluviosa','rain',wear.rain??null]],momentos:[['Día','sun',wear.day??null],['Noche','moon',wear.night??null]]}:null
   const notePreview = notas.salida.length ? notas.salida : notasSinEtapa
   const showNotes = notas.salida.length || notas.corazon.length || notas.fondo.length || notasSinEtapa.length
   const accords = acordes.filter(([label,pct]) => typeof label === 'string' && Number.isFinite(Number(pct)) && Number(pct) > 0).sort((a,b) => Number(b[1])-Number(a[1]))
@@ -1393,9 +956,9 @@ export default function ProductDetail() {
                     <div className="pd-img-placeholder"><span className="pd-img-label">{product.house}<br />{product.name}<br />Imagen no disponible</span></div>
                   )}
                   <div className={'pd-photo-ticket' + (product.agotado ? ' pd-photo-ticket--sold' : storePromotion?.count >= 2 ? ' pd-photo-ticket--combo' : '')}>
-                    {product.agotado ? 'Agotado' : storePromotion?.count >= 2 ? 'Combo · divisas' : product._ofertaDelDiaActiva ? 'Oferta del día · divisas' : product.descuento ? 'Descuento · divisas' : product.precioUSD > 0 ? 'Promo divisa' : 'Consultar precio'}
+                    {product.agotado ? 'Agotado' : storePromotion?.count >= 2 ? 'Combo en divisas' : product._ofertaDelDiaActiva ? 'Oferta del día en divisas' : product.descuento ? 'Descuento en divisas' : product.precioUSD > 0 ? 'Promo divisa' : 'Consultar precio'}
                   </div>
-                  <button type="button" className="pd-favorite" aria-pressed={isWishlisted(product.id)} aria-label={isWishlisted(product.id) ? 'Quitar de favoritos' : 'Guardar en favoritos'} onClick={() => toggleWishlist(product.id)}>
+                  <button type="button" className="pd-favorite" disabled={wishlistBusy || wishlistStatus!=='ready'} aria-pressed={isWishlisted(product.id)} aria-label={isWishlisted(product.id) ? 'Quitar de favoritos' : 'Guardar en favoritos'} onClick={() => toggleWishlist(product.id)}>
                     <svg width="22" height="22" viewBox="0 0 24 24" fill={isWishlisted(product.id) ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 000-7.78z"/></svg>
                   </button>
                 </div>
@@ -1406,9 +969,9 @@ export default function ProductDetail() {
                 <div className="pd-brand-line" style={rv(140)}><p className="pd-house">{product.house}</p>{product.familia && <span className="pd-family-label">{product.familia}</span>}</div>
                 <h1 className="pd-title" style={rv(200)}>{pdCleanName}</h1>
                 <p className="pd-meta" style={rv(260)}>
-                  {[product.ml && `${product.ml} ml`, product.tipo, product.genero].filter(Boolean).join(' · ')}
+                  {formatPresentation(product)}
                 </p>
-                <div className="pd-stock" data-sold={!!product.agotado}><span aria-hidden="true" />{product.agotado ? "Agotado" : "Disponible · Original verificado"}</div>
+                <div className="pd-stock" data-sold={!!product.agotado}><span aria-hidden="true" />{product.agotado ? "Agotado" : "Disponible y de originalidad verificada"}</div>
                 <div className="pd-divider" style={rv(300)}></div>
 
                 {product.precioUSD > 0 && (
@@ -1419,13 +982,13 @@ export default function ProductDetail() {
                       </div>
                       <div><div className="pd-price-label">Pago en bolívares</div><strong className="pd-price-bs">{bsLabel}</strong></div>
                     </div>
-                    {!product.agotado && (product._ofertaDelDiaActiva || product.descuento || storePromotion?.count === 1) && <div className="pd-offer-note">{product._ofertaDelDiaActiva ? 'Oferta del día' : storePromotion?.count === 1 ? 'Precio especial' : '−' + product.descuento + '% descuento'} · Solo en divisas</div>}
+                    {!product.agotado && (product._ofertaDelDiaActiva || product.descuento || storePromotion?.count === 1) && <div className="pd-offer-note">{product._ofertaDelDiaActiva ? 'Oferta del día' : storePromotion?.count === 1 ? 'Precio especial' : '−' + product.descuento + '% descuento'} solo en divisas</div>}
                   </div>
                 )}
 
                 {!product.agotado && storePromotion?.count >= 2 && (
                   <Link to={`/promociones/${storePromotion.id}`} className="pd-combo-link">
-                    <span><small>También en combo · Divisas</small><strong>{storePromotion.label}</strong></span><span>Armar combo →</span>
+                    <span><small>También en combo en divisas</small><strong>{storePromotion.label}</strong></span><span>Armar combo</span>
                   </Link>
                 )}
 
@@ -1458,7 +1021,7 @@ export default function ProductDetail() {
                               onClick={() => { if (!isActive) navigate(`/tienda/${toSlug(v.house, v.name, v.ml)}`) }}
                             >
                               <span className="pd-size-btn-main">
-                                {v.ml} ml{showTipo ? ` · ${tipoAbbrMap[v.tipo] ?? v.tipo}` : ''}
+                                {v.ml} ml{showTipo ? ` (${tipoAbbrMap[v.tipo] ?? v.tipo})` : ''}
                               </span>
                               <span className="pd-size-btn-sub">
                                 {v.agotado ? 'Agotado' : v.precioUSD > 0 ? `REF: ${v.precioUSD}` : ''}
@@ -1502,6 +1065,7 @@ export default function ProductDetail() {
                       : ('Agregar al carrito')}
                   </button>
 
+                  <RestockButton product={product}/>
                   <a
                     href={waUrl}
                     target="_blank"
@@ -1513,7 +1077,7 @@ export default function ProductDetail() {
                     onClick={() => { if (window.fbq) window.fbq('track', 'Contact') }}
                   >
                     <WhatsAppIcon />
-                    Consultar por WhatsApp
+                    {['sold','soldCatalog'].includes(contact.contactState)?'Consultar reposición por WhatsApp':'Consultar por WhatsApp'}
                   </a>
 
                   <button
@@ -1524,7 +1088,7 @@ export default function ProductDetail() {
                     {shareState === 'copied' ? (
                       <>
                         <ShareCheckIcon />
-                        ¡Link copiado!
+                        ¡Mensaje copiado!
                       </>
                     ) : shareState === 'shared' ? (
                       <>
@@ -1534,12 +1098,13 @@ export default function ProductDetail() {
                     ) : (
                       <>
                         <ShareIcon />
-                        Compartir fragancia
+                        {shareState==='error'?'Intenta compartir de nuevo':'Compartir fragancia'}
                       </>
                     )}
                   </button>
 
-                  <p className="pd-trust">Envíos a toda Venezuela · Disponibilidad a confirmar</p>
+                  <a className="pd-btn-share" style={{textDecoration:'none'}} href={whatsappLink(shareText(shareData),'','')} target="_blank" rel="noopener noreferrer"><WhatsAppIcon/> Compartir por WhatsApp</a>
+                  <p className="pd-trust">Envíos a toda Venezuela. Disponibilidad a confirmar.</p>
                 </div>
 
                 {descripcion && (
@@ -1561,7 +1126,7 @@ export default function ProductDetail() {
 
                 {notePreview.length > 0 && (
                   <a href="#perfil-olfativo" className="pd-notes-preview pd-notes-teaser">
-                    <div className="pd-notes-label"><span>{notas.salida.length ? 'Notas de salida' : 'Notas de la fragancia'}</span><span className="pd-notes-more">Ver perfil →</span></div>
+                    <div className="pd-notes-label"><span>{notas.salida.length ? 'Notas de salida' : 'Notas de la fragancia'}</span><span className="pd-notes-more">Ver perfil</span></div>
                     <div className="pd-notes-chips">
                       {notePreview.slice(0,4).map(n => <span key={n} className="pd-note-chip"><NoteIcon nota={n} size={30} />{n}</span>)}
                     </div>
@@ -1572,10 +1137,11 @@ export default function ProductDetail() {
           </div>
         </div>
 
+        <ProductAffinity product={liveData?{...product,...liveData}:product}/>
         {(showNotes || accords.length > 0 || cuando) ? <section className="pd-dark pd-olfactory" id="perfil-olfativo" aria-labelledby="pd-olfactory-heading">
           <div className="kiki-container pd-dark-inner">
             <header className="pd-olfactory-heading">
-              <h2 id="pd-olfactory-heading">Descubre el aroma</h2>
+              <h2 id="pd-olfactory-heading">Perfil olfativo</h2>
               {product.familia && <span>{product.familia}</span>}
             </header>
             <div className="pd-olfactory-grid">
@@ -1594,7 +1160,7 @@ export default function ProductDetail() {
               </article>}
               {accords.length > 0 && <article className="pd-olfactory-card pd-olfactory-accords">
                 <h3>Acordes principales</h3>
-                <p className="pd-accord-caption">Intensidad relativa · perfil orientativo</p>
+                <p className="pd-accord-caption">Intensidad relativa, a modo orientativo</p>
                 <div className="pd-accord-list">
                   {accords.map(([nombre,pct],i) => {
                     const label = nombre === 'powder' ? 'atalcado' : nombre
@@ -1628,7 +1194,9 @@ export default function ProductDetail() {
       </div>
 
       <div className="pd-page-end">
+        <ProductReviews product={product}/>
         <RelatedProducts product={product} tasa={tasa} oferta={oferta} />
+        <div className="kfp-wide"><RecentlyViewed excludeId={product.id}/></div>
         <Footer />
       </div>
     </>

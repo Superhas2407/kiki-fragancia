@@ -1,6 +1,7 @@
 import {createContext,useContext,useEffect,useMemo,useState} from 'react'
 import {sanityClient} from '../lib/sanityClient'
-import {sanitizePromotions} from '../data/store-promotions'
+import {useIndexProducts} from './SanityProductsContext'
+import {sanitizePromotions,buildPromotionCards} from '../data/store-promotions'
 
 // Only published, explicitly enabled campaigns. Missing or unavailable
 // Sanity data must never cause a historical promotion to reappear.
@@ -11,6 +12,7 @@ export const PROMOTIONS_QUERY=String.raw`*[_type == "promotion" && !(_id in path
 const PromotionsContext=createContext([])
 const PromotionsStatusContext=createContext('loading')
 export function PromotionsProvider({children}){
+  const products=useIndexProducts()
   const [records,setRecords]=useState([])
   const [status,setStatus]=useState('loading')
   const [time,setTime]=useState(Date.now())
@@ -40,7 +42,11 @@ export function PromotionsProvider({children}){
     const clock=setInterval(()=>setTime(Date.now()),30000)
     return ()=>{alive=false;clearInterval(refresh);clearInterval(clock)}
   },[])
-  const active=useMemo(()=>sanitizePromotions(records,new Date(time)),[records,time])
+  const active=useMemo(()=>{
+    const sanitized=sanitizePromotions(records,new Date(time))
+    const availableIds=new Set(buildPromotionCards(products,sanitized).map(p=>p.id))
+    return sanitized.filter(p=>availableIds.has(p.id))
+  },[records,time,products])
   return <PromotionsStatusContext.Provider value={status}><PromotionsContext.Provider value={active}>{children}</PromotionsContext.Provider></PromotionsStatusContext.Provider>
 }
 export function usePromotions(){return useContext(PromotionsContext)}

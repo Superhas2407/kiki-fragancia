@@ -1,4 +1,6 @@
+import {contactMessage,whatsappLink} from '../lib/whatsapp-messages'
 import { Link } from 'react-router-dom'
+import InstallBanner from './InstallBanner'
 
 const IGIcon = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -21,13 +23,14 @@ const TikTokIcon = () => (
 )
 
 export default function Footer() {
-  const wa = 'https://wa.me/584149112002?text=Hola%20Kiki%20Fragancia%2C%20tengo%20una%20consulta&ref=footer'
+  const wa = whatsappLink(contactMessage('footer'),'footer')
   return (
     <footer id="contacto" className="kiki-footer kf-editorial-footer">
       <div className="kf-editorial-inner">
+        <InstallBanner />
         <div className="kf-editorial-contact">
           <div>
-            <h2>¿Buscas tu próxima fragancia?</h2>
+            <h2>Asesoría para elegir tu perfume</h2>
             <p>Te ayudamos a elegir la ideal para ti o para regalar.</p>
           </div>
           <a className="kf-editorial-wa" href={wa} target="_blank" rel="noopener noreferrer"><WAIcon /> Hablar con un asesor <span aria-hidden="true">↗</span></a>
@@ -42,34 +45,26 @@ export default function Footer() {
               <a href={wa} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp de Kiki Fragancia"><WAIcon /></a>
             </div>
           </div>
-          <div className="kf-editorial-col">
-            <h3>Explora</h3>
-            <nav aria-label="Catálogo">
-              <Link to="/tienda">Todas las fragancias</Link>
-              <Link className="kf-editorial-promo" to="/promociones">Promociones <span aria-hidden="true">↗</span></Link>
-              <Link to="/tienda?genero=Masculino">Hombre</Link>
-              <Link to="/tienda?genero=Femenino">Mujer</Link>
-              <Link to="/tienda?genero=Unisex">Unisex</Link>
-            </nav>
-          </div>
-          <div className="kf-editorial-col">
-            <h3>Visítanos</h3>
-            <p>CC Todo Tecnología<br />Local 29 · Los Cortijos<br />Caracas, Venezuela</p>
-            <a className="kf-editorial-map" href="https://maps.app.goo.gl/HnYgeV6sxFbWJVN39" target="_blank" rel="noopener noreferrer">Cómo llegar <span aria-hidden="true">↗</span></a>
-            <p className="kf-editorial-hours">Lun–Vie · 9 am–6 pm<br />Sáb · 10 am–5 pm</p>
-            <small>Consulta horarios especiales.</small>
-          </div>
-          <div className="kf-editorial-col kf-editorial-help">
-            <h3>Atención y compras</h3>
-            <nav aria-label="Atención al cliente">
-              <a href={wa} target="_blank" rel="noopener noreferrer">Atención por WhatsApp</a>
-              <a href="https://instagram.com/kiki_fragancia" target="_blank" rel="noopener noreferrer">@kiki_fragancia</a>
-              <Link to="/terminos-y-condiciones">Términos y condiciones</Link>
-              <Link to="/terminos-y-condiciones#cookies">Preferencias de cookies</Link>
-            </nav>
-            <p>Envíos a toda Venezuela.</p>
+          <div className="kf-editorial-col kf-editorial-visit">
+            <div>
+              <h3>Visítanos</h3>
+              <p>CC Todo Tecnología<br />Local 29 en Los Cortijos<br />Caracas, Venezuela</p>
+              <a className="kf-editorial-map" href="https://maps.app.goo.gl/HnYgeV6sxFbWJVN39" target="_blank" rel="noopener noreferrer">Cómo llegar <span aria-hidden="true">↗</span></a>
+            </div>
+            <div className="kf-editorial-hours">
+              <h3>Horario</h3>
+              <p>Lun–Vie: 9 am–6 pm<br />Sáb: 10 am–5 pm</p>
+              <small>Consulta horarios especiales.</small>
+            </div>
           </div>
         </div>
+        <nav className="kf-editorial-links" aria-label="Enlaces del pie de página">
+          <Link to="/tienda">Todas las fragancias</Link>
+          <Link to="/descubre">Descubre tu fragancia</Link>
+          <Link className="kf-editorial-promo" to="/promociones">Promociones</Link>
+          <Link to="/terminos-y-condiciones">Términos y condiciones</Link>
+          <Link to="/terminos-y-condiciones#cookies">Preferencias de cookies</Link>
+        </nav>
         <div className="kf-editorial-bottom">
           <div className="kf-editorial-payments">
             <h3>Métodos de pago</h3>
