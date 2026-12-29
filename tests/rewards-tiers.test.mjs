@@ -34,3 +34,14 @@ test('catalog is preview only; status is authoritative and fail closed',()=>{
  assert.throws(()=>parseRewardsStatus({...payload,member:{...payload.member,tier:'black'}}))
  assert.throws(()=>parseRewardsStatus({...payload,member:{...payload.member,balance:4}}))
 })
+
+
+test('reward progress is bounded and only reflects whole verified points',async()=>{
+ const {rewardProgress}=await import('../src/lib/rewards-tiers.js')
+ assert.deepEqual(rewardProgress(0,25),{reached:false,remaining:25,percent:0})
+ assert.deepEqual(rewardProgress(24,25),{reached:false,remaining:1,percent:96})
+ assert.deepEqual(rewardProgress(25,25),{reached:true,remaining:0,percent:100})
+ assert.deepEqual(rewardProgress(200,25),{reached:true,remaining:0,percent:100})
+ assert.throws(()=>rewardProgress(-1,25))
+ assert.throws(()=>rewardProgress(24.5,25))
+})

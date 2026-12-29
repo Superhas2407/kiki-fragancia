@@ -39,3 +39,8 @@ export function parseTieredMember(m){
  if(m.tier!==progress.tier.id||m.balance!==balance.points)throw Error('Inconsistent tier status')
  return {qualifyingCents:m.qualifyingCents,balanceUnits:m.balanceUnits,tier:m.tier}
 }
+
+export function rewardProgress(balance,points){
+ if(!Number.isSafeInteger(balance)||balance<0||!Number.isSafeInteger(points)||points<1)throw Error('Invalid reward progress')
+ return {reached:balance>=points,remaining:Math.max(0,points-balance),percent:Math.min(100,Math.floor(balance*100/points))}
+}
