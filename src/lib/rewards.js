@@ -1,3 +1,4 @@
+import {parseTieredMember} from './rewards-tiers.js'
 export function currencyToCents(value){
  const s=String(value??'').trim().replace(',','.')
  if(!/^\d{1,6}(?:\.\d{1,2})?$/.test(s))return null
@@ -14,11 +15,17 @@ export function validateSale(input){
 }
 export function parseRewardsStatus(value){
  if(!value||typeof value.enabled!=='boolean')throw Error('Invalid rewards status')
- if(value.enabled&&(!Number.isInteger(value.pointsPerUsd)||value.pointsPerUsd<1||value.pointsPerUsd>100))throw Error('Invalid rewards policy')
- if(value.member===null)return {enabled:value.enabled,pointsPerUsd:value.pointsPerUsd,member:null}
+ const tiered=value.policyVersion===2
+ if(!tiered&&value.enabled&&(!Number.isInteger(value.pointsPerUsd)||value.pointsPerUsd<1||value.pointsPerUsd>100))throw Error('Invalid rewards policy')
+ if(tiered&&value.redemptionEnabled!==false)throw Error('Unexpected redemption policy')
+ if(value.member===null)return tiered?{enabled:value.enabled,policyVersion:2,redemptionEnabled:false,member:null}:{enabled:value.enabled,pointsPerUsd:value.pointsPerUsd,member:null}
  const m=value.member
  if(!memberCode(m?.code)||!Number.isSafeInteger(m?.balance)||m.balance<0||!Array.isArray(m.history))throw Error('Invalid rewards member')
  const history=m.history.filter(h=>typeof h.id==='string'&&['store','web'].includes(h.channel)&&Number.isSafeInteger(h.points)&&h.points>=0&&typeof h.reversed==='boolean'&&Number.isFinite(Date.parse(h.date))).slice(0,20)
+ if(tiered){
+  const tierHistory=history.map(h=>{if(!Number.isSafeInteger(h.earnedUnits)||h.earnedUnits<0||Math.floor(h.earnedUnits/6000)!==h.points||!['classic','gold','black','prive'].includes(h.earnedTier))throw Error('Invalid tier award');return h})
+  return {enabled:value.enabled,policyVersion:2,redemptionEnabled:false,member:{code:m.code,balance:m.balance,history:tierHistory,...parseTieredMember(m)}}
+ }
  return {enabled:value.enabled,pointsPerUsd:value.pointsPerUsd,member:{code:m.code,balance:m.balance,history}}
 }
 export function isRewardsUnconfigured(error){return ['PGRST202','42883'].includes(error?.code)}
