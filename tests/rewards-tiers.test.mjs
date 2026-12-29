@@ -45,3 +45,17 @@ test('reward progress is bounded and only reflects whole verified points',async(
  assert.throws(()=>rewardProgress(-1,25))
  assert.throws(()=>rewardProgress(24.5,25))
 })
+
+
+test('privileges are cumulative, display-only, and ordered by approved tiers',async()=>{
+ const {tierPrivileges}=await import('../src/lib/rewards-tiers.js')
+ const classic=tierPrivileges('classic'),gold=tierPrivileges('gold'),black=tierPrivileges('black'),prive=tierPrivileges('prive')
+ assert.equal(classic.inherited.length,0)
+ assert.equal(classic.next.tier.id,'gold')
+ assert.equal(gold.inherited[0].tier.id,'classic')
+ assert.deepEqual(black.inherited.map(g=>g.tier.id),['classic','gold'])
+ assert.deepEqual(prive.inherited.map(g=>g.tier.id),['classic','gold','black'])
+ assert.equal(prive.next,null)
+ assert.equal(prive.own.find(b=>b.id==='birthday-detail').title,'Detalle de cumpleaños')
+ assert.throws(()=>tierPrivileges('unknown'))
+})

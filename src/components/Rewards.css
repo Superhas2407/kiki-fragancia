@@ -152,3 +152,32 @@
 @media(max-width:360px){.kfrw-club .kfrw-tier-swatch{padding:9px}.kfrw-club .kfrw-tier-name strong{font-size:19px}.kfrw-club .kfrw-tier-brand img{width:min(100%,88px)}.kfrw-club .kfrw-tier-threshold{font-size:10px}}
 @media(max-width:480px){.kfrw-club .kfrw-reward-item{grid-template-columns:100px minmax(0,1fr);min-height:82px}.kfrw-club .kfrw-reward-face strong{font-size:29px}}
 @media(prefers-reduced-motion:reduce){.kfrw-club .kfrw-tier-swatch{transition:none}}
+
+
+/* Privileges use an editorial list inside the selected tier rather than another card grid. */
+.kfrw-club .kfrw-privileges{margin-top:20px;min-width:0}
+.kfrw-privileges-header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:0 0 12px}
+.kfrw-privileges-header h4{font:650 19px/1.2 var(--kf-experience-display,system-ui,sans-serif);letter-spacing:normal;margin:0 0 5px}
+.kfrw-privileges-header p{font-size:12px;color:var(--rw-muted);margin:0;line-height:1.5}
+.kfrw-privileges-status{font-size:11px;flex:none;color:var(--rw-muted);border-bottom:1px solid var(--rw-line);padding:4px 0}
+.kfrw-benefit-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--rw-line)}
+.kfrw-benefit-list li{display:grid;align-items:start;grid-template-columns:14px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--rw-line)}
+.kfrw-benefit-mark{display:block;width:8px;height:8px;background:#b69a69;transform:rotate(45deg);margin-top:5px}
+.kfrw-benefit-list li strong{font-size:14px;line-height:1.35;font-weight:650;display:block}
+.kfrw-benefit-list li p{font-size:12px;line-height:1.5;color:var(--rw-muted);margin:4px 0 0}
+.kfrw-inherited{border-bottom:1px solid var(--rw-line);margin:0}
+.kfrw-inherited summary{cursor:pointer;min-height:44px;display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:12px;font-weight:600;list-style:none;padding:10px 0}
+.kfrw-inherited summary::-webkit-details-marker{display:none}
+.kfrw-inherited summary::after{content:'+';margin-left:auto;font-size:18px;font-weight:400;line-height:1}
+.kfrw-inherited[open] summary::after{content:'−'}
+.kfrw-inherited summary span{font-size:11px;font-weight:400;color:var(--rw-muted)}
+.kfrw-inherited-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:3px 0 17px}
+.kfrw-inherited-groups h5{font-size:12px;margin:0 0 7px;font-weight:650}
+.kfrw-inherited-groups ul{list-style:none;padding:0;margin:0;color:var(--rw-muted);font-size:12px;line-height:1.4;display:grid;gap:6px}
+.kfrw-privileges-next{margin:16px 0 0;position:relative;isolation:isolate;overflow:hidden;display:grid;gap:5px;padding:15px 19px;background:#171717;color:#f6efdf;border-radius:6px;border-left:4px solid #b99a64}
+.kfrw-privileges-next::after{content:'';position:absolute;inset:-50% -5% -50% auto;width:30%;z-index:-1;transform:rotate(30deg);border-left:1px solid #b99a6448;box-shadow:-10px 0 #b99a640d,-20px 0 #b99a640c;pointer-events:none}
+.kfrw-privileges-next>span{font-size:11px;color:#dcbf8c}
+.kfrw-privileges-next>strong{font-size:15px;font-weight:650}
+.kfrw-privileges-next>small{font-size:11px;line-height:1.4;color:#d8cdb9}
+.kfrw-privileges-note{font-size:11px;color:var(--rw-muted);line-height:1.5;margin:10px 0 0}
+@media(max-width:480px){.kfrw-privileges-header h4{font-size:18px}.kfrw-inherited-groups{grid-template-columns:1fr;gap:12px}.kfrw-privileges-next{padding:13px 15px}.kfrw-benefit-list li{padding:12px 0}}

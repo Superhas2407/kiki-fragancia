@@ -44,3 +44,33 @@ export function rewardProgress(balance,points){
  if(!Number.isSafeInteger(balance)||balance<0||!Number.isSafeInteger(points)||points<1)throw Error('Invalid reward progress')
  return {reached:balance>=points,remaining:Math.max(0,points-balance),percent:Math.min(100,Math.floor(balance*100/points))}
 }
+
+
+// Display-only proposal. No perk grants, coupons or priority actions are issued here.
+export const TIER_PRIVILEGES=Object.freeze({
+ classic:Object.freeze([
+  Object.freeze({id:'points',title:'Acumulación de puntos',description:'Tus compras verificadas generan puntos según tu nivel.'}),
+  Object.freeze({id:'history',title:'Historial y recompensas',description:'Consulta tus compras, saldo y metas desde tu cuenta.'})
+ ]),
+ gold:Object.freeze([
+  Object.freeze({id:'early-campaigns',title:'Acceso anticipado a campañas',description:'Opción de conocer promociones seleccionadas antes de su lanzamiento general.'}),
+  Object.freeze({id:'new-arrivals',title:'Novedades primero',description:'Avisos de nuevas fragancias y colecciones seleccionadas, si aceptas recibirlos.'})
+ ]),
+ black:Object.freeze([
+  Object.freeze({id:'priority-advice',title:'Asesoría prioritaria',description:'Prioridad en consultas de fragancias durante el horario de atención.'}),
+  Object.freeze({id:'restock',title:'Avisos de reposición prioritarios',description:'Recibe avisos de referencias seleccionadas cuando vuelvan a estar disponibles; no implica una reserva.'})
+ ]),
+ prive:Object.freeze([
+  Object.freeze({id:'personal-selection',title:'Selección personalizada',description:'Recomendaciones y novedades elegidas para tu perfil olfativo.'}),
+  Object.freeze({id:'birthday-detail',title:'Detalle de cumpleaños',description:'Un detalle especial por definir, sujeto a disponibilidad y condiciones.'})
+ ])
+})
+export function tierPrivileges(tierId){
+ const index=TIERS.findIndex(t=>t.id===tierId)
+ if(index<0)throw Error('Invalid privilege tier')
+ return {
+  own:TIER_PRIVILEGES[tierId],
+  inherited:TIERS.slice(0,index).map(t=>({tier:t,benefits:TIER_PRIVILEGES[t.id]})),
+  next:TIERS[index+1]?{tier:TIERS[index+1],benefit:TIER_PRIVILEGES[TIERS[index+1].id][0]}:null
+ }
+}

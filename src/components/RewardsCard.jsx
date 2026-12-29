@@ -1,6 +1,6 @@
 import {useEffect,useState} from 'react'
 import {parseRewardsStatus,isRewardsUnconfigured} from '../lib/rewards'
-import {TIERS,REWARDS_CATALOG,tierProgress,POINT_UNITS,rewardProgress} from '../lib/rewards-tiers'
+import {TIERS,REWARDS_CATALOG,tierProgress,POINT_UNITS,rewardProgress,tierPrivileges} from '../lib/rewards-tiers'
 import './Rewards.css'
 
 const formatPoints=n=>n.toLocaleString('es-VE')
@@ -33,6 +33,26 @@ function MemberCard({member,progress,tiered,state,unavailable,enabled,busy,join,
  </div>
 }
 
+
+function TierPrivileges({tier}){
+ const {own,inherited,next}=tierPrivileges(tier.id)
+ return <div className={'kfrw-privileges kfrw-tier-'+tier.id}>
+  <div className="kfrw-privileges-header">
+   <div><h4>Privilegios de {tier.name}</h4><p>{tier.id==='classic'?'La base de tu membresía.':'Además de los beneficios de los niveles anteriores.'}</p></div>
+   <span className="kfrw-privileges-status">Propuesta</span>
+  </div>
+  <ul className="kfrw-benefit-list">
+   {own.map(b=><li key={b.id}><span className="kfrw-benefit-mark" aria-hidden="true"/><div><strong>{b.title}</strong><p>{b.description}</p></div></li>)}
+  </ul>
+  {inherited.length>0&&<details className="kfrw-inherited">
+   <summary>Beneficios de niveles anteriores <span>({inherited.reduce((n,g)=>n+g.benefits.length,0)})</span></summary>
+   <div className="kfrw-inherited-groups">{inherited.map(g=><div key={g.tier.id}><h5>Kiki {g.tier.name}</h5><ul>{g.benefits.map(b=><li key={b.id}>{b.title}</li>)}</ul></div>)}</div>
+  </details>}
+  {next&&<div className="kfrw-privileges-next"><span>En Kiki {next.tier.name}</span><strong>{next.benefit.title}</strong><small>Desde {money(next.tier.thresholdCents)} en compras verificadas en 12 meses</small></div>}
+  <p className="kfrw-privileges-note">Beneficios previstos, aún no disponibles. Condiciones definitivas pendientes de aprobación.</p>
+ </div>
+}
+
 function TierJourney({progress}){
  const [selected,setSelected]=useState(null)
  const current=progress?.tier??null
@@ -58,6 +78,7 @@ function TierJourney({progress}){
    <div><h4>Kiki {active.name}</h4><p>{active.thresholdCents?'Desde '+money(active.thresholdCents)+' en compras verificadas en 12 meses.':'Membresía gratuita al registrarte cuando el programa esté activo.'}</p></div>
    <div className="kfrw-tier-rate"><strong>{money(active.centsPerPoint)}</strong><span>por cada punto</span></div>
   </div>
+  <TierPrivileges key={active.id} tier={active}/>
  </section>
 }
 
