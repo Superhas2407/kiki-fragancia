@@ -3,7 +3,6 @@ import DeferredSection from '../components/DeferredSection'
 import { lazy, Suspense } from 'react'
 import { Helmet } from 'react-helmet-async'
 import Hero from '../components/Hero'
-import NewLaunchBanner from '../components/NewLaunchBanner'
 import BestsellerRow from '../components/BestsellerRow'
 import QuickGenero from '../components/QuickGenero'
 import { useIndexProducts } from '../context/SanityProductsContext'
@@ -58,7 +57,6 @@ export default function Landing() {
         <QuickGenero />
         <Suspense fallback={null}><div className="kfp-wide"><PersonalDiscovery/><RecentlyViewed/></div></Suspense>
         <BestsellerRow />
-        <NewLaunchBanner />
         <DeferredSection><Suspense fallback={<SectionFallback />}>
           <MustHaveMen />
         </Suspense></DeferredSection>
