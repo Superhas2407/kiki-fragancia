@@ -211,3 +211,6 @@
 .kfrw-redemption-staff-check{border-top:1px solid var(--rline);padding-top:13px}.kfrw-redemption-staff-check h5{font-size:13px;margin:0 0 8px}.kfrw-redemption-staff-check ul{font-size:12px;line-height:1.5;margin:0;padding-left:17px}
 .kfrw-redemption-desk{margin-top:18px;border-top:1px solid var(--line2);padding-top:12px}.kfrw-redemption-desk summary{cursor:pointer;font-weight:650;font-size:14px;padding:8px 0;min-height:36px}.kfrw-redemption-desk[open] summary{margin-bottom:8px}
 @media(max-width:420px){.kfrw-redemption-heading h4{font-size:17px}.kfrw-redemption-conditions strong{font-size:20px}.kfrw-redemption-test{gap:12px}.kfrw-redemption-result dl>div{flex-wrap:wrap}}
+
+/* Kiki Desk: compact staff membership snapshot; no changes to public Rewards cards. */
+.kfrw-desk-fields{border:0;padding:0;margin:0;min-width:0;display:grid;gap:12px}.kfrw-staff-lookup{display:grid;gap:10px}.kfrw-staff-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;padding:14px;border:1px solid #a78d5955;border-left:3px solid #b59a64;border-radius:6px}.kfrw-staff-summary>div{display:grid;gap:4px}.kfrw-staff-summary small{font-size:12px;opacity:.85}.kfrw-staff-summary strong{font-size:17px}.kfrw-staff-summary p{grid-column:1/-1;margin:0}.kfrw-staff-estimate{margin:0;font-size:13px;line-height:1.55}
