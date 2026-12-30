@@ -214,3 +214,5 @@
 
 /* Kiki Desk: compact staff membership snapshot; no changes to public Rewards cards. */
 .kfrw-desk-fields{border:0;padding:0;margin:0;min-width:0;display:grid;gap:12px}.kfrw-staff-lookup{display:grid;gap:10px}.kfrw-staff-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;padding:14px;border:1px solid #a78d5955;border-left:3px solid #b59a64;border-radius:6px}.kfrw-staff-summary>div{display:grid;gap:4px}.kfrw-staff-summary small{font-size:12px;opacity:.85}.kfrw-staff-summary strong{font-size:17px}.kfrw-staff-summary p{grid-column:1/-1;margin:0}.kfrw-staff-estimate{margin:0;font-size:13px;line-height:1.55}
+
+.kfrw-staff-redemption{display:grid;gap:10px;border-left:3px solid #b59a64;padding:12px 14px;background:color-mix(in srgb,currentColor 3%,transparent);border-radius:4px}.kfrw-staff-redemption p{margin:0;font-size:13px;line-height:1.5}.kfrw-staff-redemption .kfrw-staff-summary{padding:10px}
